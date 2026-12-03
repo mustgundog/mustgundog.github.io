@@ -33,8 +33,8 @@ h1 { font-family:Georgia,"Times New Roman",serif; font-weight:400; font-size:cla
 .section-label span { font-size:12px; color:var(--accent); font-variant-numeric:tabular-nums; }
 h2 { font-size:22px; letter-spacing:-.025em; font-weight:650; margin:0; }
 h3 { font-size:17px; line-height:1.4; margin:0 0 8px; font-weight:650; }
-.research-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:30px; }
-.research-grid p,.about-text p { margin:0 0 12px; color:var(--muted); }
+.section-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:30px; }
+.section-grid p,.about-text p { margin:0 0 12px; color:var(--muted); }
 .project { display:grid; grid-template-columns:1.25fr 1fr; border:1px solid #cbd4ce; border-radius:8px; overflow:hidden; background:#fff; color:inherit; text-decoration:none; transition:border-color .15s,box-shadow .15s; }
 .project:hover { border-color:var(--accent); box-shadow:0 6px 22px #1e453b12; }
 .project-text { padding:30px; }
@@ -48,10 +48,10 @@ h3 { font-size:17px; line-height:1.4; margin:0 0 8px; font-weight:650; }
 .about-text { max-width:730px; }
 .separator { color:var(--line); padding-inline:8px; }
 .bottom { border-top:1px solid var(--line); display:flex; justify-content:space-between; padding-block:24px 36px; font-size:13px; color:var(--muted); }
-@media (max-width:720px) { .wrap { padding-inline:24px; } .top { min-height:72px; } nav { flex-wrap:wrap; justify-content:flex-end; gap:4px 16px; } .top { gap:16px; } .intro { padding:44px 0 52px; } .lead { font-size:18px; } .research-grid { grid-template-columns:1fr; gap:14px; } .project { grid-template-columns:1fr; } .project-visual { min-height:0; } .project-text { padding:24px; } }
+@media (max-width:720px) { .wrap { padding-inline:24px; } .top { min-height:72px; } nav { flex-wrap:wrap; justify-content:flex-end; gap:4px 16px; } .top { gap:16px; } .intro { padding:44px 0 52px; } .lead { font-size:18px; } .section-grid { grid-template-columns:1fr; gap:14px; } .project { grid-template-columns:1fr; } .project-visual { min-height:0; } .project-text { padding:24px; } }
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .project { transition:none; } }
 
-.intro{max-width:none;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.8fr);gap:64px;align-items:center;padding:64px 0 72px} h1{font-size:clamp(54px,7vw,91px)} .portrait{margin:0;align-self:center} .portrait img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:4px} .portrait figcaption{font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-top:12px} .links{gap:12px 20px} .project-kicker{color:var(--accent)} .section{padding:36px 0 48px} .research-grid article{border-left:1px solid var(--line);padding-left:18px} .about-text{max-width:780px} @media(max-width:850px){.intro{gap:30px}h1{font-size:clamp(48px,7.8vw,76px)}} @media(max-width:650px){.intro{grid-template-columns:1fr;padding:32px 0 48px;gap:28px}.portrait{max-width:300px}.portrait img{aspect-ratio:1/1}.research-grid article{padding-left:12px}h1{font-size:clamp(48px,12vw,76px)}}
+.intro{max-width:none;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.8fr);gap:64px;align-items:center;padding:64px 0 72px} h1{font-size:clamp(54px,7vw,91px)} .portrait{margin:0;align-self:center} .portrait img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:4px} .portrait figcaption{font-size:11px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-top:12px} .links{gap:12px 20px} .project-kicker{color:var(--accent)} .section{padding:36px 0 48px} .section-grid article{border-left:1px solid var(--line);padding-left:18px} .about-text{max-width:780px} @media(max-width:850px){.intro{gap:30px}h1{font-size:clamp(48px,7.8vw,76px)}} @media(max-width:650px){.intro{grid-template-columns:1fr;padding:32px 0 48px;gap:28px}.portrait{max-width:300px}.portrait img{aspect-ratio:1/1}.section-grid article{padding-left:12px}h1{font-size:clamp(48px,12vw,76px)}}
 
 /* Compact portrait: override intrinsic image dimensions explicitly. */
 .intro { grid-template-columns:minmax(0,1fr) minmax(0,280px); gap:54px; padding:48px 0 56px; }
@@ -63,7 +63,7 @@ h3 { font-size:17px; line-height:1.4; margin:0 0 8px; font-weight:650; }
 <body>
   <header class="top wrap">
     <a class="wordmark" href="./" aria-label="Mustafa Gündoğan, homepage">MG<span>.</span></a>
-    <nav aria-label="Main navigation"><a href="#research">Research</a><a href="./publications/">Publications</a><a href="#tools">Tools</a><a href="#about">About</a></nav>
+    <nav aria-label="Main navigation"><a href="#research">Research</a><a href="./publications/">Publications</a><a href="#about">About</a><a href="#education">Education</a><a href="#awards">Awards</a><a href="#tools">Tools</a></nav>
   </header>
   <main class="wrap">
     <section class="intro" aria-labelledby="name">
@@ -78,14 +78,58 @@ h3 { font-size:17px; line-height:1.4; margin:0 0 8px; font-weight:650; }
     </section>
     <section class="section" id="research" aria-labelledby="research-title">
       <div class="section-label"><span>01</span><h2 id="research-title">Research</h2></div>
-      <div class="research-grid">
+      <div class="section-grid">
         <article><h3>Quantum memories</h3><p>Light storage in warm and cold atomic ensembles, including Bose–Einstein condensates.</p></article>
         <article><h3>Quantum networks</h3><p>Entanglement distribution, quantum repeaters and satellite-assisted optical links.</p></article>
         <article><h3>Fundamental physics</h3><p>Quantum sensing, microgravity and the interplay between quantum information and gravitation.</p></article>
       </div>
     </section>
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="section-label"><span>02</span><h2 id="about-title">About</h2></div>
+      <div class="about-text"><p>I lead the Quantum Memory Team within the Integrated Quantum Sensors group at Humboldt-Universität zu Berlin. Before moving to Berlin, I worked on solid-state quantum optics at the University of Cambridge (2015–2019). I obtained my PhD in photonics at ICFO in Barcelona in 2015, working on rare-earth-ion-based quantum memories.</p><p><a href="https://iqs.berlin/">Integrated Quantum Sensors group ↗</a> <span class="separator">/</span> <a href="https://orcid.org/0000-0002-0069-4386">ORCID ↗</a></p></div>
+    </section>
+    <section class="section" id="education" aria-labelledby="education-title">
+      <div class="section-label"><span>03</span><h2 id="education-title">Education</h2></div>
+      <div class="section-grid">
+        <article>
+          <h3>PhD in Photonics</h3>
+          <p>ICFO – The Institute of Photonic Sciences, Barcelona · <time>2010</time>–<time>2015</time></p>
+          <p>Thesis: <cite>Solid-state quantum memory for photonic qubits</cite></p>
+        </article>
+        <article>
+          <h3>MSc in Physics</h3>
+          <p>Koç University, Istanbul · <time>2008</time>–<time>2010</time></p>
+          <p>Thesis: <cite>Prolonged Raman lasing in water microdroplets</cite></p>
+        </article>
+        <article>
+          <h3>BSc in Physics</h3>
+          <p>Bilkent University, Ankara · <time>2004</time>–<time>2008</time></p>
+          <p>Graduation projects in atomic physics and integrated photonics.</p>
+        </article>
+      </div>
+    </section>
+    <section class="section" id="awards" aria-labelledby="awards-title">
+      <div class="section-label"><span>04</span><h2 id="awards-title">Selected awards and fellowships</h2></div>
+      <div class="section-grid">
+        <article>
+          <h3>Einstein Independent Researcher Grant</h3>
+          <p>Einstein Foundation Berlin · <time>2025</time></p>
+          <p>Enhanced cold-atom quantum memories by dynamic density engineering.</p>
+        </article>
+        <article>
+          <h3>Marie Skłodowska-Curie Individual Fellowship</h3>
+          <p>QSPACE · <time>2020</time></p>
+          <p>Long-lived quantum memories for space applications.</p>
+        </article>
+        <article>
+          <h3>InnoSpace Masters Challenge</h3>
+          <p>Overall winning team · <time>2020</time></p>
+          <p>Co-investigator on QuMSeC, Quantum Memories for Secure Communications.</p>
+        </article>
+      </div>
+    </section>
     <section class="section" id="tools" aria-labelledby="tools-title">
-      <div class="section-label"><span>02</span><h2 id="tools-title">Research software</h2></div>
+      <div class="section-label"><span>05</span><h2 id="tools-title">Research software</h2></div>
       <a class="project" href="https://satellite-quantum-networks.must-gundog.workers.dev/">
         <div class="project-text">
           <span class="project-kicker">01 / Private research preview</span>
@@ -104,17 +148,12 @@ h3 { font-size:17px; line-height:1.4; margin:0 0 8px; font-weight:650; }
             <path d="M76 131 L121 61 L180 96 L237 66 L280 133" stroke="#f1d59c" stroke-width="1.5" stroke-dasharray="4 5"/>
             <path d="M76 131 L237 66 L280 133" stroke="#86d5ce" stroke-opacity=".55" stroke-dasharray="3 6"/>
             <g fill="#f1d59c"><circle cx="76" cy="131" r="4"/><circle cx="180" cy="96" r="4"/><circle cx="280" cy="133" r="4"/></g>
-            <g fill="#d5e5e6" font-size="10" font-family="system-ui,sans-serif"><text x="56" y="150">Lisbon</text><text x="157" y="116">Limoges</text><text x="268" y="151">Berlin</text></g>
             <g transform="translate(121 61) rotate(-23)"><path d="M-24-5h15V5h-15zM9-5h15V5H9z" fill="#7daeb2"/><rect x="-7" y="-7" width="14" height="14" rx="2" fill="#d8e6e5"/><path d="M0 7v7" stroke="#f1d59c"/></g>
             <g transform="translate(237 66) rotate(23)"><path d="M-24-5h15V5h-15zM9-5h15V5H9z" fill="#7daeb2"/><rect x="-7" y="-7" width="14" height="14" rx="2" fill="#d8e6e5"/><path d="M0 7v7" stroke="#f1d59c"/></g>
             <text x="19" y="213" fill="#b1c7c9" font-family="monospace" font-size="9" letter-spacing="1">SATELLITE QUANTUM LINKS / SCHEMATIC</text>
           </svg>
         </div>
       </a>
-    </section>
-    <section class="section" id="about" aria-labelledby="about-title">
-      <div class="section-label"><span>03</span><h2 id="about-title">About</h2></div>
-      <div class="about-text"><p>I lead the Quantum Memory Team within the Integrated Quantum Sensors group at Humboldt-Universität zu Berlin. Before moving to Berlin, I worked on solid-state quantum optics at the University of Cambridge (2015–2019). I obtained my PhD in photonics at ICFO in Barcelona in 2015, working on rare-earth-ion-based quantum memories.</p><p><a href="https://iqs.berlin/">Integrated Quantum Sensors group ↗</a> <span class="separator">/</span> <a href="https://orcid.org/0000-0002-0069-4386">ORCID ↗</a></p></div>
     </section>
   </main>
   <footer class="wrap bottom"><span>Mustafa Gündoğan</span><a href="./">Back to top ↑</a></footer>
