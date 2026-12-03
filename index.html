@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Mustafa Gündoğan — quantum optics, quantum memories and space-based quantum networks at Humboldt-Universität zu Berlin.">
+  <meta name="theme-color" content="#f8f8f4">
+  <title>Mustafa Gündoğan | Quantum optics</title>
+  <link rel="stylesheet" href="./site.css">
+</head>
+<body>
+  <header class="top wrap">
+    <a class="wordmark" href="./" aria-label="Mustafa Gündoğan, homepage">MG<span>.</span></a>
+    <nav aria-label="Main navigation"><a href="#research">Research</a><a href="#tools">Tools</a><a href="#about">About</a></nav>
+  </header>
+  <main class="wrap">
+    <section class="intro" aria-labelledby="name">
+      <p class="eyebrow"><span class="dot"></span> Quantum optics · Berlin</p>
+      <h1 id="name">Mustafa<br>Gündoğan<span class="accent">.</span></h1>
+      <p class="position">Einstein Independent Researcher<br>Humboldt-Universität zu Berlin</p>
+      <p class="lead">I work on quantum memories for light and their applications in quantum networks, space-based experiments and fundamental physics.</p>
+      <div class="links"><a href="https://orcid.org/0000-0002-0069-4386">Publications ↗</a><a href="https://www.einsteinfoundation.de/en/fellows-projekte/einstein-fellows-und-professorinnen/einstein-starting-researcher/mustafa-guendogan">Einstein Foundation ↗</a></div>
+    </section>
+    <section class="section" id="research" aria-labelledby="research-title">
+      <div class="section-label"><span>01</span><h2 id="research-title">Research</h2></div>
+      <div class="research-grid">
+        <article><h3>Quantum memories</h3><p>Light storage in warm and cold atomic ensembles, including Bose–Einstein condensates.</p></article>
+        <article><h3>Quantum networks</h3><p>Entanglement distribution, quantum repeaters and satellite-assisted optical links.</p></article>
+        <article><h3>Fundamental physics</h3><p>Quantum sensing, microgravity and the interplay between quantum information and gravitation.</p></article>
+      </div>
+    </section>
+    <section class="section" id="tools" aria-labelledby="tools-title">
+      <div class="section-label"><span>02</span><h2 id="tools-title">Interactive tools</h2></div>
+      <a class="project" href="./simulator/">
+        <div class="project-text">
+          <span class="project-kicker">01 / Browser-based simulator</span>
+          <h3>Quantum Link Lab</h3>
+          <p>Explore satellite entanglement distribution between Berlin and Lisbon, with a ground-based quantum repeater in Limoges. Change the orbital altitude, memory lifetime and route policy, and examine link losses and Bell-pair delivery rates.</p>
+          <span class="launch">Launch simulator <span aria-hidden="true">↗</span></span>
+          <span class="tech">Rust / WebAssembly · No installation required</span>
+        </div>
+        <div class="project-visual" aria-hidden="true">
+          <svg viewBox="0 0 360 230" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs><radialGradient id="earth"><stop stop-color="#456b78"/><stop offset="1" stop-color="#1a353d"/></radialGradient><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" stroke="#90a6ae" stroke-opacity=".10"/></pattern></defs>
+            <path fill="url(#grid)" d="M0 0h360v230H0z"/>
+            <circle cx="180" cy="265" r="169" fill="url(#earth)" stroke="#76999d" stroke-width="1.2"/>
+            <ellipse cx="180" cy="265" rx="213" ry="204" stroke="#93b5bc" stroke-opacity=".4" stroke-dasharray="3 6"/>
+            <path d="M42 169 Q180 71 318 169 M98 119 Q180 100 262 119 M180 96 V230 M130 104 Q89 167 84 230 M230 104 Q271 167 276 230" stroke="#aac6cc" stroke-opacity=".25"/>
+            <path d="M76 131 L121 61 L180 96 L237 66 L280 133" stroke="#f1d59c" stroke-width="1.5" stroke-dasharray="4 5"/>
+            <path d="M76 131 L237 66 L280 133" stroke="#86d5ce" stroke-opacity=".55" stroke-dasharray="3 6"/>
+            <g fill="#f1d59c"><circle cx="76" cy="131" r="4"/><circle cx="180" cy="96" r="4"/><circle cx="280" cy="133" r="4"/></g>
+            <g fill="#d5e5e6" font-size="10" font-family="system-ui,sans-serif"><text x="56" y="150">Lisbon</text><text x="157" y="116">Limoges</text><text x="268" y="151">Berlin</text></g>
+            <g transform="translate(121 61) rotate(-23)"><path d="M-24-5h15V5h-15zM9-5h15V5H9z" fill="#7daeb2"/><rect x="-7" y="-7" width="14" height="14" rx="2" fill="#d8e6e5"/><path d="M0 7v7" stroke="#f1d59c"/></g>
+            <g transform="translate(237 66) rotate(23)"><path d="M-24-5h15V5h-15zM9-5h15V5H9z" fill="#7daeb2"/><rect x="-7" y="-7" width="14" height="14" rx="2" fill="#d8e6e5"/><path d="M0 7v7" stroke="#f1d59c"/></g>
+            <text x="19" y="213" fill="#b1c7c9" font-family="monospace" font-size="9" letter-spacing="1">SATELLITE QUANTUM LINKS / SCHEMATIC</text>
+          </svg>
+        </div>
+      </a>
+    </section>
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="section-label"><span>03</span><h2 id="about-title">About</h2></div>
+      <div class="about-text"><p>I lead the Quantum Memory Team within the Integrated Quantum Sensors group at Humboldt-Universität zu Berlin. Before moving to Berlin, I worked on solid-state quantum optics at the University of Cambridge (2015–2019). I obtained my PhD in photonics at ICFO in Barcelona in 2015, working on rare-earth-ion-based quantum memories.</p><p><a href="https://iqs.berlin/">Integrated Quantum Sensors group ↗</a> <span class="separator">/</span> <a href="https://orcid.org/0000-0002-0069-4386">ORCID ↗</a></p></div>
+    </section>
+  </main>
+  <footer class="wrap bottom"><span>Mustafa Gündoğan</span><a href="./">Back to top ↑</a></footer>
+</body>
+</html>
