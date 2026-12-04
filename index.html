@@ -46,8 +46,8 @@ h3 { font-size:17px; line-height:1.4; margin:0 0 8px; font-weight:650; }
 .project p { color:var(--muted); margin:0 0 20px; }
 .launch { display:inline-flex; align-items:center; gap:20px; background:var(--accent); color:#fff; padding:10px 16px; border-radius:4px; font-size:14px; font-weight:600; }
 .tech { margin-top:17px; letter-spacing:.02em; text-transform:none; }
-.project-visual { background:#122830; display:flex; align-items:center; justify-content:center; min-height:250px; }
-.project-visual svg { display:block; width:100%; max-width:480px; height:auto; }
+.project-visual { background:radial-gradient(ellipse at center,#1d4150,#122830 72%); display:flex; align-items:center; justify-content:center; min-height:250px; }
+.project-visual img { display:block; width:min(86%,280px); height:auto; }
 .about-text { max-width:730px; }
 .experience-list article { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.2fr); gap:8px 32px; border-top:1px solid var(--line); padding-block:16px; }
 .experience-list h3,.experience-list p { margin:0; }
@@ -214,19 +214,7 @@ h3 { font-size:17px; line-height:1.4; margin:0 0 8px; font-weight:650; }
           <span class="tech">Rust / WebAssembly · Restricted access · Email authentication required</span>
         </div>
         <div class="project-visual" aria-hidden="true">
-          <svg viewBox="0 0 360 230" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs><radialGradient id="earth"><stop stop-color="#456b78"/><stop offset="1" stop-color="#1a353d"/></radialGradient><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" stroke="#90a6ae" stroke-opacity=".10"/></pattern></defs>
-            <path fill="url(#grid)" d="M0 0h360v230H0z"/>
-            <circle cx="180" cy="265" r="169" fill="url(#earth)" stroke="#76999d" stroke-width="1.2"/>
-            <ellipse cx="180" cy="265" rx="213" ry="204" stroke="#93b5bc" stroke-opacity=".4" stroke-dasharray="3 6"/>
-            <path d="M42 169 Q180 71 318 169 M98 119 Q180 100 262 119 M180 96 V230 M130 104 Q89 167 84 230 M230 104 Q271 167 276 230" stroke="#aac6cc" stroke-opacity=".25"/>
-            <path d="M76 131 L121 61 L180 96 L237 66 L280 133" stroke="#f1d59c" stroke-width="1.5" stroke-dasharray="4 5"/>
-            <path d="M76 131 L237 66 L280 133" stroke="#86d5ce" stroke-opacity=".55" stroke-dasharray="3 6"/>
-            <g fill="#f1d59c"><circle cx="76" cy="131" r="4"/><circle cx="180" cy="96" r="4"/><circle cx="280" cy="133" r="4"/></g>
-            <g transform="translate(121 61) rotate(-23)"><path d="M-24-5h15V5h-15zM9-5h15V5H9z" fill="#7daeb2"/><rect x="-7" y="-7" width="14" height="14" rx="2" fill="#d8e6e5"/><path d="M0 7v7" stroke="#f1d59c"/></g>
-            <g transform="translate(237 66) rotate(23)"><path d="M-24-5h15V5h-15zM9-5h15V5H9z" fill="#7daeb2"/><rect x="-7" y="-7" width="14" height="14" rx="2" fill="#d8e6e5"/><path d="M0 7v7" stroke="#f1d59c"/></g>
-            <text x="19" y="213" fill="#b1c7c9" font-family="monospace" font-size="9" letter-spacing="1">SATELLITE QUANTUM LINKS / SCHEMATIC</text>
-          </svg>
+          <img src="./quantum-link-orbits.webp" width="720" height="720" alt="" loading="lazy">
         </div>
       </a>
     </section>
