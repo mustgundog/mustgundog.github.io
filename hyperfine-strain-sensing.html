@@ -1,0 +1,821 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hyperfine strain sensing · Bloch-sphere animation</title>
+<meta name="description" content="An interactive Bloch-sphere visualization of dynamical decoupling and hyperfine strain sensing in rare-earth-ion phase memories.">
+<link rel="icon" type="image/webp" href="./hyperfine-strain-logo.webp">
+<style>
+  :root { color-scheme: light; --page:#fff; --panel:#fff; --line:#d5dfe2; --ink:#18242a; --muted:#54656c; --mint:#007457; --pulse:#ac4b20; --signal:#265caf; --spin:#687e89; --mono:ui-monospace,Consolas,monospace; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--page); color:var(--ink); font:15px/1.5 system-ui,sans-serif; }
+  main { width:min(1220px,100%); margin:auto; padding:38px clamp(16px,4vw,48px) 26px; }
+  a { color:inherit; text-underline-offset:4px; }
+  a:hover { color:var(--mint); }
+  h1,h2,p { margin:0; }
+  h1 { margin:6px 0 7px; font-size:clamp(34px,5.5vw,63px); line-height:1.04; letter-spacing:-.063em; font-weight:650; }
+  h2 { font-size:15px; font-weight:650; letter-spacing:.005em; }
+  .citation,.label,.eyebrow { font:12px/1.35 var(--mono); color:var(--muted); }
+  .citation { color:var(--mint); }
+  .sub { max-width:68ch; color:var(--muted); }
+  header { padding-bottom:25px; border-bottom:1px solid var(--line); }
+  .bar,.controls,.legend { display:flex; flex-wrap:wrap; align-items:center; gap:9px; }
+  .bar { justify-content:space-between; margin:17px 0 2px; }
+  button,select,input[type="number"] { font:inherit; color:var(--ink); background:var(--panel); border:1px solid var(--line); border-radius:7px; padding:7px 12px; }
+  button,select { cursor:pointer; }
+  button:hover,select:hover { border-color:var(--muted); }
+  button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible,#sphere:focus-visible { outline:2px solid var(--signal); outline-offset:3px; }
+  #options-toggle[aria-expanded="true"],#play,.apply { color:#fff; background:var(--mint); border-color:var(--mint); }
+  #options-toggle[aria-expanded="true"]:hover,#play:hover,.apply:hover { background:#005f48; border-color:#005f48; }
+  #play { min-width:85px; font-weight:700; }
+  button:disabled { opacity:.56; cursor:default; }
+  [hidden] { display:none !important; }
+  .frequency { color:var(--muted); font:12px/1.4 var(--mono); }
+  .options { margin-top:10px; padding:15px; background:var(--panel); border:1px solid var(--line); border-radius:12px; }
+  .fields { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; }
+  .fields label { display:grid; gap:5px; align-content:start; }
+  .fields input { width:100%; min-width:0; font-variant-numeric:tabular-nums; background:var(--page); }
+  .fields .unit { color:var(--muted); }
+  .options-actions { display:flex; align-items:center; flex-wrap:wrap; gap:8px 14px; margin-top:13px; }
+  #options-help { flex:1 1 270px; color:var(--muted); font-size:13px; }
+  #options-error { margin-top:8px; color:var(--pulse); font-size:13px; }
+  .grid { display:grid; grid-template-columns:1.06fr 1fr; gap:11px; }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:12px; min-width:0; overflow:hidden; }
+  .sphere { grid-row:span 2; display:flex; flex-direction:column; }
+  .panel-head { display:flex; align-items:baseline; flex-wrap:wrap; justify-content:space-between; column-gap:12px; row-gap:3px; padding:13px 15px 3px; }
+  .figure { display:block; width:100%; min-width:0; }
+  #sphere { height:clamp(260px,34vw,382px); flex:1 0 auto; cursor:grab; touch-action:none; }
+  #sphere:active { cursor:grabbing; }
+  #sphere:focus-visible { outline-offset:-4px; }
+  .trace { height:169px; }
+  .legend { padding:0 15px 12px; gap:6px 15px; color:var(--muted); font-size:12px; }
+  .legend span { display:inline-flex; align-items:center; gap:6px; }
+  .legend i { width:14px; height:2px; display:inline-block; background:var(--swatch); }
+  .legend .dotted { height:0; background:transparent; border-top:2px dotted var(--muted); }
+  .telemetry { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); margin:0 15px 13px; padding-top:11px; border-top:1px solid var(--line); }
+  .telemetry div { min-width:0; }
+  .telemetry .label { display:block; font-size:11px; }
+  .telemetry output { display:block; color:var(--ink); font:clamp(16px,2.4vw,24px)/1.32 var(--mono); letter-spacing:-.04em; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .telemetry .unit { font-size:.58em; letter-spacing:0; color:var(--muted); }
+  .transport { display:grid; gap:8px; padding:13px 0 15px; }
+  .seek-label { display:flex; justify-content:space-between; gap:8px; }
+  input[type="range"] { accent-color:var(--mint); width:100%; margin:0; min-height:22px; cursor:ew-resize; }
+  .controls label { display:flex; align-items:center; gap:7px; color:var(--muted); }
+  .controls .figures { margin-left:auto; }
+  .figure-options { display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:9px 12px; border:1px solid var(--line); border-radius:8px; }
+  .figure-options label { display:flex; align-items:center; gap:7px; color:var(--muted); }
+  #record-status { color:var(--muted); font-size:12px; }
+  #record-status:empty { display:none; }
+  footer { margin-top:15px; padding-top:12px; border-top:1px solid var(--line); color:var(--muted); font-size:13px; }
+  @media (max-width:760px) {
+    main { padding-top:24px; }
+    .grid { grid-template-columns:1fr; }
+    .sphere { grid-row:auto; }
+    #sphere { height:clamp(265px,63vw,385px); }
+    .trace { height:155px; }
+    .controls .figures { margin-left:0; }
+    .fields { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  }
+  @media (max-width:420px) { .fields { grid-template-columns:1fr; } }
+  @media (pointer:coarse) { button,select { min-height:44px; } input[type="range"] { height:35px; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="citation"><a href="https://doi.org/10.1103/w1j9-vdyt">Mustafa Gündoğan · Phys. Rev. B 114, 254103</a></p>
+    <h1>Hyperfine strain sensing</h1>
+    <p class="sub">Follow the spin ensemble as synchronized RF pulses build up strain phase.</p>
+  </header>
+
+  <div class="bar">
+    <button id="options-toggle" type="button" aria-expanded="false" aria-controls="options">Options</button>
+    <p class="frequency" id="settings" aria-live="polite"></p>
+  </div>
+
+  <form id="options" class="options" aria-label="Simulation options" aria-describedby="options-help" hidden>
+    <div class="fields">
+      <label><span>Strain frequency <span class="unit">(kHz)</span></span><input name="strainFrequency" type="number" value="2" min="0.01" max="100" step="any" required></label>
+      <label><span>RF pulse rate <span class="unit">(kHz)</span></span><input name="rfFrequency" type="number" value="4" min="0.01" max="200" step="any" required></label>
+      <label><span>Peak strain-induced shift <span class="unit">(Hz)</span></span><input name="strainShift" type="number" value="57.2958" min="0" max="100000" step="any" required></label>
+      <label><span>Initial strain phase <span class="unit">(°)</span></span><input name="strainPhase" type="number" value="0" min="-360" max="360" step="any" required></label>
+      <label><span>RF pulse duty cycle <span class="unit">(%)</span></span><input name="duty" type="number" value="12" min="1" max="90" step="any" required></label>
+      <label><span>Number of RF pulses</span><input name="pulseCount" type="number" value="16" min="1" max="128" step="1" required></label>
+      <label><span>Static detuning spread σ <span class="unit">(Hz)</span></span><input name="detuningSpread" type="number" value="127.324" min="0" max="100000" step="any" required></label>
+    </div>
+    <div class="options-actions">
+      <button class="apply" type="submit">Apply</button>
+      <p id="options-help">Set the RF rate to twice the strain frequency and the initial phase to 0° to place pulses at the strain zero crossings.</p>
+    </div>
+    <p id="options-error" role="alert" hidden></p>
+  </form>
+
+  <section class="transport" aria-label="Playback controls">
+    <label class="seek-label label" for="seek"><span>Playback position</span><span id="seek-end"></span></label>
+    <input id="seek" type="range" min="0" max="479" step="1" value="0">
+    <div class="controls">
+      <button id="play" type="button">Play</button>
+      <button id="restart" type="button">Restart</button>
+      <label for="speed">Speed <select id="speed"><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option></select></label>
+      <button id="figures" class="figures" type="button" aria-expanded="false" aria-controls="figure-options">Export figure</button>
+      <button id="record" class="record" type="button">Export video</button>
+    </div>
+    <div class="figure-options" id="figure-options" hidden>
+      <label for="figure-panel">Panels <select id="figure-panel"><option value="all">All panels</option><option value="sphere">Bloch sphere</option><option value="wave">AC strain and RF pulses</option><option value="phase">Accumulated strain phase</option></select></label>
+      <label for="figure-format">Format <select id="figure-format"><option value="svg">SVG (vector)</option><option value="png">PNG</option></select></label>
+      <button id="save-figure" type="button">Save figure</button>
+    </div>
+    <output id="record-status" role="status"></output>
+  </section>
+
+  <div class="grid">
+    <section class="panel sphere" aria-labelledby="sphere-title">
+      <div class="panel-head"><h2 id="sphere-title">Bloch sphere</h2><span class="eyebrow" id="control-state">Free evolution</span></div>
+      <canvas class="figure" id="sphere" tabindex="0" role="img" aria-label="Bloch sphere showing 21 pseudospins, their collective vector, and the recent trajectory" aria-describedby="rotation-help"></canvas>
+      <div class="legend">
+        <span><i style="--swatch:var(--spin)"></i>Individual pseudospins</span>
+        <span><i style="--swatch:var(--mint)"></i>Collective spin</span>
+        <span><i style="--swatch:var(--pulse)"></i>RF axis (+y)</span>
+        <span id="rotation-help">Drag or use arrow keys to rotate</span>
+      </div>
+      <div class="telemetry">
+        <div><span class="label">Time</span><output id="time" aria-live="off"></output></div>
+        <div><span class="label">Strain phase</span><output id="phase" aria-live="off"></output></div>
+        <div><span class="label">Coherence</span><output id="coherence" aria-label="Transverse coherence magnitude" aria-live="off"></output></div>
+      </div>
+    </section>
+    <section class="panel" aria-labelledby="wave-title">
+      <div class="panel-head"><h2 id="wave-title">AC strain and RF pulses</h2></div>
+      <canvas class="figure trace" id="wave" role="img" aria-label="Normalized sinusoidal strain and sixteen radio-frequency refocusing pulses versus simulated time"></canvas>
+      <div class="legend"><span><i style="--swatch:var(--signal)"></i>Normalized strain</span><span><i style="--swatch:var(--pulse)"></i>π pulse</span></div>
+    </section>
+    <section class="panel" aria-labelledby="phase-title">
+      <div class="panel-head"><h2 id="phase-title">Accumulated strain phase</h2></div>
+      <canvas class="figure trace" id="phase-chart" role="img" aria-label="Accumulated strain phase in radians versus simulated time for both timing sequences"></canvas>
+      <div class="legend"><span><i style="--swatch:var(--mint)"></i>Current sequence</span><span id="phase-reference" hidden><i class="dotted"></i>2× strain reference</span></div>
+    </section>
+  </div>
+
+  <footer>
+    <p>Browser port of the MATLAB supplementary movies for <cite>Phase-accumulating hyperfine strain sensing with rare-earth-ion phase memories</cite>. Defaults follow the archived movie settings, including a 12% RF duty cycle and finite-duration rotations. Figure 2 uses 8% duty and pulse blanking. <a href="https://journals.aps.org/prb/abstract/10.1103/w1j9-vdyt">Paper and supplemental material</a></p>
+  </footer>
+</main>
+
+<script>
+(() => {
+  'use strict';
+  const detuningSamples = [-.752317443260500,-.570217614832181,-.462088338644780,-.380088376616406,
+    -.311586225739018,-.251202405775028,-.196075692686084,-.144453213422885,-.095138678167100,
+    -.047234155770221,0,.047234155770221,.095138678167100,.144453213422885,.196075692686084,
+    .251202405775028,.311586225739018,.380088376616406,.462088338644780,.570217614832181,.752317443260500];
+  const tau = 2 * Math.PI;
+  const frames = 480;
+  const movieSeconds = 20;
+  const byId = (id) => document.getElementById(id);
+
+  function advance(vector, drive, offset, dt) {
+    const omega = Math.hypot(drive, offset);
+    if (omega < 1e-15) return;
+    const ny = drive / omega;
+    const nz = offset / omega;
+    const c = Math.cos(omega * dt);
+    const s = Math.sin(omega * dt);
+    const [x,y,z] = vector;
+    const parallel = (ny*y + nz*z) * (1-c);
+    vector[0] = c*x + s*(ny*z-nz*y);
+    vector[1] = c*y + s*nz*x + parallel*ny;
+    vector[2] = c*z - s*ny*x + parallel*nz;
+  }
+
+  function simulate(params) {
+    const {strainFrequency,rfFrequency,strainShift,strainPhase,duty,pulseCount,detuningSpread}=params;
+    const msPerPeriod=1/strainFrequency;
+    const frequencyRatio=rfFrequency/strainFrequency;
+    const pulsePeriod = 1 / frequencyRatio;
+    const pulseWidth = duty/100 * pulsePeriod;
+    const total = (pulseCount+1) * pulsePeriod;
+    const angularScale=tau*msPerPeriod/1000;
+    const peakShift=angularScale*strainShift;
+    const strainPhaseRad=strainPhase*Math.PI/180;
+    const detunings=detuningSamples.map((sample) => sample*angularScale*detuningSpread/.4);
+    const largestOffset=Math.abs(detunings[0])+peakShift;
+    const steps = Math.round(total / Math.min(.002,pulseWidth/8,Math.PI/(8*largestOffset)));
+    if (steps>60_000) throw new RangeError('This sequence is too long to simulate interactively. Increase the RF rate, widen the pulses, or reduce the pulse count or frequency shifts.');
+    const dt = total / steps;
+    const pulseCenters = Array.from({length:pulseCount}, (_,k) => (k+1)*pulsePeriod);
+    const frameIndices=Array.from({length:frames},(_,i) => Math.round(i*steps/(frames-1)));
+    const neededSpins=new Set(frameIndices);
+    const drive = new Float64Array(steps);
+    const midway = (i) => .5 * (dt*i + dt*(i+1));
+    for (const center of pulseCenters) {
+      const indices = [];
+      const first = Math.max(0, Math.floor((center-pulseWidth/2)/dt)-1);
+      const last = Math.min(steps-1, Math.ceil((center+pulseWidth/2)/dt)+1);
+      for (let i=first; i<=last; i++) if (Math.abs(midway(i)-center) <= pulseWidth/2) indices.push(i);
+      for (const i of indices) drive[i] = Math.PI / (indices.length*dt);
+    }
+    const freshEnsemble = () => detunings.map(() => [1,0,0]);
+    const spins = freshEnsemble();
+    const reference = freshEnsemble();
+    const samples = [];
+    let theta = 0;
+    let previousAngle = 0;
+    let phase = 0;
+    const mean = (vectors) => [0,1,2].map((k) => vectors.reduce((sum,v) => sum+v[k],0)/vectors.length);
+    for (let i=0; i<=steps; i++) {
+      const average = mean(spins);
+      const ref = mean(reference);
+      const x = Math.cos(theta)*average[0]-Math.sin(theta)*average[2];
+      const xRef = Math.cos(theta)*ref[0]-Math.sin(theta)*ref[2];
+      const y = average[1];
+      const yRef = ref[1];
+      const angle = Math.atan2(y*xRef-x*yRef, x*xRef+y*yRef);
+      phase += Math.atan2(Math.sin(angle-previousAngle),Math.cos(angle-previousAngle));
+      previousAngle = angle;
+      samples.push({ms:i*dt*msPerPeriod, spins:neededSpins.has(i)?spins.map((spin) => spin.slice()):null, average,
+        phase, coherence:Math.hypot(x,y), pulse:drive[i]>0});
+      if (i===steps) break;
+      const strainShift = peakShift * Math.sin(tau*midway(i)+strainPhaseRad);
+      for (let j=0; j<spins.length; j++) {
+        advance(spins[j],drive[i],detunings[j]+strainShift,dt);
+        advance(reference[j],drive[i],detunings[j],dt);
+      }
+      theta += drive[i]*dt;
+    }
+    return {samples, pulseCenters, pulseWidth, end:total*msPerPeriod, frequencyRatio, frameIndices,
+      msPerPeriod, strainPhaseRad};
+  }
+
+  function chartScale(min,max,target) {
+    const desired=(max-min)/target;
+    const power=10**Math.floor(Math.log10(desired));
+    const step=[1,2,2.5,5,10].find((multiple) => multiple*power >= desired)*power;
+    const start=Math.floor(min/step+1e-10);
+    const end=Math.ceil(max/step-1e-10);
+    return {min:start*step,max:end*step,ticks:Array.from({length:end-start+1},(_,i)=>(start+i)*step)};
+  }
+
+  function makeRun(params) {
+    const model=simulate(params);
+    const other=Math.abs(model.frequencyRatio-2)<1e-10?null:simulate({...params,rfFrequency:2*params.strainFrequency});
+    const time=chartScale(0,model.end,5);
+    let min=0, max=.05;
+    for (const sequence of [model,other]) {
+      if (!sequence) continue;
+      for (const sample of sequence.samples) {
+        if (sample.ms>time.max) break;
+        min=Math.min(min,sample.phase);
+        max=Math.max(max,sample.phase);
+      }
+    }
+    const phase=chartScale(min,max,5);
+    return {params,model,other,time,phase};
+  }
+
+  const colors = {ink:'#18242a', muted:'#54656c', faint:'#84989e', grid:'#dce5e7', mesh:'#b7c9cd',
+    pulse:'#ac4b20', mean:'#007457', wave:'#265caf', bg:'#fff'};
+
+  function stroke(ctx,points,color,width=1,dash=[]) {
+    if (points.length<2) return;
+    ctx.beginPath();
+    ctx.moveTo(...points[0]);
+    for (let i=1;i<points.length;i++) ctx.lineTo(...points[i]);
+    ctx.strokeStyle=color;
+    ctx.lineWidth=width;
+    ctx.setLineDash(dash);
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+
+  function drawTrail(ctx,points) {
+    if (points.length<2) return;
+    ctx.save();
+    ctx.lineJoin='round';
+    ctx.lineCap='round';
+    ctx.strokeStyle=colors.mean;
+    ctx.lineWidth=1.8;
+    const last=points.length-1;
+    const segmentLength=Math.max(1,Math.ceil(last/40));
+    let start=points[0];
+    // Interpolate the sampled path, fading by sample age rather than distance on screen.
+    for (let i=1;i<=last;i+=segmentLength) {
+      const end=Math.min(last,i+segmentLength-1);
+      ctx.globalAlpha=.72*((i+end-1)/(2*last))**1.65;
+      ctx.beginPath();
+      ctx.moveTo(...start);
+      for (let j=i;j<=end;j++) {
+        const [x,y]=points[j];
+        if (j===last) { ctx.lineTo(x,y); break; }
+        const [nextX,nextY]=points[j+1];
+        start=[(x+nextX)/2,(y+nextY)/2];
+        ctx.quadraticCurveTo(x,y,...start);
+      }
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  function dot(ctx,x,y,r,color) {
+    ctx.beginPath(); ctx.arc(x,y,r,0,tau); ctx.fillStyle=color; ctx.fill();
+  }
+
+  function arrow(ctx,from,to,color,width,head) {
+    stroke(ctx,[from,to],color,width);
+    const direction = Math.atan2(to[1]-from[1],to[0]-from[0]);
+    if (Math.hypot(to[0]-from[0],to[1]-from[1]) < head) return;
+    ctx.beginPath(); ctx.moveTo(...to);
+    for (const angle of [direction-.47,direction+.47]) {
+      ctx.lineTo(to[0]-head*Math.cos(angle),to[1]-head*Math.sin(angle));
+    }
+    ctx.closePath(); ctx.fillStyle=color; ctx.fill();
+  }
+
+  const azimuth=35*Math.PI/180, elevation=23*Math.PI/180;
+  let viewColumns=[
+    [Math.cos(azimuth),-Math.sin(azimuth)*Math.sin(elevation),Math.sin(azimuth)*Math.cos(elevation)],
+    [Math.sin(azimuth),Math.cos(azimuth)*Math.sin(elevation),-Math.cos(azimuth)*Math.cos(elevation)],
+    [0,Math.cos(elevation),Math.sin(elevation)],
+  ];
+
+  function sphereLayout(width,height) {
+    return {radius:Math.min(width,height)*.364, center:[width*.49,height*.51]};
+  }
+
+  function cross([a,b,c],[x,y,z]) { return [b*z-c*y,c*x-a*z,a*y-b*x]; }
+
+  function dotProduct(a,b) { return a[0]*b[0]+a[1]*b[1]+a[2]*b[2]; }
+
+  function rotateView(axis,sine,cosine) {
+    viewColumns=viewColumns.map((vector) => {
+      const perpendicular=cross(axis,vector);
+      const parallel=dotProduct(axis,vector)*(1-cosine);
+      return vector.map((value,i) => value*cosine+perpendicular[i]*sine+axis[i]*parallel);
+    });
+  }
+
+  function dragPoint(clientX,clientY,canvas) {
+    const bounds=canvas.getBoundingClientRect();
+    const {radius,center}=sphereLayout(bounds.width,bounds.height);
+    const x=(clientX-bounds.left-center[0])/radius;
+    const y=-(clientY-bounds.top-center[1])/radius;
+    const r=Math.hypot(x,y);
+    const z=r<Math.SQRT1_2?Math.sqrt(1-r*r):.5/r;
+    const length=Math.hypot(r,z);
+    return [x/length,y/length,z/length];
+  }
+
+  function drawSphere(ctx,width,height,model,index,orientation=viewColumns) {
+    const {radius,center}=sphereLayout(width,height);
+    const project = (v) => [center[0]+radius*v.reduce((sum,value,i)=>sum+value*orientation[i][0],0),
+      center[1]-radius*v.reduce((sum,value,i)=>sum+value*orientation[i][1],0)];
+    const curve = (point) => Array.from({length:81},(_,i) => project(point(tau*i/80)));
+    const halo = ctx.createRadialGradient(center[0]-radius*.32,center[1]-radius*.37,0,...center,radius);
+    halo.addColorStop(0,'#ffffff'); halo.addColorStop(1,'#edf4f5');
+    dot(ctx,...center,radius,halo);
+    ctx.beginPath(); ctx.arc(...center,radius,0,tau); ctx.strokeStyle=colors.mesh; ctx.lineWidth=1; ctx.stroke();
+    for (const latitude of [-60,-40,-20,0,20,40,60]) {
+      const a=latitude*Math.PI/180;
+      stroke(ctx,curve((t) => [Math.cos(a)*Math.cos(t),Math.cos(a)*Math.sin(t),Math.sin(a)]),
+        latitude===0 ? colors.faint : colors.mesh,1,latitude===0 ? [4,5] : []);
+    }
+    for (let k=0;k<8;k++) {
+      const a=Math.PI*k/8;
+      stroke(ctx,curve((t) => [Math.sin(t)*Math.cos(a),Math.sin(t)*Math.sin(a),Math.cos(t)]),colors.mesh,.8);
+    }
+    ctx.font='12px ui-monospace,Consolas,monospace'; ctx.textAlign='center'; ctx.textBaseline='middle';
+    for (const [k,name] of ['x','y','z'].entries()) {
+      if (Math.hypot(orientation[k][0],orientation[k][1])<.17) continue;
+      const axis=[0,0,0]; axis[k]=1;
+      const point=(factor) => project(axis.map((v) => v*factor));
+      stroke(ctx,[point(-1.06),point(1.06)],colors.faint,1);
+      ctx.fillStyle=colors.muted;
+      ctx.fillText('−'+name,...point(-1.22)); ctx.fillText('+'+name,...point(1.22));
+    }
+    const sample=model.samples[index];
+    const start=Math.max(0,index-Math.round(.8/(model.samples[1].ms/model.msPerPeriod)));
+    const trail=[];
+    const stride=Math.max(1,Math.ceil((index-start)/480));
+    for (let i=start;i<index;i+=stride) trail.push(project(model.samples[i].average));
+    trail.push(project(sample.average));
+    drawTrail(ctx,trail);
+    arrow(ctx,center,project([0,1.04,0]),colors.pulse,sample.pulse?3.5:1.8,8);
+    for (const spin of sample.spins) {
+      const tip=project(spin);
+      arrow(ctx,center,tip,'#687e897d',1,5);
+      dot(ctx,...tip,1.45,'#687e89a6');
+    }
+    arrow(ctx,center,project(sample.average),colors.mean,3.8,12);
+    dot(ctx,...center,2,colors.ink);
+  }
+
+  function drawChart(ctx,width,height,run,index,kind) {
+    const {model,other,time,phase}=run;
+    const phaseChart = kind==='phase';
+    const padding=(phase.max-phase.min)*.05;
+    const min=phaseChart?phase.min-padding:-1.17;
+    const max=phaseChart?phase.max+padding:1.20;
+    const horizontal=phaseChart?phase.ticks:[-1,-.5,0,.5,1];
+    const label=(value) => Number(value.toPrecision(3)).toString();
+    ctx.font='11px ui-monospace,Consolas,monospace';
+    const left=Math.max(56,Math.max(...horizontal.map((value)=>ctx.measureText(label(value)).width))+25);
+    const right=width-17, top=9, bottom=height-36;
+    const x=(ms) => left+ms/time.max*(right-left);
+    const y=(value) => bottom-(value-min)/(max-min)*(bottom-top);
+    const sample=model.samples[index];
+    ctx.textBaseline='middle'; ctx.fillStyle=colors.muted;
+    ctx.textAlign='right';
+    for (const value of horizontal) {
+      stroke(ctx,[[left,y(value)],[right,y(value)]],value===0?colors.mesh:colors.grid,1);
+      ctx.fillText(label(value),left-7,y(value));
+    }
+    ctx.textAlign='center';
+    for (const tick of time.ticks) {
+      stroke(ctx,[[x(tick),top],[x(tick),bottom]],colors.grid,1);
+      ctx.fillText(label(tick),x(tick),bottom+11);
+    }
+    ctx.fillText('Time (ms)',(left+right)/2,height-10);
+    ctx.save(); ctx.translate(9,(top+bottom)/2); ctx.rotate(-Math.PI/2);
+    ctx.fillText(phaseChart?'Phase (rad)':'Amplitude',0,0); ctx.restore();
+    ctx.save(); ctx.beginPath(); ctx.rect(left-5,top,right-left+10,bottom-top); ctx.clip();
+    if (phaseChart) {
+      const trace=(run,stop) => {
+        const points=[];
+        const stride=Math.max(1,Math.floor(run.samples.length/2200));
+        for (let i=0;i<stop;i+=stride) {
+          points.push([x(run.samples[i].ms),y(run.samples[i].phase)]);
+          if (run.samples[i].ms>time.max) return points;
+        }
+        points.push([x(run.samples[stop].ms),y(run.samples[stop].phase)]);
+        return points;
+      };
+      if (other) stroke(ctx,trace(other,other.samples.length-1),'#54656c95',1.25,[3,4]);
+      stroke(ctx,trace(model,model.samples.length-1),'#00745755',1.25);
+      stroke(ctx,trace(model,index),colors.mean,2.4);
+    } else {
+      for (const center of model.pulseCenters) {
+        const start=(center-model.pulseWidth/2)*model.msPerPeriod;
+        const end=(center+model.pulseWidth/2)*model.msPerPeriod;
+        const a=x(start), b=x(end);
+        const active=sample.ms>=start && sample.ms<=end;
+        ctx.fillStyle=active?'#ac4b2099':'#ac4b2040';
+        ctx.fillRect(a,y(1),Math.max(1,b-a),y(0)-y(1));
+        stroke(ctx,[[a,y(1)],[b,y(1)]],colors.pulse,1.2);
+      }
+      const trace=(stop) => {
+        const length=Math.max(401,Math.min(2201,Math.ceil(stop/model.msPerPeriod*24)));
+        return Array.from({length},(_,i) => {
+          const time=stop*i/(length-1);
+          return [x(time),y(Math.sin(tau*time/model.msPerPeriod+model.strainPhaseRad))];
+        });
+      };
+      stroke(ctx,trace(model.end),'#265caf67',1.15);
+      stroke(ctx,trace(sample.ms),colors.wave,2);
+    }
+    const cursor=x(sample.ms);
+    stroke(ctx,[[cursor,top],[cursor,bottom]],'#54656ca6',1,[3,3]);
+    const value=phaseChart?sample.phase:Math.sin(tau*sample.ms/model.msPerPeriod+model.strainPhaseRad);
+    dot(ctx,cursor,y(value),5,colors.bg);
+    dot(ctx,cursor,y(value),3.25,phaseChart?colors.mean:colors.wave);
+    ctx.restore();
+  }
+
+  function withCanvas(canvas,draw) {
+    const {width,height}=canvas.getBoundingClientRect();
+    if (!width || !height) return;
+    const scale=Math.min(2,window.devicePixelRatio || 1);
+    const actualWidth=Math.round(width*scale), actualHeight=Math.round(height*scale);
+    if (canvas.width!==actualWidth || canvas.height!==actualHeight) {
+      canvas.width=actualWidth; canvas.height=actualHeight;
+    }
+    const ctx=canvas.getContext('2d');
+    ctx.setTransform(scale,0,0,scale,0,0);
+    ctx.clearRect(0,0,width,height);
+    draw(ctx,width,height);
+  }
+
+  let frame=0;
+  let position=0;
+  let playing=false;
+  let priorTime;
+  let pendingFrame;
+  const seek=byId('seek');
+  const play=byId('play');
+  const status=byId('record-status');
+  const sphere=byId('sphere');
+  const options=byId('options');
+  const optionsToggle=byId('options-toggle');
+  const optionsError=byId('options-error');
+  const getParams=() => Object.fromEntries([...new FormData(options)].map(([key,value]) => [key,Number(value)]));
+  let run=makeRun(getParams());
+
+  function refreshSphere(index=run.model.frameIndices[frame]) {
+    withCanvas(sphere,(ctx,w,h) => drawSphere(ctx,w,h,run.model,index));
+  }
+
+  function refresh() {
+    const {model}=run;
+    const index=model.frameIndices[frame];
+    const sample=model.samples[index];
+    const readout=(value) => Math.abs(value)>=1000 ? value.toExponential(2) : value.toFixed(Math.abs(value)>=100?1:3);
+    seek.value=String(frame);
+    seek.setAttribute('aria-valuetext',`${sample.ms.toFixed(3)} milliseconds`);
+    byId('time').innerHTML=`${readout(sample.ms)} <span class="unit">ms</span>`;
+    byId('phase').innerHTML=`${readout(sample.phase)} <span class="unit">rad</span>`;
+    byId('coherence').textContent=sample.coherence.toFixed(3);
+    byId('control-state').textContent=sample.pulse?'RF π rotation':'Free evolution';
+    refreshSphere(index);
+    withCanvas(byId('wave'),(ctx,w,h) => drawChart(ctx,w,h,run,index,'wave'));
+    withCanvas(byId('phase-chart'),(ctx,w,h) => drawChart(ctx,w,h,run,index,'phase'));
+  }
+
+  function settingsLabel({strainFrequency,rfFrequency,pulseCount}) {
+    return `Strain ${strainFrequency} kHz · RF ${rfFrequency} kHz · ${pulseCount} ${pulseCount===1?'pulse':'pulses'}`;
+  }
+
+  function refreshSettings() {
+    byId('settings').textContent=settingsLabel(run.params);
+    byId('seek-end').textContent=`0–${run.model.end.toFixed(3).replace(/\.?0+$/,'')} ms`;
+    byId('phase-reference').hidden=!run.other;
+    refresh();
+  }
+
+  function toggleOptions(open) {
+    options.hidden=!open;
+    optionsToggle.setAttribute('aria-expanded',String(open));
+  }
+
+  optionsToggle.addEventListener('click',() => toggleOptions(options.hidden));
+  options.addEventListener('submit',(event) => {
+    event.preventDefault();
+    try { run=makeRun(getParams()); }
+    catch (error) { optionsError.textContent=error.message; optionsError.hidden=false; return; }
+    optionsError.hidden=true;
+    stop(); position=frame=0;
+    toggleOptions(false);
+    optionsToggle.focus();
+    refreshSettings();
+  });
+
+  let drag;
+  sphere.addEventListener('pointerdown',(event) => {
+    if (!event.isPrimary || event.button!==0) return;
+    sphere.setPointerCapture(event.pointerId);
+    drag={id:event.pointerId,point:dragPoint(event.clientX,event.clientY,sphere)};
+  });
+  sphere.addEventListener('pointermove',(event) => {
+    if (drag?.id!==event.pointerId) return;
+    const next=dragPoint(event.clientX,event.clientY,sphere);
+    const axis=cross(drag.point,next);
+    const sine=Math.hypot(...axis);
+    if (sine<1e-8) return;
+    rotateView(axis.map((value)=>value/sine),sine,dotProduct(drag.point,next));
+    drag.point=next;
+    refreshSphere();
+  });
+  sphere.addEventListener('lostpointercapture',() => { drag=undefined; });
+  const arrowAxes={ArrowLeft:[0,-1,0],ArrowRight:[0,1,0],ArrowUp:[-1,0,0],ArrowDown:[1,0,0]};
+  sphere.addEventListener('keydown',(event) => {
+    const axis=arrowAxes[event.key];
+    if (!Array.isArray(axis)) return;
+    event.preventDefault();
+    rotateView(axis,Math.sin(.12),Math.cos(.12));
+    refreshSphere();
+  });
+
+  function stop() {
+    playing=false; priorTime=undefined; cancelAnimationFrame(pendingFrame);
+    play.textContent='Play';
+  }
+
+  function animate(now) {
+    if (!playing) return;
+    if (priorTime!==undefined) position+=(now-priorTime)*(frames-1)/(movieSeconds*1000)*Number(byId('speed').value);
+    priorTime=now;
+    const next=Math.min(frames-1,Math.floor(position));
+    if (next!==frame) { frame=next; refresh(); }
+    if (next===frames-1) stop(); else pendingFrame=requestAnimationFrame(animate);
+  }
+
+  play.addEventListener('click',() => {
+    if (playing) { stop(); return; }
+    if (frame===frames-1) { position=frame=0; refresh(); }
+    playing=true; play.textContent='Pause'; pendingFrame=requestAnimationFrame(animate);
+  });
+  byId('restart').addEventListener('click',() => { position=frame=0; priorTime=undefined; refresh(); });
+  seek.addEventListener('input',() => { position=frame=Number(seek.value); priorTime=undefined; refresh(); });
+  new ResizeObserver(refresh).observe(document.querySelector('.grid'));
+
+  const panelTitles={sphere:'Bloch sphere',wave:'AC strain and RF pulses',phase:'Accumulated strain phase'};
+
+  function figureLegend(ctx,run,kind,x,y) {
+    const items={
+      sphere:[['#687e89','Individual spins'],[colors.mean,'Collective spin'],[colors.pulse,'RF axis']],
+      wave:[[colors.wave,'Normalized strain'],[colors.pulse,'π pulse']],
+      phase:[[colors.mean,'Current sequence'],...(run.other?[[colors.muted,'2× strain reference',[3,4]]]:[])],
+    };
+    ctx.font='14px system-ui';
+    ctx.fillStyle=colors.muted;
+    for (const [color,label,dash] of items[kind]) {
+      stroke(ctx,[[x,y-4],[x+16,y-4]],color,2,dash);
+      ctx.fillText(label,x+23,y);
+      x+=ctx.measureText(label).width+44;
+    }
+  }
+
+  function drawFigure(ctx,run,index,orientation,panel='all') {
+    const {model,params}=run;
+    const sample=model.samples[index];
+    const all=panel==='all';
+    const width=all?1280:760;
+    const height=all?720:530;
+    const attribution='Mustafa Gündoğan · Phys. Rev. B 114, 254103 (2026) · doi:10.1103/w1j9-vdyt';
+    ctx.fillStyle=colors.bg; ctx.fillRect(0,0,width,height);
+    ctx.fillStyle=colors.ink; ctx.font='600 42px system-ui'; ctx.fillText('Hyperfine strain sensing',38,67);
+    ctx.fillStyle=colors.muted; ctx.font='20px system-ui';
+    ctx.fillText(settingsLabel(params),40,103);
+    const render=(x,y,w,h,kind) => {
+      ctx.save(); ctx.translate(x,y);
+      if (kind==='sphere') drawSphere(ctx,w,h,model,index,orientation);
+      else drawChart(ctx,w,h,run,index,kind);
+      ctx.restore();
+    };
+    ctx.textAlign='left'; ctx.textBaseline='alphabetic';
+    if (!all) {
+      ctx.font='600 20px system-ui'; ctx.fillStyle=colors.ink; ctx.fillText(panelTitles[panel],38,149);
+      render(31,162,692,269,panel);
+      figureLegend(ctx,run,panel,38,443);
+      ctx.font='16px ui-monospace,Consolas,monospace'; ctx.fillStyle=colors.mean;
+      ctx.fillText(`${sample.ms.toFixed(3)} ms  ·  ${sample.phase.toFixed(3)} rad  ·  |C| ${sample.coherence.toFixed(3)}`,38,463);
+      ctx.font='14px system-ui'; ctx.fillStyle=colors.muted; ctx.fillText(attribution,38,507);
+      return;
+    }
+    for (const [x,y,w,h] of [[36,133,550,504],[606,133,638,242],[606,395,638,242]]) {
+      ctx.strokeStyle=colors.grid; ctx.lineWidth=1; ctx.strokeRect(x+.5,y+.5,w-1,h-1);
+    }
+    ctx.font='600 20px system-ui'; ctx.fillStyle=colors.ink;
+    for (const [kind,x,y] of [['sphere',55,165],['wave',623,165],['phase',623,427]]) ctx.fillText(panelTitles[kind],x,y);
+    render(36,172,550,391,'sphere');
+    render(617,180,613,170,'wave');
+    render(617,442,613,170,'phase');
+    ctx.font='17px ui-monospace,Consolas,monospace'; ctx.fillStyle=colors.mean;
+    ctx.fillText(`${sample.ms.toFixed(3)} ms  ·  ${sample.phase.toFixed(3)} rad  ·  |C| ${sample.coherence.toFixed(3)}`,55,589);
+    figureLegend(ctx,run,'sphere',55,613);
+    figureLegend(ctx,run,'wave',637,365);
+    figureLegend(ctx,run,'phase',637,627);
+    ctx.font='17px system-ui';
+    ctx.fillText(attribution,38,681);
+  }
+
+  // The figure exports use the same drawing commands as playback, with SVG paths and real text.
+  function svgContext(width,height) {
+    const marks=[], definitions=[], stack=[];
+    const measure=document.createElement('canvas').getContext('2d');
+    const escape=(value) => String(value).replace(/[&<>"']/g,(character)=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[character]));
+    const round=(value) => Number(value.toFixed(3));
+    const point=(x,y) => `${round(x)} ${round(y)}`;
+    let path=[];
+    const stateKeys=['fillStyle','strokeStyle','lineWidth','globalAlpha','lineCap','lineJoin','textAlign','textBaseline','font','dash','transform','clipping'];
+    function element(tag,attributes,content) {
+      marks.push(`<${tag} ${attributes} transform="${ctx.transform.join(' ')}" opacity="${ctx.globalAlpha}"${ctx.clipping?` clip-path="url(#${ctx.clipping})"`:''}${content===undefined?'/>':`>${content}</${tag}>`}`);
+    }
+    function fillStyle(value) {
+      if (typeof value==='string') return value;
+      const {id,geometry,stops}=value;
+      if (!value.emitted) {
+        definitions.push(`<radialGradient id="${id}" gradientUnits="userSpaceOnUse" ${geometry}>${stops.map(([offset,color])=>`<stop offset="${offset}" stop-color="${color}"/>`).join('')}</radialGradient>`);
+        value.emitted=true;
+      }
+      return `url(#${id})`;
+    }
+    function strokeAttributes() {
+      return `stroke="${ctx.strokeStyle}" stroke-width="${ctx.lineWidth}" stroke-linecap="${ctx.lineCap}" stroke-linejoin="${ctx.lineJoin}"${ctx.dash.length?` stroke-dasharray="${ctx.dash.join(' ')}"`:''}`;
+    }
+    let nextId=0;
+    const ctx={
+      fillStyle:'#000', strokeStyle:'#000', lineWidth:1, globalAlpha:1, lineCap:'butt', lineJoin:'miter',
+      textAlign:'left', textBaseline:'alphabetic', font:'10px sans-serif', dash:[], transform:[], clipping:'',
+      save() { stack.push(Object.fromEntries(stateKeys.map((key)=>[key,this[key]]))); },
+      restore() { Object.assign(this,stack.pop()); },
+      translate(x,y) { this.transform=[...this.transform,`translate(${point(x,y)})`]; },
+      rotate(radians) { this.transform=[...this.transform,`rotate(${round(radians*180/Math.PI)})`]; },
+      beginPath() { path=[]; },
+      moveTo(x,y) { path.push(`M${point(x,y)}`); },
+      lineTo(x,y) { path.push(`L${point(x,y)}`); },
+      quadraticCurveTo(x,y,endX,endY) { path.push(`Q${point(x,y)} ${point(endX,endY)}`); },
+      closePath() { path.push('Z'); },
+      rect(x,y,w,h) { path.push(`M${point(x,y)}h${round(w)}v${round(h)}h${round(-w)}Z`); },
+      arc(x,y,radius) {
+        // The shared renderer uses only complete circles.
+        const r=round(radius), start=point(x+radius,y), opposite=point(x-radius,y);
+        path.push(`M${start}A${r} ${r} 0 1 0 ${opposite}A${r} ${r} 0 1 0 ${start}Z`);
+      },
+      clip() { this.clipping=`clip-${++nextId}`; definitions.push(`<clipPath id="${this.clipping}"><path d="${path.join(' ')}"/></clipPath>`); },
+      setLineDash(dash) { this.dash=dash; },
+      fill() { element('path',`d="${path.join(' ')}" fill="${fillStyle(this.fillStyle)}"`); },
+      stroke() { element('path',`d="${path.join(' ')}" fill="none" ${strokeAttributes()}`); },
+      fillRect(x,y,w,h) { element('rect',`x="${x}" y="${y}" width="${w}" height="${h}" fill="${fillStyle(this.fillStyle)}"`); },
+      strokeRect(x,y,w,h) { element('rect',`x="${x}" y="${y}" width="${w}" height="${h}" fill="none" ${strokeAttributes()}`); },
+      createRadialGradient(fx,fy,fr,cx,cy,r) {
+        return {id:`gradient-${++nextId}`,geometry:`fx="${fx}" fy="${fy}" fr="${fr}" cx="${cx}" cy="${cy}" r="${r}"`,stops:[],addColorStop(offset,color){this.stops.push([offset,color]);}};
+      },
+      measureText(value) { measure.font=this.font; return measure.measureText(value); },
+      fillText(value,x,y) {
+        const [prefix,size,family]=this.font.split(/(\d+(?:\.\d+)?)px\s+/);
+        const anchor={center:'middle',right:'end'}[this.textAlign]??'start';
+        const baseline=this.textBaseline==='middle'?'central':'alphabetic';
+        element('text',`x="${round(x)}" y="${round(y)}" text-anchor="${anchor}" dominant-baseline="${baseline}" fill="${fillStyle(this.fillStyle)}" font-family="${escape(family)}" font-size="${size}" font-weight="${prefix.trim()||'400'}"`,escape(value));
+      },
+      serialize(title) {
+        return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}"><title>${escape(title)}</title><defs>${definitions.join('')}</defs>${marks.join('\n')}</svg>`;
+      },
+    };
+    return ctx;
+  }
+
+  function downloadBlob(blob,filename) {
+    const url=URL.createObjectURL(blob);
+    const link=document.createElement('a');
+    link.href=url; link.download=filename;
+    document.body.append(link); link.click(); link.remove();
+    setTimeout(() => URL.revokeObjectURL(url),30_000);
+  }
+
+  const figures=byId('figures');
+  const figureOptions=byId('figure-options');
+  figures.addEventListener('click',() => {
+    figureOptions.hidden=!figureOptions.hidden;
+    figures.setAttribute('aria-expanded',String(!figureOptions.hidden));
+  });
+  byId('save-figure').addEventListener('click',async () => {
+    const panel=byId('figure-panel').value, format=byId('figure-format').value;
+    const width=panel==='all'?1280:760, height=panel==='all'?720:530;
+    const index=run.model.frameIndices[frame];
+    const filename=`hyperfine-strain-${panel}-${run.model.samples[index].ms.toFixed(3)}ms.${format}`;
+    if (format==='svg') {
+      const ctx=svgContext(width,height);
+      drawFigure(ctx,run,index,viewColumns,panel);
+      downloadBlob(new Blob([ctx.serialize(panelTitles[panel]??'Hyperfine strain sensing')],{type:'image/svg+xml'}),filename);
+    } else {
+      const canvas=document.createElement('canvas');
+      canvas.width=width*2; canvas.height=height*2;
+      const ctx=canvas.getContext('2d'); ctx.scale(2,2);
+      drawFigure(ctx,run,index,viewColumns,panel);
+      const png=await new Promise((resolve)=>canvas.toBlob(resolve,'image/png'));
+      if (png) downloadBlob(png,filename);
+      else status.textContent='Figure export failed.';
+    }
+  });
+
+  const record=byId('record');
+  async function exportVideo() {
+    const recording=run;
+    const orientation=viewColumns;
+    const canvas=document.createElement('canvas');
+    canvas.width=1280; canvas.height=720;
+    const mime=['video/webm;codecs=vp9','video/webm;codecs=vp8','video/mp4'].find((type) => MediaRecorder.isTypeSupported(type));
+    if (!mime) { status.textContent='Video export is unavailable in this browser.'; return; }
+    let stream;
+    let videoFrame;
+    record.disabled=true;
+    stop();
+    try {
+      const ctx=canvas.getContext('2d');
+      drawFigure(ctx,recording,0,orientation);
+      stream=canvas.captureStream(30);
+      const recorder=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:4_000_000});
+      const chunks=[];
+      const finished=new Promise((resolve,reject) => {
+        recorder.addEventListener('dataavailable',(event) => { if (event.data.size) chunks.push(event.data); });
+        recorder.addEventListener('stop',() => resolve(new Blob(chunks,{type:mime})),{once:true});
+        recorder.addEventListener('error',() => reject(new Error('Video capture failed.')),{once:true});
+      });
+      recorder.start();
+      const start=performance.now();
+      function recordFrame(now) {
+        const elapsed=Math.min(movieSeconds,Math.max(0,(now-start)/1000));
+        const index=recording.model.frameIndices[Math.floor(elapsed/movieSeconds*(frames-1))];
+        drawFigure(ctx,recording,index,orientation);
+        status.textContent=`Recording ${Math.ceil(elapsed)} / ${movieSeconds} s. Keep this tab open.`;
+        if (elapsed<movieSeconds) videoFrame=requestAnimationFrame(recordFrame);
+        else videoFrame=requestAnimationFrame(() => { if (recorder.state==='recording') recorder.stop(); });
+      }
+      videoFrame=requestAnimationFrame(recordFrame);
+      const movie=await finished;
+      downloadBlob(movie,`hyperfine-strain-rf-${recording.params.rfFrequency}-khz.${mime==='video/mp4'?'mp4':'webm'}`);
+      status.textContent='Video exported.';
+    } catch (error) {
+      status.textContent=error.message || 'Video export failed.';
+    } finally {
+      cancelAnimationFrame(videoFrame);
+      stream?.getTracks().forEach((track) => track.stop());
+      record.disabled=false;
+    }
+  }
+  if ('MediaRecorder' in window && 'captureStream' in HTMLCanvasElement.prototype) record.addEventListener('click',exportVideo);
+  else { record.disabled=true; status.textContent='This browser supports playback. Video export requires canvas capture.'; }
+  refreshSettings();
+})();
+</script>
+</body>
+</html>

@@ -67,6 +67,9 @@ h3 { font-size:17px; line-height:1.4; margin:0 0 8px; font-weight:650; }
 .portrait { width:100%; max-width:280px; justify-self:end; }
 .portrait img { width:100%; height:auto; max-height:280px; aspect-ratio:1 / 1; object-fit:contain; }
 @media (max-width:720px) { .intro { grid-template-columns:1fr; gap:24px; padding:32px 0 44px; } .portrait { max-width:200px; justify-self:start; } .portrait img { max-height:200px; } }
+.project--strain { margin-top:16px; }
+.project--strain .project-visual { background:radial-gradient(ellipse at center,#deeee6,#b7d2c7); }
+.project--strain .project-visual img { width:min(64%,250px); height:auto; }
 </style>
 </head>
 <body>
@@ -220,6 +223,17 @@ h3 { font-size:17px; line-height:1.4; margin:0 0 8px; font-weight:650; }
         </div>
         <div class="project-visual" aria-hidden="true">
           <img src="./quantum-link-orbits.webp" width="720" height="720" alt="" loading="lazy">
+        </div>
+      </a>
+      <a class="project project--strain" href="./hyperfine-strain-sensing.html">
+        <div class="project-text">
+          <h3>Hyperfine Strain Sensing</h3>
+          <p>Explore how radio-frequency pulses shape the strain-induced phase of a rare-earth-ion spin ensemble. Rotate the Bloch sphere, tune the pulse sequence, and export figures or video.</p>
+          <span class="launch">Open interactive visualization <span aria-hidden="true">↗</span></span>
+          <span class="tech">Companion to Phys. Rev. B 114, 254103</span>
+        </div>
+        <div class="project-visual" aria-hidden="true">
+          <img src="./hyperfine-strain-logo.webp" width="400" height="400" alt="" loading="lazy">
         </div>
       </a>
     </section>
