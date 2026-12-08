@@ -19,7 +19,7 @@ a:focus-visible { outline:3px solid #388a82; outline-offset:5px; }
 .top { min-height:88px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
 .wordmark { font-weight:750; font-size:25px; letter-spacing:-.08em; color:var(--ink); text-decoration:none; }
 .wordmark span,.accent { color:var(--accent); }
-nav { display:flex; gap:32px; }
+nav { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px 26px; }
 nav a { font-size:14px; color:var(--muted); text-decoration:none; }
 nav a:hover { color:var(--accent); text-decoration:underline; }
 .intro { padding:68px 0 76px; max-width:790px; }
@@ -70,16 +70,12 @@ h3 { font-size:17px; line-height:1.4; margin:0 0 8px; font-weight:650; }
 .project--strain { margin-top:16px; }
 .project--strain .project-visual { background:radial-gradient(ellipse at center,#deeee6,#b7d2c7); }
 .project--strain .project-visual img { width:min(64%,250px); height:auto; }
-.birgun-list { list-style:none; margin:0; padding:0; }
-.birgun-list li { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:4px 16px; padding:9px 0; border-top:1px solid var(--line,var(--rule)); align-items:baseline; }
-.birgun-list time { white-space:nowrap; color:var(--muted); font-size:.8em; }
-.birgun-list a { overflow-wrap:anywhere; }
 </style>
 </head>
 <body>
   <header class="top wrap">
     <a class="wordmark" href="./" aria-label="Mustafa Gündoğan, homepage">MG<span>.</span></a>
-    <nav aria-label="Main navigation"><a href="#research">Research</a><a href="./publications/">Publications</a><a href="#birgun">BirGün</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#awards">Awards</a><a href="#tools">Tools</a></nav>
+    <nav aria-label="Main navigation"><a href="#research">Research</a><a href="./publications/">Publications</a><a href="./popular-science.html">Popular science writings</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#awards">Awards</a><a href="#tools">Tools</a></nav>
   </header>
   <main class="wrap">
     <section class="intro" aria-labelledby="name">
@@ -216,22 +212,8 @@ h3 { font-size:17px; line-height:1.4; margin:0 0 8px; font-weight:650; }
         </article>
       </div>
     </section>
-    <section class="section" id="birgun" aria-labelledby="birgun-title">
-      <div class="section-label"><span>06</span><h2 id="birgun-title">BirGün articles</h2></div>
-      <ul class="birgun-list">
-        <li><a lang="tr" href="https://www.birgun.net/haber/nazim-hikmetten-spongebob-ve-godzillaya-castle-bravo-faciasi-601903">Nâzım Hikmet’ten SpongeBob ve Godzilla’ya: Castle Bravo faciası</a><time datetime="2025-02-23">23 Feb 2025</time></li>
-        <li><a lang="tr" href="https://www.birgun.net/haber/unutulan-bir-isim-grete-hermann-386920">Unutulan bir isim: Grete Hermann</a><time datetime="2022-05-08">8 May 2022</time></li>
-        <li><a lang="tr" href="https://www.birgun.net/haber/berlin-sokak-lambalari-ve-kuantum-fiziginin-dogusu-376979">Berlin sokak lambaları ve kuantum fiziğinin doğuşu</a><time datetime="2022-02-13">13 Feb 2022</time></li>
-        <li><a lang="tr" href="https://www.birgun.net/haber/haberlesme-sistemi-ve-titanik-373431">Haberleşme sistemi ve Titanik</a><time datetime="2022-01-16">16 Jan 2022</time></li>
-        <li><a lang="tr" href="https://www.birgun.net/haber/astronomide-lazerler-yapay-yildizlar-356845">Astronomide lazerler: Yapay yıldızlar</a><time datetime="2021-08-29">29 Aug 2021</time></li>
-        <li><a lang="tr" href="https://www.birgun.net/haber/uzayda-bulunamamis-hayatlar-344097">Uzayda bulunamamış hayatlar</a><time datetime="2021-05-09">9 May 2021</time></li>
-        <li><a lang="tr" href="https://www.birgun.net/haber/ay-da-cekilmis-fotograflar-ve-kameralarinin-hikayesi-340824">Ay’da çekilmiş fotoğraflar ve kameralarının hikâyesi</a><time datetime="2021-04-11">11 Apr 2021</time></li>
-        <li><a lang="tr" href="https://www.birgun.net/haber/ay-bize-ne-kadar-uzak-337450">Ay bize ne kadar uzak?</a><time datetime="2021-03-14">14 Mar 2021</time></li>
-        <li><a lang="tr" href="https://www.birgun.net/haber/hippiler-soguk-savas-ve-kuantum-fizigi-330715">Hippiler, Soğuk Savaş ve kuantum fiziği</a><time datetime="2021-01-17">17 Jan 2021</time></li>
-      </ul>
-    </section>
     <section class="section" id="tools" aria-labelledby="tools-title">
-      <div class="section-label"><span>07</span><h2 id="tools-title">Research software</h2></div>
+      <div class="section-label"><span>06</span><h2 id="tools-title">Research software</h2></div>
       <a class="project" href="https://satellite-quantum-networks.must-gundog.workers.dev/">
         <div class="project-text">
           <span class="project-kicker">01 / Private research preview</span>
