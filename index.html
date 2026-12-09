@@ -43,7 +43,7 @@ h3 { font-size:17px; line-height:1.4; margin:0 0 8px; font-weight:650; }
 .project { display:grid; grid-template-columns:1.25fr 1fr; border:1px solid #cbd4ce; border-radius:8px; overflow:hidden; background:#fff; color:inherit; text-decoration:none; transition:border-color .15s,box-shadow .15s; }
 .project:hover { border-color:var(--accent); box-shadow:0 6px 22px #1e453b12; }
 .project-text { padding:30px; }
-.project-kicker,.tech { display:block; font-size:11px; color:var(--muted); letter-spacing:.06em; text-transform:uppercase; }
+.tech { display:block; font-size:11px; color:var(--muted); letter-spacing:.06em; text-transform:uppercase; }
 .project h3 { font-family:Georgia,"Times New Roman",serif; font-size:32px; font-weight:400; letter-spacing:-.04em; margin:10px 0; }
 .project p { color:var(--muted); margin:0 0 20px; }
 .launch { display:inline-flex; align-items:center; gap:20px; background:var(--accent); color:#fff; padding:10px 16px; border-radius:4px; font-size:14px; font-weight:600; }
@@ -60,7 +60,7 @@ h3 { font-size:17px; line-height:1.4; margin:0 0 8px; font-weight:650; }
 @media (max-width:720px) { .wrap { padding-inline:24px; } .top { min-height:72px; } nav { flex-wrap:wrap; justify-content:flex-end; gap:4px 16px; } .top { gap:16px; } .intro { padding:44px 0 52px; } .lead { font-size:18px; } .section-grid { grid-template-columns:1fr; gap:14px; } .project { grid-template-columns:1fr; } .project-visual { min-height:0; } .project-text { padding:24px; } }
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .project { transition:none; } }
 
-.intro{max-width:none;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.8fr);gap:64px;align-items:center;padding:64px 0 72px} h1{font-size:clamp(54px,7vw,91px)} .portrait{margin:0;align-self:center} .portrait img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:4px} .links{gap:12px 20px} .project-kicker{color:var(--accent)} .section{padding:36px 0 48px} .section-grid article{border-left:1px solid var(--line);padding-left:18px} .about-text{max-width:780px} @media(max-width:850px){.intro{gap:30px}h1{font-size:clamp(48px,7.8vw,76px)}} @media(max-width:650px){.intro{grid-template-columns:1fr;padding:32px 0 48px;gap:28px}.portrait{max-width:300px}.portrait img{aspect-ratio:1/1}.section-grid article{padding-left:12px}h1{font-size:clamp(48px,12vw,76px)}}
+.intro{max-width:none;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.8fr);gap:64px;align-items:center;padding:64px 0 72px} h1{font-size:clamp(54px,7vw,91px)} .portrait{margin:0;align-self:center} .portrait img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:4px} .links{gap:12px 20px} .section{padding:36px 0 48px} .section-grid article{border-left:1px solid var(--line);padding-left:18px} .about-text{max-width:780px} @media(max-width:850px){.intro{gap:30px}h1{font-size:clamp(48px,7.8vw,76px)}} @media(max-width:650px){.intro{grid-template-columns:1fr;padding:32px 0 48px;gap:28px}.portrait{max-width:300px}.portrait img{aspect-ratio:1/1}.section-grid article{padding-left:12px}h1{font-size:clamp(48px,12vw,76px)}}
 
 /* Compact portrait: override intrinsic image dimensions explicitly. */
 .intro { grid-template-columns:minmax(0,1fr) minmax(0,280px); gap:54px; padding:48px 0 56px; }
@@ -216,7 +216,6 @@ h3 { font-size:17px; line-height:1.4; margin:0 0 8px; font-weight:650; }
       <div class="section-label"><span>06</span><h2 id="tools-title">Research software</h2></div>
       <a class="project" href="https://satellite-quantum-networks.must-gundog.workers.dev/">
         <div class="project-text">
-          <span class="project-kicker">01 / Private research preview</span>
           <h3>Quantum Link Lab</h3>
           <p>An interactive simulator for satellite-assisted quantum networks, including space-based quantum repeaters. Currently available to invited collaborators as a research preview.</p>
           <span class="launch">Launch simulator <span aria-hidden="true">↗</span></span>
