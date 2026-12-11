@@ -40,8 +40,6 @@ h2 { font-size:22px; letter-spacing:-.025em; font-weight:650; margin:0; }
 h3 { font-size:17px; line-height:1.4; margin:0 0 8px; font-weight:650; }
 .section-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:30px; }
 .section-grid p,.about-text p { margin:0 0 12px; color:var(--muted); }
-.talks-list { margin:0; padding-inline-start:1.2em; color:var(--muted); }
-.talks-list li + li { margin-top:10px; }
 .project { display:grid; grid-template-columns:1.25fr 1fr; border:1px solid #cbd4ce; border-radius:8px; overflow:hidden; background:#fff; color:inherit; text-decoration:none; transition:border-color .15s,box-shadow .15s; }
 .project:hover { border-color:var(--accent); box-shadow:0 6px 22px #1e453b12; }
 .project-text { padding:30px; }
@@ -78,7 +76,7 @@ h3 { font-size:17px; line-height:1.4; margin:0 0 8px; font-weight:650; }
 <body>
   <header class="top wrap">
     <a class="wordmark" href="./" aria-label="Mustafa Gündoğan, homepage">MG<span>.</span></a>
-    <nav aria-label="Main navigation"><a href="#research">Research</a><a href="./publications/">Publications</a><a href="./popular-science.html">Popular science writings</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#awards">Awards</a><a href="#tools">Tools</a></nav>
+    <nav aria-label="Main navigation"><a href="#research">Research</a><a href="./publications/">Publications</a><a href="./popular-science.html">Popular science writings</a><a href="#about">About</a><a href="#experience">Experience</a><a href="#education">Education</a><a href="#awards">Awards</a><a href="./talks.html" id="talks">Talks and interviews</a><a href="#tools">Tools</a></nav>
   </header>
   <main class="wrap">
     <section class="intro" aria-labelledby="name">
@@ -215,16 +213,8 @@ h3 { font-size:17px; line-height:1.4; margin:0 0 8px; font-weight:650; }
         </article>
       </div>
     </section>
-    <section class="section" id="talks" aria-labelledby="talks-title">
-      <div class="section-label"><span>06</span><h2 id="talks-title">Talks and interviews</h2></div>
-      <ul class="talks-list">
-        <li><a href="https://www.youtube.com/watch?v=ixBe1gdOa8Q">Quantum clock interferometry with entangled photon pairs and quantum memories</a> · Quantum Probes of Gravity workshop, ESI Vienna · <time>2026</time></li>
-        <li><a href="https://www.youtube.com/watch?v=3alKeSRiSmQ">Towards space-borne quantum memories: ideas and experimental roadmap</a> · KOBİT 6 · <time>2022</time></li>
-        <li><a href="https://www.youtube.com/watch?v=YYX9ULC9Cik">Can We Build an Unhackable Internet?</a> · Einstein Foundation Berlin podcast · <time>2026</time></li>
-      </ul>
-    </section>
     <section class="section" id="tools" aria-labelledby="tools-title">
-      <div class="section-label"><span>07</span><h2 id="tools-title">Research software</h2></div>
+      <div class="section-label"><span>06</span><h2 id="tools-title">Research software</h2></div>
       <a class="project" href="https://satellite-quantum-networks.must-gundog.workers.dev/">
         <div class="project-text">
           <h3>Quantum Link Lab</h3>
