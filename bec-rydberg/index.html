@@ -1,0 +1,2364 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#15343b">
+  <title>Condensate Memory Lab</title>
+  <style>:root{color-scheme:light;--ink:#172e32;--muted:#52686a;--hair:#d3dedd;--paper:#f4f7f6;--teal:#126e70;--optical:#497bb0;--collection:#148578;--bell:#91739c;--store:#b08348;font-family:"Inter","Segoe UI",sans-serif;font-size:16px;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit;color:inherit}button,select,summary,input[type=range]{cursor:pointer}button{border:0;background:transparent}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #d88a32;outline-offset:3px}button:disabled{opacity:.55;cursor:default}button:hover:not(:disabled){filter:brightness(.93)}[hidden]{display:none!important}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.wrap{max-width:1512px;width:calc(100% - clamp(32px,7vw,128px));margin-inline:auto}
+.mast{background:#fcfdfc;border-bottom:1px solid var(--hair)}.mast-inner{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand,.mast nav,.export,.card-heading,.transport,.ends,.dialog-head{display:flex;align-items:center;justify-content:space-between}.brand{gap:9px;font-weight:650;font-size:1.04rem;letter-spacing:-.035em}.brand svg{color:#1a736e;width:37px}.mast nav{gap:18px}.quiet,.export,.reset-button{font-size:.875rem;font-weight:550}.quiet{padding:7px}.export{border:1px solid #bbccca;border-radius:6px;gap:8px;padding:8px 13px;background:#fff}.export svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+.heading{margin:31px 0 23px}.heading h1{font-size:clamp(2rem,3.55vw,3.25rem);letter-spacing:-.057em;font-weight:550;line-height:1.05;margin:0 0 10px}.heading p{color:var(--muted);margin:0;font-size:1rem;line-height:1.5}.workspace,.analysis-grid{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(292px,1fr);gap:18px;align-items:start}.card,.readouts{background:#fcfdfc;border:1px solid var(--hair);border-radius:11px;overflow:hidden}.card-heading{min-height:53px;padding:13px 20px;gap:12px;border-bottom:1px solid var(--hair)}h2{font-size:1.09rem;letter-spacing:-.035em;font-weight:650;margin:0}.secondary,.fine,.stage-description,.metric small,.scan-footer small{color:var(--muted)}.secondary,.fine,.scan-footer small{font-size:.82rem}.scene{position:relative;background:#112d36}.scene canvas{display:block;width:100%;height:clamp(288px,23vw,358px)}.scene-corner,.density-key{position:absolute;top:17px;color:#dae9e6;font-size:.81rem;pointer-events:none}.scene-corner{left:20px;display:flex;align-items:center;gap:8px;background:#14343cbd;border:1px solid #40646b;border-radius:4px;padding:5px 9px}.live-mark{width:6px;height:6px;background:#e6b778;border-radius:50%}.density-key{right:20px;width:88px;font-size:.745rem}.density-key>span{display:block}.density-ramp{height:5px;margin:6px 0 2px;background:linear-gradient(90deg,#173b50,#24677a,#419b9b,#90d3bb,#f0efd1);border-radius:4px}.ends{font-family:Consolas,monospace;font-size:.72rem;color:#c3d5d4}
+.player{padding:14px 19px 13px}.transport{gap:10px}.play{background:#1b5557;color:#fff;font-size:.85rem;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:6px;height:34px;padding:0 12px;min-width:127px}.play-icon{border-left:8px solid currentColor;border-top:5px solid transparent;border-bottom:5px solid transparent;width:0;height:0}.play.playing .play-icon{border:0;border-left:3px solid;border-right:3px solid;width:8px;height:11px}.restart{font-family:"Segoe UI Symbol",sans-serif;font-size:1.3rem;line-height:1;border:1px solid var(--hair);border-radius:6px;height:34px;width:34px}.transport input{flex:1;min-width:40px}.stages{display:grid;grid-template-columns:repeat(6,1fr);gap:3px;margin-top:12px}.stages button{padding:5px 1px 3px;color:var(--muted);font-size:.81rem;border-bottom:2px solid #dce5e3}.stages button[aria-current=step]{border-color:#167971;color:#155f5b;font-weight:650}.stage-description{font-size:.84rem;margin:9px 0 0;line-height:1.42;min-height:1.42em}
+.controls-inner{padding:15px 19px 16px}.field-label,.param-name{font-size:.875rem;font-weight:550}.field-label{display:block;margin-bottom:6px}select{border:1px solid #bacbc9;border-radius:6px;appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m2 2 4 4 4-4' fill='none' stroke='%23476363' stroke-width='1.5'/%3E%3C/svg%3E") right 10px center/12px no-repeat;font-size:.89rem;padding:8px 29px 8px 10px}#design{width:100%;min-height:37px}.reset-button{color:var(--teal);font-size:.82rem;padding:4px 0}.param{margin:12px 0 0}.param-top{display:flex;align-items:center;justify-content:space-between;gap:8px}.number-group{display:inline-flex;align-items:baseline;gap:3px;border-bottom:1px solid #cbd9d5;font-variant-numeric:tabular-nums;color:#185e5a}.number-group input{border:0;background:transparent;font:600 .91rem/1.35 "Segoe UI",sans-serif;text-align:right;width:3.3em;padding:1px 0;color:inherit;appearance:textfield}.number-group input::-webkit-inner-spin-button{appearance:none}.number-group small{font-size:.77rem}.param input[type=range]{width:100%;margin:7px 0 1px}.param-range{display:flex;justify-content:space-between;color:#637777;font-size:.75rem;line-height:1.2;font-variant-numeric:tabular-nums}input[type=range]{--position:0%;height:17px;margin-inline:0;appearance:none;background:transparent}input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:9px;background:linear-gradient(90deg,#4f8c87 var(--position),#dce6e3 var(--position))}input[type=range]::-webkit-slider-thumb{appearance:none;width:13px;height:13px;margin-top:-4.5px;background:#206c67;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #8aa8a2}input[type=range]::-moz-range-track{height:4px;background:#dce6e3}input[type=range]::-moz-range-progress{height:4px;background:#4f8c87}input[type=range]::-moz-range-thumb{width:10px;height:10px;background:#206c67;border:2px solid white;border-radius:50%}
+.setup-readout{border-top:1px solid var(--hair);margin:15px 0 0;padding-top:10px;display:grid;gap:5px}.setup-readout>div{display:flex;justify-content:space-between;gap:4px;font-size:.82rem}.setup-readout dt{color:var(--muted)}.setup-readout dd{margin:0;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}.memory-column{min-width:0;container-type:inline-size}
+.readouts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:12px}
+@container (max-width:575px){
+  .readouts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .metric:nth-child(3){border-left:0}
+  .metric:nth-child(n+3){border-top:1px solid var(--hair)}
+}.metric{padding:16px 19px 14px}.metric+.metric{border-left:1px solid var(--hair)}.metric>div{display:flex;align-items:center;gap:7px;font-size:.9rem;font-weight:550}.metric i{color:var(--muted);font:italic 1rem Georgia,serif}.metric sub{font-size:.66em}.metric-swatch{display:inline-block;width:7px;height:7px;border-radius:2px}.storage{background:var(--store)}.optical{background:var(--optical)}.collection{background:var(--collection)}.bell{background:var(--bell)}.metric strong{display:block;font-size:clamp(1.7rem,2.52vw,2.5rem);letter-spacing:-.055em;font-weight:520;line-height:1.2;margin:5px 0 2px;font-variant-numeric:tabular-nums}.metric strong span{font-size:.55em;margin-left:2px;color:var(--muted)}.metric small{font-size:.80rem}.readouts[aria-busy=true] .metric strong{color:#708582}#run-status{margin:6px 2px 10px;min-height:1.2em;font-size:.8rem;color:var(--muted)}
+.analysis-grid{grid-template-columns:minmax(0,1.5fr) minmax(315px,1fr);align-items:stretch}.analysis-body{padding:14px 19px}.legend,.legend span{display:flex;align-items:center;gap:9px}.legend{gap:16px;flex-wrap:wrap;font-size:.81rem}.legend .line{height:3px;width:16px;border-radius:3px}.legend #scan-state{margin-left:auto}.sweep canvas{display:block;width:100%;height:208px}.sweep .card-heading select{padding-block:5px;font-size:.82rem}.scan-footer{border-top:1px solid var(--hair);padding-top:8px}.scan-footer summary{font-size:.79rem;color:var(--teal);font-weight:550}.scan-footer details{margin-top:6px}.bench-title{font-size:.9rem;font-weight:550}.analysis-body table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.86rem}.analysis-body th,.analysis-body td{text-align:right;padding:6px 0;border-bottom:1px solid #e0e7e5}.analysis-body th{color:var(--muted);font-size:.765rem;font-weight:500}.analysis-body th:first-child,.analysis-body td:first-child{text-align:left}.analysis-body tr:last-child td{border-bottom:0}.benchmark .fine{line-height:1.45;margin:10px 0 0}
+footer{display:flex;justify-content:space-between;gap:10px;font-size:.78rem;color:var(--muted);padding:24px 0 30px}
+dialog{max-width:670px;width:calc(100% - 32px);max-height:85vh;color:var(--ink);padding:0 24px 18px;border:1px solid #afc4c0;border-radius:12px;box-shadow:0 12px 60px #102f3440}dialog::backdrop{background:#0b252cb0}.dialog-head{position:sticky;top:0;background:white;border-bottom:1px solid var(--hair);padding:14px 0}.dialog-head h2{font-size:1.3rem}dialog h3{margin:21px 0 5px;font-size:1rem}dialog p{line-height:1.58;color:#40585b;margin:8px 0;font-size:.94rem}dialog a{color:var(--teal)}
+
+@media(max-width:900px){.wrap{width:calc(100% - 32px)}.workspace{grid-template-columns:minmax(0,1.65fr) minmax(258px,1fr);gap:12px}.controls-inner,.player,.analysis-body{padding-inline:13px}.card-heading,.metric{padding-inline:14px}.analysis-grid{gap:12px}}
+@media(max-width:720px){.mast-inner{min-height:55px}.mast nav{gap:4px}.brand{font-size:.95rem;gap:5px}.brand svg{width:29px}.export{padding:7px 9px}.quiet,.export{font-size:.8rem}.heading{margin:23px 0 16px}.heading p{font-size:.91rem}.workspace,.analysis-grid{grid-template-columns:1fr}.scene canvas{height:clamp(265px,53vw,325px)}.metric{padding:12px 13px}.metric>div{gap:4px;font-size:.83rem}.metric small{font-size:.76rem}.analysis-grid,.workspace{gap:12px}.card-heading{min-height:47px}.density-key{right:12px;top:12px;width:72px}.scene-corner{left:12px;top:12px}footer{flex-direction:column;gap:5px}.stages button{font-size:.73rem}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+@media(max-width:440px){.brand,.mast nav button{white-space:nowrap}.mast nav{gap:6px}#export span{display:none}#export{padding:8px}}
+
+.optical-monitor{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);white-space:nowrap;color:#c5dcd9;background:#12313be3;padding:3px 7px;border-radius:4px;font-size:.77rem;font-variant-numeric:tabular-nums;pointer-events:none}
+#scene{touch-action:none}
+#scene-drag-hint{margin:0;padding:7px 14px;border-bottom:1px solid var(--hair);color:var(--muted);font-size:.77rem;line-height:1.35}
+.scene-preview{display:flex;align-items:center;gap:12px;padding:7px 14px;border-bottom:1px solid var(--hair);background:#eff6f4;color:var(--muted);font-size:.76rem}
+.scene-preview dl{flex:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:0}
+.scene-preview dd{margin:2px 0 0;color:var(--ink);font-weight:650;font-variant-numeric:tabular-nums}
+@media(max-width:440px){.scene-preview{gap:7px;padding-inline:9px;font-size:.71rem}}
+@media(max-width:440px){.optical-monitor{font-size:.70rem;bottom:7px;padding-inline:4px}}
+.gate-panel{margin-top:12px;margin-bottom:18px;scroll-margin-top:12px}
+.gate-panel .card-heading{padding-block:10px}
+.gate-panel .play{min-width:106px}
+.gate-body{display:grid;grid-template-columns:minmax(230px,1fr) minmax(0,2fr)}
+.gate-levels,.gate-traces{padding:17px 20px}
+.gate-levels{background:#f9fbfa;border-right:1px solid var(--hair)}
+.gate-body h3{margin:0 0 5px;font-size:.95rem;font-weight:625}
+.gate-context,.gate-legend,.gate-clock,.gate-phase,.mapping-direction{font-size:.83rem;color:var(--muted)}
+.gate-context{margin:0;line-height:1.45}
+.ladder{max-width:330px;margin:17px 0}
+.level{display:flex;align-items:center;gap:12px}
+.ket{width:32px;font:1.25rem Georgia,serif;color:#456865}
+.upper .ket{color:#755587}
+.level-rail{position:relative;display:block;flex:1;background:#dce7e2;height:5px;border-radius:3px}
+.upper .level-rail{background:#e8e1eb}
+.level-rail b{position:absolute;height:100%;border-radius:3px;background:#51887d}
+.upper .level-rail b{background:#906aa0}
+.level output{min-width:48px;text-align:right;font-size:.87rem;font-variant-numeric:tabular-nums}
+.mapping-direction{display:flex;align-items:center;gap:10px;margin:3px 0 3px 45px;color:#745a82;font-size:.8rem}
+.shape-heading,.path-heading{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.shape-heading{border-top:1px solid var(--hair);margin-top:15px;padding-top:12px}
+.shape-heading h3,.path-heading h3{margin:0;font-size:.91rem;font-weight:650}
+.shape-button{border:1px solid #b5c9c4;border-radius:5px;padding:4px 8px;font-size:.78rem;color:#175d58}
+.shape-button:disabled{color:var(--muted);opacity:.65}
+.shape-readout{display:grid;gap:4px;margin-top:12px}
+.shape-readout strong{font-size:.84rem;font-weight:600;color:#1b625b}
+.shape-readout small,.storage-path p{color:var(--muted);font-size:.81rem;line-height:1.45}
+.storage-path{border-top:1px solid var(--hair);padding:14px 19px;background:#f5f8f6}
+.path-heading>span{font-size:.79rem;color:var(--muted)}
+.path-levels{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;gap:6px;margin:12px 0}
+.path-levels>div{display:grid;justify-items:center;gap:3px;text-align:center}
+.path-levels strong{font-size:1.05rem;font-weight:600}
+.path-levels small,.path-levels span{font-size:.79rem}
+.quantum-level>span{display:inline-block;white-space:nowrap}
+@media(max-width:500px){.path-levels .quantum-level>span{display:block}}
+.path-leg{color:#396e70}.path-leg b{font-size:1.22rem;line-height:1}
+.storage-path p{margin:5px 0 0}
+
+
+
+.dock-coordinates{margin-top:12px;color:#245d59;font-size:.8rem;line-height:1.45;font-weight:600;font-variant-numeric:tabular-nums}
+.scene-heading{flex-wrap:wrap}
+.lab-links{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:12px}
+.lab-links a,.scan-link{display:inline-flex;align-items:center;min-height:32px;color:#245d59;font-size:.84rem;font-weight:550;text-underline-offset:3px}
+#settings,#performance,#plots{scroll-margin-top:12px}
+.tab-strip{display:grid;gap:3px;padding:3px;border:1px solid #d5e0dc;border-radius:7px;background:#edf2f0}
+.tab-strip button{min-width:0;min-height:36px;padding:6px 7px;border:1px solid transparent;border-radius:4px;color:#496461;font-size:.84rem;line-height:1.2;font-weight:550}
+.tab-strip button[aria-pressed=true],.tab-strip button[aria-selected=true]{border-color:#cfdbd6;background:#fff;color:#165854;font-weight:650;box-shadow:0 1px 3px #38524720}
+.scene-tabs{width:max-content;max-width:100%;grid-template-columns:1fr 1fr}
+.settings-tabs{grid-template-columns:repeat(3,minmax(0,1fr));margin:15px 0 14px}
+.field-note{margin:7px 0 0;color:var(--muted);font-size:.8rem;line-height:1.45}
+.field-note:empty{display:none}
+.controls select{width:100%;min-height:38px}
+.scan-link{margin-top:3px}
+.plot-heading{flex-wrap:wrap}
+.plot-picker{flex-wrap:wrap}
+#figure-dialog{max-width:390px}
+#figure-dialog .field-label{margin-top:16px}
+#figure-choice{max-width:100%;width:100%}
+.figure-downloads{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#figure-status:empty{display:none}
+.scene-heading,.spin-profile-heading{flex-wrap:wrap}
+.spin-profile-heading .export{margin-left:auto}
+.plot-picker{display:flex;align-items:center;gap:8px;max-width:100%}
+.plot-picker .field-label{margin:0}
+.plot-picker select{min-height:36px;max-width:100%}
+.controls .number-group input{width:3.75em;min-height:29px}
+.controls [type=range]{height:23px;margin-top:3px}
+.controls [type=range]:disabled{opacity:.54;cursor:default}
+.controls .number-group input:disabled{opacity:.7}
+.controls .param-range{display:grid;grid-auto-flow:column;grid-auto-columns:1fr}
+#gateTime+.param-range{grid-template-columns:1fr 2fr 2fr 1fr}
+.controls .param-range span:not(:first-child):not(:last-child){text-align:center}
+.controls .param-range span:last-child{text-align:right}
+@media(max-width:500px){
+  .lab-links{gap:0 13px}
+  .tab-strip button{min-height:42px}
+  .plot-picker,.plot-picker select{width:100%}
+  .plot-picker select{min-width:0}
+  .controls [type=range]{height:27px}
+}
+
+
+.slice-key{position:absolute;top:17px;right:16px;display:grid;gap:4px;font-size:.75rem;color:#dce7e6;background:#17343dda;padding:4px 6px;border-radius:4px;pointer-events:none}
+.slice-key span,.profile-legend span{display:inline-flex;align-items:center;gap:5px}
+.slice-key i{width:9px;height:7px;background:#ffc86f;border-radius:2px}.slice-key span+span i{background:#7dc3f9}
+.spin-panel{padding:14px 19px}.profile-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--hair)}
+.profile-stats div{display:grid;grid-template-rows:1fr auto;gap:3px}.profile-stats span,.profile-caption,.profile-legend{color:var(--muted);font-size:.8rem}
+.profile-stats strong{font-size:1.2rem;font-weight:600;font-variant-numeric:tabular-nums}.profile-stats div:first-child strong{color:#8e601f}
+.profile-legend{display:flex;gap:14px;margin:6px 0 0}.profile-legend span::before{content:"";width:13px;border-top:2px solid #256977}
+.profile-legend span+span::before{border:0;height:7px;background:#e8bc79}.profile-caption{margin:4px 0 0;line-height:1.45}
+#spin-chart{display:block;width:100%;height:160px}
+@media(max-width:500px){.spin-panel{padding:12px}.scene-heading{gap:6px}.scene-heading .scene-tabs button{font-size:.76rem;padding:5px 6px}.profile-stats span{font-size:.73rem}}
+@media(max-width:500px){.path-levels{gap:3px}.storage-path{padding-inline:13px}.path-levels span,.path-levels small{font-size:.72rem}.path-leg small{font-size:.68rem}}
+#mapping-arrow{width:14px;text-align:center;font-size:1.35rem}
+.gate-phase{border-top:1px solid var(--hair);padding-top:10px;display:flex;max-width:330px;justify-content:space-between;gap:8px}
+.gate-phase strong,.gate-clock output{font-variant-numeric:tabular-nums;color:var(--ink);font-weight:550}
+.gate-legend{display:flex;gap:6px 15px;flex-wrap:wrap}
+.gate-legend span{display:inline-flex;align-items:center;gap:5px}
+.gate-key{width:15px;height:0;border-top:3px solid}
+.memory-key{color:#865ca0}.empty-key{color:#ae7739;border-top-style:dashed}.written-key{color:#138174}
+#gate-plot{display:block;width:100%;height:151px;touch-action:pan-y;cursor:crosshair;margin-top:3px}
+.gate-clock{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#gate-seek{width:100%;margin:1px 0}
+@media(max-width:800px){.gate-levels,.gate-traces{padding:15px}.gate-body{grid-template-columns:minmax(195px,.88fr) minmax(0,1.8fr)}}
+@media(max-width:600px){.gate-body{grid-template-columns:1fr}.gate-levels{border:0;border-bottom:1px solid var(--hair)}.ladder{margin:10px 0}.gate-phase,.ladder{max-width:none}.gate-legend{font-size:.77rem}.gate-panel .card-heading{gap:6px}.gate-panel .play{min-width:90px}}
+
+.mask-controls{border-top:1px solid var(--hair);margin-top:14px;padding-top:12px}
+.mask-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.mask-heading h3{margin:0;font-size:.95rem}
+#mask-toggle{border:1px solid #8da7a3;border-radius:20px;min-width:55px;padding:4px 12px;color:#234d50}
+#mask-toggle[aria-checked=true]{background:#17595c;color:#fff}
+#mask-settings{padding-top:12px}#mask-mode{width:100%}.mask-controls details{margin-top:12px}.mask-controls summary{cursor:pointer;color:#17595c}
+#mask-plot svg{width:100%;height:auto}.mask-key{display:flex;flex-wrap:wrap;gap:8px;font-size:.78rem}
+</style>
+</head>
+<body>
+  <header class="mast"><div class="wrap mast-inner">
+    <div class="brand"><svg aria-hidden="true" viewBox="0 0 42 32"><g fill="none" stroke="currentColor" stroke-width="1.7"><ellipse cx="21" cy="16" rx="18" ry="7" transform="rotate(-24 21 16)"/><ellipse cx="21" cy="16" rx="13" ry="4.3" transform="rotate(-24 21 16)"/></g><circle cx="21" cy="16" r="2" fill="currentColor"/></svg><span>Quantum Link Lab</span></div>
+    <nav aria-label="Lab tools"><button type="button" class="quiet" id="notes-open">Model notes</button>
+      <button type="button" class="export" id="export" aria-label="Export run" title="Export run as CSV" disabled><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M10 2v10m-3.5-3.5L10 12l3.5-3.5M3 13v3h14v-3"/></svg><span>Export CSV</span></button></nav>
+  </div></header>
+  <main class="wrap">
+    <div class="heading"><h1>Condensate memory lab</h1>
+      <p>Write a photon into a Bose–Einstein condensate, couple the stored excitation to a docked atom, and read it back.</p>
+      <nav class="lab-links" aria-label="Jump to section">
+        <a href="#settings">Settings</a><a href="#performance">Results</a><a href="#gate-dynamics">Gate dynamics</a><a href="#plots">Plots</a>
+      </nav>
+    </div>
+    <div class="workspace">
+      <div class="memory-column">
+      <section class="card viewer" id="ats-read" aria-labelledby="seq-title">
+        <div class="card-heading scene-heading"><h2 id="seq-title" class="sr-only">Memory visualization</h2>
+          <div class="tab-strip scene-tabs" role="group" aria-label="Memory view"><button type="button" id="sequence-view" aria-pressed="true" aria-controls="scene sequence-player">Memory sequence</button><button type="button" id="spin-view" aria-pressed="false" aria-controls="scene spin-panel">Stored spin wave</button></div>
+          <button type="button" class="export" id="slice-export" hidden>Export central slice</button>
+        </div>
+        <div class="scene">
+          <canvas id="scene" role="img" aria-describedby="scene-drag-hint" aria-label="Axial ATS geometry. The signal and write control enter from the left. The read control enters from the right and drives emission back through the left port. A communication atom docks outside the condensate at the selected site."></canvas>
+          <div class="scene-corner"><span class="live-mark"></span><span id="phase-name">Write pulse</span></div>
+          <div id="density-key" class="density-key"><span>Density <i>n</i> / <i>n</i>₀</span><div class="density-ramp"></div><div class="ends"><span>0</span><span>1</span></div></div>
+          <div id="slice-key" class="slice-key" hidden><span><i></i>Inside sphere</span><span><i></i>Outside sphere</span></div>
+          <div class="optical-monitor" id="optical-monitor" title="Local time relative to the control peak and instantaneous control Rabi frequency at the cloud center"></div>
+        </div>
+        <p id="scene-drag-hint">Drag the atom to set its docking site. Drag the cloud handles to resize.</p>
+        <div id="scene-preview" class="scene-preview" aria-label="Drag preview" hidden>
+          <span id="preview-label">Preview</span>
+          <dl>
+            <div><dt>Blockade overlap</dt><dd id="preview-overlap">—</dd></div>
+            <div><dt>Collection</dt><dd id="preview-collection">—</dd></div>
+            <div><dt>Bell fidelity</dt><dd id="preview-bell">—</dd></div>
+          </dl>
+        </div>
+        <div class="player" id="sequence-player">
+          <div class="transport"><button class="play" type="button" id="play"><span class="play-icon" aria-hidden="true"></span><span id="play-label">Play sequence</span></button>
+            <button type="button" class="restart" id="restart" aria-label="Restart sequence" title="Restart sequence">↺</button>
+            <input id="seek" type="range" min="0" max="600" step="1" value="44" aria-label="Sequence position">
+          </div>
+          <div id="stages" class="stages" aria-label="Jump to a sequence stage"></div>
+          <p id="stage-description" class="stage-description" aria-live="polite"></p>
+        </div>
+        <section id="spin-panel" class="spin-panel" aria-label="Stored excitation after writing" hidden>
+          <div class="profile-stats">
+            <div><span>Inside blockade sphere</span><strong id="fraction-inside">—</strong></div>
+            <div><span>Mean axial position</span><strong id="mean-spin-z">—</strong></div>
+            <div><span>In entrance half</span><strong id="front-spin">—</strong></div>
+          </div>
+          <div class="path-heading spin-profile-heading"><h3>Axial spin-wave profile</h3><span id="profile-od"></span>
+            <button type="button" class="export" id="spin-export">Export axial profile</button>
+          </div>
+          <div class="profile-legend"><span>All stored excitation</span><span>Inside sphere</span></div>
+          <canvas id="spin-chart" role="img" aria-label="Conditional stored probability density along the cloud axis"></canvas>
+          <p class="profile-caption">The BEC shows a central slice. Brighter color means higher stored density. The curve integrates over the transverse plane and has unit area after a successful write. The gold area is the 3D fraction within <i>r</i><sub>b</sub> = <span id="profile-radius">—</span> of the docked atom.</p>
+        </section>
+        <section class="storage-path" aria-labelledby="path-title">
+          <div class="path-heading"><h3 id="path-title">Optical storage pathway</h3><span>⁸⁷Rb D1 · 795 nm</span></div>
+          <div class="path-levels">
+            <div><small>Reservoir |g⟩</small><strong>5S₁/₂</strong><span class="quantum-level"><span>F = 1,</span> <span>m<sub>F</sub> = <span id="level-g">0</span></span></span></div>
+            <div class="path-leg"><small>Signal</small><b aria-hidden="true">→</b></div>
+            <div><small>Excited |e⟩</small><strong>5P₁/₂</strong><span class="quantum-level"><span>F′ = 2,</span> <span>m<sub>F</sub>′ = <span id="level-e">+1</span></span></span></div>
+            <div class="path-leg"><small>Control</small><b aria-hidden="true">→</b></div>
+            <div><small>Storage |s⟩</small><strong>5S₁/₂</strong><span class="quantum-level"><span>F = 2,</span> <span>m<sub>F</sub> = <span id="level-s">0</span></span></span></div>
+          </div>
+          <p>Writing absorbs a signal photon and emits into the control field, storing one excitation shared across the atoms as a |g⟩–|s⟩ spin wave. Reading reverses these steps. Both optical legs are σ⁺ for absorption.</p>
+          <p id="transition-note"></p>
+        </section>
+      </section>
+        <section class="readouts" id="performance" aria-label="Simulated performance" aria-busy="true">
+          <div class="metric"><div><span class="metric-swatch storage"></span>Storage <i>η<sub>w</sub></i></div><strong id="storage-value">—</strong><small>Incident photon stored</small></div>
+          <div class="metric"><div><span class="metric-swatch optical"></span>Write–read <i>η<sub>wr</sub></i></div><strong id="optical-value">—</strong><small>Backward retrieval without gate</small></div>
+          <div class="metric"><div><span class="metric-swatch collection"></span>Collection <i>q<sub>ph</sub></i></div><strong id="collection-value">—</strong><small>Selected mode after the gate</small></div>
+          <div class="metric"><div><span class="metric-swatch bell"></span>Bell fidelity <i>F<sub>B</sub></i></div><strong id="bell-value">—</strong><small>Two atoms, conditioned on a click</small></div>
+        </section>
+        <p id="run-status" role="status">Calculating the optical field and gate…</p>
+      </div>
+      <section class="card controls" id="settings" aria-labelledby="settings-title">
+        <div class="card-heading"><h2 id="settings-title">Simulation settings</h2><button class="reset-button" type="button" id="reset">Reset to preset</button></div>
+        <div class="controls-inner">
+          <label class="field-label" for="design">Operating point preset</label>
+          <select id="design" aria-describedby="preset-note"><option value="C100">Clock state C · 100 MHz</option><option value="C200">Clock state C · 200 MHz</option><option value="Z100">Zeeman state Z · 100 MHz</option><option value="Z200">Zeeman state Z · 200 MHz</option><option value="custom" disabled>Custom settings</option></select>
+          <p class="field-note" id="preset-note" hidden></p>
+          <div class="tab-strip settings-tabs" role="tablist" aria-label="Simulation settings">
+            <button id="optics-tab" type="button" role="tab" aria-selected="true" aria-controls="optics">Optics and BEC</button>
+            <button id="gate-tab" type="button" role="tab" aria-selected="false" aria-controls="gate" tabindex="-1">Rydberg gate</button>
+            <button id="dock-tab" type="button" role="tab" aria-selected="false" aria-controls="dock-settings" tabindex="-1">Docking site</button>
+          </div>
+          <div id="optics" role="tabpanel" aria-labelledby="optics-tab">
+            <label class="field-label" for="scheme">Storage transition</label>
+            <select id="scheme" aria-describedby="transition-note"><option value="C">C · Clock (mF = 0)</option><option value="Z">Z · Zeeman (mF = +1)</option></select>
+            <div id="optical-inputs"></div>
+            <div class="shape-heading"><h3>BEC radii</h3><button type="button" id="sphere" class="shape-button" title="Set the axial radius equal to the current transverse radius">Make spherical</button></div>
+            <div id="geometry-inputs"></div>
+            <div class="shape-readout"><strong id="cloud-shape"></strong><small>Radii are measured from the center. Size changes keep the selected optical depth and 2.5 µm beam waist fixed.</small></div>
+            <dl class="setup-readout"><div><dt>Condensed atoms</dt><dd id="atom-number">—</dd></div><div><dt>Peak density</dt><dd id="peak-density">—</dd></div><div><dt>Peak optical control</dt><dd id="peak-control">—</dd></div></dl>
+          </div>
+          <div id="gate" role="tabpanel" aria-labelledby="gate-tab" hidden>
+            <div id="gate-inputs"></div>
+            <p class="field-note">A contact-shift multiplier of 1 uses the manuscript value. Set it to 0 to switch off the density-dependent shift.</p>
+            <dl class="setup-readout"><div><dt>Target Rabi frequency Ωₐ/2π</dt><dd id="target-rabi">—</dd></div><div><dt>Blockade radius</dt><dd id="gate-radius">—</dd></div></dl>
+            <section class="mask-controls" aria-labelledby="mask-title">
+              <div class="mask-heading"><h3 id="mask-title">Spatial phase compensation</h3><button id="mask-toggle" type="button" role="switch" aria-checked="false" aria-label="Spatial phase compensation" aria-controls="mask-settings">Off</button></div>
+              <div id="mask-settings" hidden>
+                <label for="mask-mode" class="field-label">Correction profile</label>
+                <select id="mask-mode"><option value="density">Density matched · ideal</option><option value="quadratic">Quadratic phase</option><option value="beams">Shaped light · finite beams</option></select>
+                <p id="mask-help" class="field-note"></p>
+                <div id="mask-gain"></div>
+                <details><summary>Advanced settings</summary><div id="mask-advanced"></div><div id="beam-inputs" hidden><p id="beam-powers" class="field-note"></p></div></details>
+                <dl class="setup-readout"><div><dt>Effective Rydberg exposure</dt><dd id="mask-exposure"></dd></div><div><dt>Elapsed Rydberg sequence</dt><dd id="mask-elapsed"></dd></div><div><dt>Shaping pulse train</dt><dd id="mask-shaping"></dd></div><div><dt>Coherence loss from scattering</dt><dd id="mask-loss"></dd></div></dl>
+                <details id="mask-profile"><summary>Spin wave and phase along the cloud</summary><div id="mask-plot"></div><p class="field-note">Axial averages weighted by written excitation. Residual adds the leading contact phase and the applied correction. Shading shows the normalized excitation profile.</p></details>
+              </div>
+            </section>
+          </div>
+          <div id="dock-settings" role="tabpanel" aria-labelledby="dock-tab" hidden>
+            <label class="field-label" for="dock-policy">Placement</label><select id="dock-policy">
+              <option value="manual">Manual position</option><option value="bell">Maximize Bell fidelity</option><option value="collection">Maximize photon collection</option>
+            </select>
+            <p class="field-note" id="dock-auto-note" hidden>Automatically compares 37 sites when you change the operating point.</p>
+            <div id="dock-inputs"></div>
+            <p class="field-note" id="gap-note">Shortest distance from the atom to the BEC surface.</p>
+            <div class="dock-coordinates" id="dock-coordinates"></div>
+            <p class="field-note" id="dock-feedback" role="status"></p>
+            <a class="scan-link" id="docking-scan-link" href="#plots">View docking scan</a>
+          </div>
+        </div>
+      </section>
+    </div>
+    <section class="card gate-panel" id="gate-dynamics" aria-labelledby="gate-title">
+      <div class="card-heading"><h2 id="gate-title">Rydberg gate dynamics</h2><button class="play" id="gate-play" type="button"><span class="play-icon" aria-hidden="true"></span><span id="gate-play-text">Play gate</span></button></div>
+      <div class="gate-body">
+        <div class="gate-levels">
+          <h3>Collective memory</h3><p class="gate-context">Stored excitation · target in |0ₐ⟩</p>
+          <div class="ladder" aria-label="Collective memory level populations">
+            <div class="level upper"><span class="ket">|R⟩</span><span class="level-rail"><b id="r-bar"></b></span><output id="r-pop">—</output></div>
+            <div class="mapping-direction"><span id="mapping-arrow" aria-hidden="true">↑</span><span id="mapping-name">Promotion</span></div>
+            <div class="level lower"><span class="ket">|S⟩</span><span class="level-rail"><b id="s-bar"></b></span><output id="s-pop">—</output></div>
+          </div>
+          <div class="gate-phase"><span>Final conditional phase</span><strong id="conditional-phase">—</strong></div>
+        </div>
+        <div class="gate-traces">
+          <h3>Rydberg populations</h3>
+          <div class="gate-legend"><span><i class="gate-key memory-key"></i>Memory |R⟩</span><span><i class="gate-key empty-key"></i>Target · empty memory</span><span><i class="gate-key written-key"></i>Target · written memory</span></div>
+          <canvas id="gate-plot" role="img" aria-label="Rydberg populations during promotion, the target pulse and demotion. The target curves compare an empty and a written memory."></canvas>
+          <div class="gate-clock"><label for="gate-seek" id="gate-stage">Gate entry</label><output id="gate-time">0 ns</output></div>
+          <input id="gate-seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Elapsed Rydberg gate time">
+          <p id="target-response" class="gate-context"></p>
+        </div>
+      </div>
+    </section>
+    <div class="analysis-grid" id="plots">
+      <section class="card sweep"><div class="card-heading plot-heading"><h2 id="plot-title">Parameter scan</h2>
+        <div class="plot-picker"><label class="field-label" for="scan-axis">Plot</label><select id="scan-axis">
+          <optgroup label="Optics and BEC"><option value="depth">Optical depth</option><option value="axialRadius">Axial radius</option><option value="radialRadius">Transverse radius</option></optgroup>
+          <optgroup label="Rydberg gate"><option value="gateTime">Target pulse duration</option></optgroup>
+          <optgroup label="Docking site"><option value="dockAngle">Docking position</option><option value="gap">Docking gap</option></optgroup>
+          <optgroup label="Time trace"><option value="pulse">Pulse profiles</option></optgroup>
+        </select><button type="button" class="export" id="figure-open">Export figure</button></div></div>
+        <div class="analysis-body"><div class="legend"><span id="input-legend" hidden><b class="line storage"></b>Input</span><span id="bare-legend"><b class="line optical"></b>Write–read</span><span id="dock-bell-legend" hidden><b class="line bell"></b>Bell fidelity</span><span><b class="line collection"></b><span id="collection-legend">Photon collection</span></span><span class="secondary" id="scan-state" role="status"></span></div>
+        <canvas id="chart" role="img" aria-label="Write–read and selected collection probabilities across the chosen scan"></canvas>
+        <div class="scan-footer"><small id="scan-caption">Other settings are held at the current operating point.</small><details id="scan-table-wrap"><summary>Scan data</summary><table id="scan-table"></table></details></div>
+        </div></section>
+      <section class="card benchmark"><div class="card-heading"><h2>Manuscript comparison</h2><span class="secondary">Table III</span></div>
+        <div class="analysis-body"><div class="bench-title" id="bench-title"></div><table><thead><tr><th>Quantity</th><th>Current run</th><th>Paper</th></tr></thead><tbody id="comparison"></tbody></table>
+        <p id="bench-note" class="fine"></p></div></section>
+    </div>
+  </main>
+  <footer class="wrap"><span>Quantum Link Lab</span><span>Distante, Krutzik &amp; Gündoğan · December 2026 manuscript</span></footer>
+  <dialog id="figure-dialog" aria-labelledby="figure-title">
+    <div class="dialog-head"><h2 id="figure-title">Export figure</h2><form method="dialog"><button class="export">Close</button></form></div>
+    <label class="field-label" for="figure-choice">Figure</label>
+    <select id="figure-choice">
+      <option value="plot">Current plot</option>
+      <option value="gate">Rydberg gate dynamics</option>
+      <option value="spin">Axial spin-wave profile</option>
+      <option value="slice">Stored spin-wave central slice</option>
+      <option value="phase">Spatial phase compensation</option>
+    </select>
+    <p id="figure-format-note">178 × 107 mm · 600 dpi PNG or vector PDF</p>
+    <div class="figure-downloads">
+      <button type="button" class="export" id="figure-png">Download PNG</button>
+      <button type="button" class="export" id="figure-pdf">Download PDF</button>
+    </div>
+    <p id="figure-status" role="status"></p>
+  </dialog>
+  <dialog id="notes" aria-labelledby="notes-title"><div class="dialog-head"><h2 id="notes-title">Model notes</h2><button type="button" class="export" id="notes-close">Close</button></div>
+    <h3>Cloud and optical storage</h3><p>The density slice follows the Thomas–Fermi ellipsoid in Eqs. 16–21 of <em>A broadband optical memory interconnect for reconfigurable neutral-atom processors</em>. The manuscript designs use axial radius R<sub>z</sub> = 12 µm, transverse radius R<sub>⊥</sub> = 4 µm and signal waist 2.5 µm. At fixed central depth and storage transition, the peak density varies as 1/R<sub>z</sub> and the atom number as R<sub>⊥</sub>². Varying only R<sub>z</sub> leaves the bare optical efficiency constant in the independent-ray model. It changes the contact shift and the distances to the docked atom. Changing R<sub>⊥</sub> also changes how much of the optical mode overlaps the cloud. The manuscript target is one docking gap beyond the transverse surface at z = 0.</p>
+    <p>The numerical solver writes a Gaussian photon using a coincident 1.6π Gaussian control pulse and retrieves backward. It integrates linear Maxwell–Bloch equations along independent transverse rays and combines their fields coherently. Scheme C includes both D1 excited hyperfine manifolds. Scheme Z uses the stronger single excited-state transition. The control bandwidth follows Eq. 24 and the pulse parameters in Sec. III C. Atomic optical constants follow Steck. <a href="https://steck.us/alkalidata/rubidium87numbers.pdf" target="_blank" rel="noreferrer">Rubidium 87 D line data</a></p>
+    <h3>Backward ATS geometry</h3><p>The animation uses a collinear realization of Secs. III C and IX B. The input and write control travel along +z. After storage, the read control travels along −z, and the echo returns through the input port along −z. Writing imprints <i>K</i> = <i>k</i><sub>in</sub> − <i>k</i><sub>write</sub>. Reading selects <i>k</i><sub>out</sub> ≈ <i>K</i> + <i>k</i><sub>read</sub>. The envelope solver assumes phase matching. For the 6.835 GHz ground-state splitting, the collinear vacuum wavevector mismatch accumulates about 0.007 rad across the manuscript’s 24 µm axial diameter. <a href="https://arxiv.org/pdf/1710.08902" target="_blank" rel="noreferrer">Saglamyurek et al., Fig. 2</a></p>
+    <p>Blue shows the ATS control. Arrows mark each field’s axial propagation direction. All fields share the condensate’s central axis. A broader translucent control envelope keeps the overlapping fields visible. External propagation distances are compressed. Across the manuscript cloud, the vacuum transit time is 80 fs, so the control illuminates the cloud almost uniformly during a nanosecond pulse. The control brightness follows its Gaussian Rabi envelope. The input and retrieved wave trains use the calculated mode envelopes at the left boundary. Their continuation into the cloud illustrates the spatial overlap. The spin-wave overlay uses the numerical write buildup and the fractional spin population remaining in the readout calculation.</p>
+    <h3>Gate and collection</h3><p>Two opposite-phase 16.67 ns mapping pulses surround the target 2π pulse. The calculation propagates the complex local amplitudes using the scalar C₆ law, a contact shift calibrated to the written spin wave, and 150 µs Rydberg lifetimes (Eqs. 11, 27–42). Each branch is read into the undisturbed backward temporal mode. The gate and conditional Bell fidelities use Eqs. 43, 49 and 67–69.</p>
+    <p>The Bell fidelity assumes identical balanced nodes, phase-matched detection in the selected mode and no Rydberg decay event. Diffraction, added optical noise, motion and storage dephasing are omitted.</p>
+    <h3>Spatial phase compensation</h3><p>The imprint multiplies both complex return paths once after demotion. Two square mapping pulses give an effective exposure of the target duration plus one mapping pulse. A common phase is calibrated relative to the reference arm. The shaped-light model integrates differential D1 shifts and scattering for two tones with three sequential sin² intensity pulses. The blue-to-red intensity ratio cancels the reservoir shift to leading order. Scattering removes coherent amplitude. Detector background and false heralds require a separate calculation.</p>
+    <p>The compensation note’s 10 ns input, 130 ns gate reference gives 75.78% bare write–read, 34.51% uncorrected collection and 71.21% finite-beam collection. The note uses a 44.1 MHz input and 0.95 × 2π optical control area. The interactive solver uses the fixed-target Thomas–Fermi model and 0.8 × 2π control area. The finite-beam implementation uses a 795 nm diffraction wavelength for both D1 tones.</p>
+    <h3>Reference and resolution</h3><p>All interactive runs use a fixed target and a Thomas–Fermi cloud. The distinct Gross–Pitaevskii and 5 µK wavepacket check in Sec. V B gives 51.2% collection and 98.64% conditional Bell fidelity for the 100 MHz clock design. These two values are manuscript references.</p>
+    <p>The browser uses 18 radial quadrature nodes, 64 axial optical-depth cells and 36 azimuthal points. Gaussian pulse centers coincide at write. The retrieved field is integrated through a 220 ns free-emission tail. Small differences from Table III reflect this independent discretization and optical implementation.</p>
+    <h3>Docking position</h3><p>The manuscript site is at the middle of the transverse side. The simulator also samples a meridian of the Thomas–Fermi surface in 5° steps. For ellipse parameter θ the surface coordinates are x = R<sub>⊥</sub> cos θ and z = R<sub>z</sub> sin θ. The atom sits one selected gap farther along the outward surface normal, so its shortest clearance from the ellipsoid stays fixed. Each site uses the same written spin wave. The gate, backward emission into the selected mode and conditional Bell fidelity are evaluated at the new atom position. The optimization assumes a stationary target during the gate and ideal independent addressing. Tweezer-induced shifts, optical crosstalk and transfer motion at these new sites would need a separate experimental check.</p>
+    <h3>Stored spin wave and blockade overlap</h3><p>The Stored spin wave view uses the written excitation density |S<sub>w</sub>|²/η<sub>w</sub> from Eq. 25. The curve integrates this density over each transverse plane. The gold area counts only positions within the sphere of Eq. 27, centered on the docked target, using the fraction of each cylindrical ring inside the sphere. The reported overlap is purely geometric. The gate calculation uses the continuous C₆/r⁶ interaction both inside and outside that radius.</p>
+    <h3>Reading the animation</h3><p>The cloud color shows local atom density divided by the peak. An overlay follows the written spin-wave envelope. Amber denotes storage and violet denotes Rydberg excitation. During the gate its colors follow the spatially averaged memory populations with the target in its dark state. The beam paths, packet motion and docking trajectory are schematic. The pale violet disk marks a slice through the nominal blockade sphere, where the interaction shift at the edge equals the target Rabi frequency. Each stage has its own playback scale.</p>
+    <p>The gate plot uses physical elapsed time. The memory ladder follows a successfully written excitation with the target in |0ₐ⟩. The two target curves start in |1ₐ⟩ and show the probability of occupying |rₐ⟩ during the 2π pulse. The written-memory curve averages local probabilities over the stored spin wave and includes imperfect promotion. All populations carry their no-decay survival weight. Demotion uses the opposite mapping phase. The final conditional phase is the relative phase of the projected two-qubit return amplitudes in Eq. 43, with ideal magnitude 180°.</p>
+  </dialog>
+<script>"use strict";
+
+function createBECModel() {
+  const pi = Math.PI;
+  const paperRadii = {axialRadius:12, radialRadius:4}; // Thomas–Fermi half-axes in µm
+  const waist = 2.5; // Gaussian signal radius in µm
+  const linewidth = 2 * pi * 0.00575; // ns⁻¹, population decay
+  const hyperfine = 2 * pi * 0.816656; // rad/ns
+  const lifetime = 150000; // ns
+  const maskDefaults = {mask:"off",gain:1,mappingMHz:30,scatteringLength:-11.9,
+    beamWaist:12,axialWaist:36,offsetX:0,offsetY:0,offsetZ:0,redMHz:250,blueGHz:150,shapeNs:100};
+  // Signed carrier directions in the phase-matched collinear envelope model.
+  const atsDirections=Object.freeze({signal:1,writeControl:1,readControl:-1,retrieved:-1});
+  const references = {
+    C100: {scheme:"C", bandwidth:100, depth:70, storage:79.69, optical:67.62, collection:53.35, bell:98.46, gate:98.98},
+    C200: {scheme:"C", bandwidth:200, depth:90, storage:70.76, optical:55.81, collection:37.96, bell:98.71, gate:98.56},
+    Z100: {scheme:"Z", bandwidth:100, depth:90, storage:83.94, optical:74.01, collection:66.37, bell:98.24, gate:99.13},
+    Z200: {scheme:"Z", bandwidth:200, depth:140, storage:82.09, optical:71.94, collection:56.75, bell:98.43, gate:98.97}
+  };
+  function preset(id) {
+    const {scheme, bandwidth, depth} = references[id];
+    return {scheme, bandwidth, depth, ...maskDefaults, ...paperRadii, gap:2.5, dockAngle:0, n:100, gateTime:75, contact:1};
+  }
+  function dockingSite(axialRadius, radialRadius, angle) {
+    const theta=angle*pi/180;
+    const s=Math.sin(theta), c=Math.abs(angle)===90?0:Math.cos(theta);
+    const nx=c/radialRadius, nz=s/axialRadius, normal=Math.hypot(nx,nz);
+    return {x:radialRadius*c,z:axialRadius*s,nx:nx/normal,nz:nz/normal};
+  }
+  function geometry(p) {
+    const {axialRadius=paperRadii.axialRadius,radialRadius=paperRadii.radialRadius}=p;
+    const crossSection = 3 * 0.79498 ** 2 / (2 * pi * (p.scheme === "C" ? 4 : 2));
+    const density = 3 * p.depth / (4 * crossSection * axialRadius); // atoms/µm³
+    const atoms = 8*pi/15 * density * radialRadius**2 * axialRadius;
+    const width = 2000 * Math.log(2) / (pi * p.bandwidth); // intensity FWHM, ns
+    const sigma = width / (2 * Math.sqrt(Math.log(2))); // field envelope
+    const controlPeak = 1.6*pi / (sigma*Math.sqrt(2*pi)); // rad/ns
+    const c6 = 16.5e6 * ((p.n - 3.131) / (90 - 3.131)) ** 11; // MHz µm⁶
+    const mappingRate=2*pi*(p.mappingMHz??30)/1000, mappingTime=pi/mappingRate;
+    const targetMHz = 1000 / p.gateTime;
+    // Choose a point on the TF ellipse and move along its outward unit normal.
+    // This holds the shortest target-to-surface distance equal to the gap.
+    const site=dockingSite(axialRadius,radialRadius,p.dockAngle??0);
+    const dock=site.x+p.gap*site.nx, dockZ=site.z+p.gap*site.nz;
+    return {axialRadius, radialRadius, waist, density, atoms, width, sigma, controlPeak, c6, targetMHz, mappingTime, mappingRate,
+      peakMHz:controlPeak*1000/(2*pi), rb:(c6/targetMHz)**(1/6),
+      dock, dockZ, rydbergTime:p.gateTime+2*mappingTime};
+  }
+
+  // Complex arithmetic is only used in the small local gate propagators.
+  const plus = (a,b) => [a[0]+b[0], a[1]+b[1]];
+  const minus = (a,b) => [a[0]-b[0], a[1]-b[1]];
+  const times = (a,b) => [a[0]*b[0]-a[1]*b[1], a[0]*b[1]+a[1]*b[0]];
+  const scale = (a,x) => [a[0]*x, a[1]*x];
+  const norm = a => a[0]**2+a[1]**2;
+  const div = (a,b) => scale(times(a,[b[0],-b[1]]),1/norm(b));
+  const one = [1,0];
+  function phase(z, t) {
+    const ampl = Math.exp(z[1]*t);
+    return [ampl*Math.cos(z[0]*t), -ampl*Math.sin(z[0]*t)];
+  }
+  function pulseModes(detuning, decay) {
+    const d = [detuning, decay];
+    const sq = plus(one,times(d,d));
+    const rootRe = Math.sqrt((Math.hypot(...sq) + sq[0])/2);
+    const q = [rootRe,sq[1]/(2*rootRe)];
+    const upper = scale(plus(q,d),0.5);
+    const lower = div([-0.25,0],upper);
+    return {q,upper,lower};
+  }
+  // Square-pulse evolution exp[-i θ ((0,1),(1,2δ))/2] on the first basis state.
+  function rotation(detuning, decay, angle) {
+    const {q,upper,lower}=pulseModes(detuning,decay);
+    const eLow = phase(lower,angle), eHigh = phase(upper,angle);
+    const coupled = scale(div(minus(eHigh,eLow),q),0.5);
+    return {stay:div(minus(times(upper,eLow),times(lower,eHigh)),q), coupled};
+  }
+  // Optical-depth coordinate u runs from the entrance to the rear of a ray.
+  // The TF axial column CDF is (2 + 3s − s³)/4, s = z/z_edge.
+  function axialFraction(u) { return 2*Math.sin(Math.asin(2*u-1)/3); }
+
+  // Gauss–Legendre integration in physical radius resolves the low-power,
+  // low-optical-depth rays at the rim without truncating the Gaussian tail.
+  function radialQuadrature(count,radialRadius) {
+    const nodes=[];
+    for(let i=0;i<count;i++) {
+      let x=Math.cos(pi*(i+0.75)/(count+0.5)), derivative;
+      for(let iter=0;iter<10;iter++) {
+        let prev=1, curr=x;
+        for(let l=2;l<=count;l++) {
+          const next=((2*l-1)*x*curr-(l-1)*prev)/l;
+          prev=curr; curr=next;
+        }
+        derivative=count*(x*curr-prev)/(x*x-1);
+        const correction=curr/derivative;
+        x-=correction;
+        if(Math.abs(correction)<1e-14) break;
+      }
+      const b=radialRadius*(1-x)/2;
+      const db=radialRadius/((1-x*x)*derivative**2);
+      nodes.push({b,weight:db*4*b/waist**2*Math.exp(-2*(b/waist)**2)});
+    }
+    return nodes;
+  }
+
+  // Resonant Maxwell–Bloch propagation in retarded time. States are complex
+  // amplitudes (P₂,S,P₁) interleaved by cell, normalized per unit optical-depth
+  // coordinate. Coupling g²=dγ/2, where γ is the polarization decay rate.
+  function propagate(cells, depth, clock, initial, timespec, incident, control, direction, spinHistory) {
+    const state = new Float64Array(initial);
+    const k1 = new Float64Array(state.length), k2 = new Float64Array(state.length);
+    const k3 = new Float64Array(state.length), k4 = new Float64Array(state.length);
+    const stage = new Float64Array(state.length);
+    const gamma = linewidth/2, g = Math.sqrt(depth*gamma/2);
+    const ds = g/cells, relative = clock ? 1/Math.sqrt(3) : 0;
+    const {dt, steps} = timespec;
+    const field = new Float64Array(2*(steps+1));
+    function derivative(v,k,source,h,step,record) {
+      let er = source, ei = 0;
+      for (let j=0;j<cells;j++) {
+        const i = 6 * (direction===1 ? j : cells-1-j);
+        const pr=v[i], pj=v[i+1], sr=v[i+2], sj=v[i+3];
+        const ar=v[i+4], aj=v[i+5];
+        const sumR=pr+relative*ar, sumI=pj+relative*aj;
+        const changeR=-ds*sumI, changeI=ds*sumR;
+        const localR=g*(er+0.5*changeR), localI=g*(ei+0.5*changeI);
+        er+=changeR; ei+=changeI;
+        k[i]=-gamma*pr-localI-h*sj;
+        k[i+1]=-gamma*pj+localR+h*sr;
+        k[i+2]=-h*sumI; k[i+3]=h*sumR;
+        if (clock) {
+          k[i+4]=-gamma*ar-hyperfine*aj-relative*(localI+h*sj);
+          k[i+5]=-gamma*aj+hyperfine*ar+relative*(localR+h*sr);
+        }
+      }
+      if (record) { field[step*2]=er; field[step*2+1]=ei; }
+    }
+    for (let t=0;t<=steps;t++) {
+      const a=2*t;
+      derivative(state,k1,incident[a],control[a],t,true);
+      if(spinHistory){
+        let population=0;
+        for(let i=2;i<state.length;i+=6)population+=state[i]**2+state[i+1]**2;
+        spinHistory[t]=population/cells;
+      }
+      if(t===steps) break;
+      for(let i=0;i<state.length;i++) stage[i]=state[i]+dt*k1[i]/2;
+      derivative(stage,k2,incident[a+1],control[a+1],t,false);
+      for(let i=0;i<state.length;i++) stage[i]=state[i]+dt*k2[i]/2;
+      derivative(stage,k3,incident[a+1],control[a+1],t,false);
+      for(let i=0;i<state.length;i++) stage[i]=state[i]+dt*k3[i];
+      derivative(stage,k4,incident[a+2],control[a+2],t,false);
+      for(let i=0;i<state.length;i++) state[i]+=dt/6*(k1[i]+2*k2[i]+2*k3[i]+k4[i]);
+    }
+    return {state,field};
+  }
+  function timeGrid(g, read, maxStep, delay) {
+    const start=-7*g.sigma, end=(7+Math.max(0,delay))*g.sigma+(read?220:0);
+    const steps=Math.ceil((end-start)/maxStep), dt=(end-start)/steps;
+    const control=new Float64Array(2*steps+1), incident=new Float64Array(control.length);
+    for(let i=0;i<control.length;i++) {
+      const t=start+dt*i/2;
+      control[i]=0.5*g.controlPeak*Math.exp(-0.5*(t/g.sigma-(read?0:delay))**2);
+      if(!read) incident[i]=Math.exp(-0.5*(t/g.sigma)**2)/Math.sqrt(Math.sqrt(pi)*g.sigma);
+    }
+    return {start,dt,steps,control,incident};
+  }
+  function opticalWrite(p, options={}) {
+    const g=geometry(p), cells=options.cells||64, shells=options.shells||18;
+    const clock=p.scheme==="C", maxStep=options.dt || (clock?0.25:Math.min(0.45,g.sigma/5));
+    const write=timeGrid(g,false,maxStep,options.delay||0), read=timeGrid(g,true,maxStep,0);
+    const writeSpin=options.pulse?new Float64Array(write.steps+1):null;
+    const history=writeSpin&&new Float64Array(writeSpin.length);
+    const rays=[];
+    let stored=0, meanDensity=0;
+    for(const {b,weight} of radialQuadrature(shells,g.radialRadius)) {
+      const shape=1-(b/g.radialRadius)**2, depth=p.depth*shape**1.5;
+      const {state}=propagate(cells,depth,clock,new Float64Array(6*cells),write,write.incident,write.control,atsDirections.signal,history);
+      if(history)for(let i=0;i<history.length;i++)writeSpin[i]+=weight*history[i];
+      const points=[];
+      for(let k=0;k<cells;k++) {
+        const s=axialFraction((k+0.5)/cells);
+        const density=g.density*shape*(1-s*s), z=g.axialRadius*Math.sqrt(shape)*s;
+        const spin=[state[6*k+2],state[6*k+3]], probability=norm(spin)*weight/cells;
+        stored+=probability; meanDensity+=density*probability;
+        points.push({b,z,density,spin,probability});
+      }
+      rays.push({points,depth,weight});
+    }
+    return {cells,clock,rays,read,stored,meanDensity:meanDensity/stored,
+      writeSpin:writeSpin&&{start:write.start,dt:write.dt,values:writeSpin}};
+  }
+  function readMode(optical, ray, state, spinHistory) {
+    const {cells,clock,read}=optical;
+    return propagate(cells,ray.depth,clock,state,read,read.incident,read.control,atsDirections.retrieved,spinHistory).field;
+  }
+  // Axial marginal of the written excitation, conditional on storage.
+  // Integrate each ray's probability in optical-depth coordinates before
+  // projecting onto z. The off-axis sphere cuts each cylindrical ring in an arc.
+  function storedProfile(g,write) {
+    const bins=144, subdivisions=6, dz=2*g.axialRadius/bins;
+    const total=new Float64Array(bins), inside=new Float64Array(bins);
+    let meanZ=0, entranceFraction=0, insideFraction=0;
+    for(const ray of write.rays){
+      const b=ray.points[0].b, edge=g.axialRadius*Math.sqrt(1-(b/g.radialRadius)**2);
+      const cumulative=[0], weights=[];
+      for(const point of ray.points){
+        const mass=point.probability/write.stored;
+        weights.push(mass);
+        cumulative.push(cumulative[cumulative.length-1]+mass);
+        meanZ+=point.z*mass;
+      }
+      // Reconstruct a linear, nonnegative density inside each optical-depth
+      // cell. Limit its slope at extrema while preserving the cell integral.
+      const slopes=weights.map((mass,k)=>{
+        const left=k?mass-weights[k-1]:weights[1]-mass;
+        const right=k+1<weights.length?weights[k+1]-mass:left;
+        return left*right>0?Math.sign(left)*Math.min(Math.abs(left),Math.abs(right),2*mass):0;
+      });
+      function massThrough(z){
+        const s=Math.max(-1,Math.min(1,z/edge));
+        const u=Math.max(0,Math.min(1,(2+3*s-s**3)/4))*write.cells;
+        const k=Math.min(write.cells-1,Math.floor(u));
+        const t=u-k;
+        return cumulative[k]+t*(weights[k]+.5*slopes[k]*(t-1));
+      }
+      let prev=0;
+      for(let j=0;j<bins*subdivisions;j++){
+        const end=-g.axialRadius+(j+1)*dz/subdivisions;
+        const next=massThrough(end), mass=next-prev;
+        prev=next;
+        if(mass<=0)continue;
+        const z=(Math.max(-edge,end-dz/subdivisions)+Math.min(edge,end))/2;
+        const offset=b*b+g.dock**2+(z-g.dockZ)**2-g.rb**2;
+        const span=2*b*g.dock;
+        const arcFraction=span===0?Number(offset<=0):Math.acos(Math.max(-1,Math.min(1,offset/span)))/pi;
+        const k=Math.floor(j/subdivisions);
+        total[k]+=mass/dz;
+        inside[k]+=mass*arcFraction/dz;
+        insideFraction+=mass*arcFraction;
+        if(k<bins/2)entranceFraction+=mass;
+      }
+    }
+    return {total,inside,dz,meanZ,entranceFraction,insideFraction:Math.min(1,insideFraction)};
+  }
+  function overlap(a,b,dt) {
+    let re=0, im=0;
+    for(let i=0;i<a.length;i+=2) {
+      const w=(i===0||i===a.length-2)?0.5:1;
+      re+=w*(a[i]*b[i]+a[i+1]*b[i+1]);
+      im+=w*(a[i]*b[i+1]-a[i+1]*b[i]);
+    }
+    return [re*dt,im*dt];
+  }
+  // The memory ladder follows the optically dark target |0a>. During the
+  // target pulse, separately measure |ra> for a driven target starting in |1a>.
+  function gateDynamics(p,o,cosPhi) {
+    const g=geometry(p), rate=2*pi/p.gateTime, decay=-1/(2*lifetime);
+    const {mappingRate,mappingTime}=g;
+    const mapSteps=40, targetSteps=100, samples=[];
+    function sample(time) { return {time,storage:0,rydberg:0,empty:null,written:null}; }
+    for(let i=0;i<mapSteps;i++) samples.push(sample(mappingTime*i/mapSteps));
+    for(let i=0;i<=targetSteps;i++) {
+      const row=sample(mappingTime+p.gateTime*i/targetSteps);
+      row.empty=norm(rotation(0,decay/rate,2*pi*i/targetSteps).coupled);
+      row.written=0;samples.push(row);
+    }
+    for(let i=1;i<=mapSteps;i++) samples.push(sample(mappingTime+p.gateTime+mappingTime*i/mapSteps));
+    const hold=Array.from({length:targetSteps+1},(_,i)=>Math.exp(-p.gateTime*i/(targetSteps*lifetime)));
+    for(const ray of o.rays) for(const point of ray.points) {
+      const weight=point.probability/o.stored;
+      const detuning=contactDetuning(p,point.density,o.meanDensity);
+      const delta=[detuning/mappingRate,decay/mappingRate];
+      const promoted=rotation(...delta,pi);
+      const parked=times(promoted.coupled,phase([detuning,decay],p.gateTime));
+      for(let i=0;i<=mapSteps;i++) {
+        const partial=rotation(...delta,pi*i/mapSteps);
+        if(i<mapSteps) {
+          samples[i].storage+=weight*norm(partial.stay);
+          samples[i].rydberg+=weight*norm(partial.coupled);
+        }
+        if(i>0) {
+          // Opposite mapping phase reverses both off-diagonal entries.
+          const rr=plus(partial.stay,times(scale(delta,2),partial.coupled));
+          const s=minus(times(partial.stay,promoted.stay),times(partial.coupled,parked));
+          const r=minus(times(rr,parked),times(partial.coupled,promoted.stay));
+          samples[mapSteps+targetSteps+i].storage+=weight*norm(s);
+          samples[mapSteps+targetSteps+i].rydberg+=weight*norm(r);
+        }
+      }
+      const storedWeight=weight*norm(promoted.stay),rydbergWeight=weight*norm(promoted.coupled);
+      for(let i=0;i<=targetSteps;i++) {
+        const row=samples[mapSteps+i];
+        row.storage+=storedWeight;row.rydberg+=rydbergWeight*hold[i];
+        row.written+=storedWeight*row.empty;
+      }
+      for(const cosine of cosPhi) {
+        const r2=point.b**2+g.dock**2-2*point.b*g.dock*cosine+(point.z-g.dockZ)**2;
+        const {q,upper,lower}=pulseModes(g.c6/(r2**3*g.targetMHz),decay/rate);
+        const angularWeight=rydbergWeight/(cosPhi.length*norm(q));
+        for(let i=1;i<=targetSteps;i++) {
+          const angle=2*pi*i/targetSteps;
+          const hi=Math.exp(angle*upper[1]),lo=Math.exp(angle*lower[1]);
+          // |exp(-iθλ+)−exp(-iθλ−)|²/4, stable at the start of the pulse.
+          const transfer=(hi-lo)**2/4+hi*lo*Math.sin(angle*q[0]/2)**2;
+          samples[mapSteps+i].written+=angularWeight*hold[i]*transfer;
+        }
+      }
+    }
+    return samples;
+  }
+  // Eq. 36 with a_e = −11.9 a₀. Convert MHz per atom/µm³ to rad/ns.
+  function contactDetuning(p,density,mean) {
+    const shiftPerDensity=1.054571817e-34*((p.scatteringLength??-11.9)*5.29177210903e-11)/9.1093837e-31*1e12;
+    return (2*pi/1000)*shiftPerDensity*p.contact*(density-mean);
+  }
+  // D1 clock-state mask. Frequencies are in MHz and durations in ns.
+  function phaseMask(p,g,o) {
+    const exposure=p.gateTime+g.mappingTime;
+    const gain=p.gain??1;
+    const curvature=-contactDetuning(p,g.density,0)*exposure;
+    const uniform=contactDetuning(p,g.density,o.meanDensity)*exposure*gain;
+    const beams=p.mask==="beams" && p.scheme==="C";
+    let beamPhase, beamPowers;
+    if(beams) {
+      const red=p.redMHz, blue=p.blueGHz*1000, splitting=7649.18;
+      const ratio=blue/(red+splitting);
+      // [detuning from g, detuning from s, relative intensity].
+      const tones=[[-red-splitting,-red,1],[blue,blue+splitting,ratio]];
+      const slope=tones.reduce((sum,[dg,ds,intensity])=>sum+intensity*(1/dg-1/ds)/4,0);
+      const duration=p.shapeNs, peak=curvature*gain/(2*pi/1000*duration*.5*slope);
+      // Convert peak squared Rabi frequency (MHz²) into I* (W/m²).
+      const electricField=2*pi*1e6*1.054571817e-34/1.4651e-29;
+      const intensityStar=.5*299792458*8.8541878128e-12*electricField**2*peak;
+      const powerFactor=pi*intensityStar*p.beamWaist*p.axialWaist*1e-6/8;
+      const xy=powerFactor*(p.beamWaist/g.radialRadius)**2;
+      const z=powerFactor*(p.axialWaist/g.axialRadius)**2;
+      beamPowers={redXY:xy,redZ:z,blueXY:ratio*xy,blueZ:ratio*z}; // µW
+      // Tabulate the time integral for a local HG intensity in units of I*.
+      const limit=Math.max((p.beamWaist/g.radialRadius)**2,(p.axialWaist/g.axialRadius)**2)/(2*Math.E);
+      const bins=2048, phases=new Float64Array(bins+1), losses=new Float64Array(bins+1);
+      const steps=48;
+      for(let j=1;j<=bins;j++) for(let k=0;k<steps;k++){
+        const square=peak*(limit*j/bins)*Math.sin(pi*(k+.5)/steps)**2;
+        for(const [dg,ds,intensity] of tones){
+          const power=square*intensity;
+          const rootG=Math.hypot(dg,Math.sqrt(power)), rootS=Math.hypot(ds,Math.sqrt(power));
+          const ug=Math.sign(dg)*power/(2*(rootG+Math.abs(dg)));
+          const us=Math.sign(ds)*power/(2*(rootS+Math.abs(ds)));
+          phases[j]+=(2*pi/1000)*duration/steps*(ug-us);
+          losses[j]+=(2*pi/1000)*5.746*duration/steps*.5*(power/(rootG*(rootG+Math.abs(dg)))+power/(rootS*(rootS+Math.abs(ds))));
+        }
+      }
+      function intensity(u,v,h,wu,wv,R) {
+        const du=1+(h*.795/(pi*wu*wu))**2, dv=1+(h*.795/(pi*wv*wv))**2;
+        return (u/R)**2*Math.exp(-2*((u/wu)**2/du+(v/wv)**2/dv))/(du*Math.sqrt(du*dv));
+      }
+      beamPhase=(x,y,z)=>{
+        x-=p.offsetX;y-=p.offsetY;z-=p.offsetZ;
+        const w=p.beamWaist,v=p.axialWaist,r=g.radialRadius;
+        const values=[intensity(x,z,y,w,v,r),intensity(y,z,x,w,v,r),intensity(z,x,y,v,w,g.axialRadius)];
+        let angle=uniform,loss=0;
+        for(const value of values){
+          const u=Math.min(bins,value*bins/limit), i=Math.min(bins-1,Math.floor(u)), f=u-i;
+          angle+=phases[i]+f*(phases[i+1]-phases[i]);
+          loss+=losses[i]+f*(losses[i+1]-losses[i]);
+        }
+        return [angle,loss];
+      };
+    }
+    function evaluate(point,x,y){
+      if(beams)return beamPhase(x,y,point.z);
+      if(p.mask==="quadratic")return [uniform+gain*curvature*((point.b/g.radialRadius)**2+(point.z/g.axialRadius)**2),0];
+      return [gain*contactDetuning(p,point.density,o.meanDensity)*exposure,0];
+    }
+    return {evaluate,exposure,beamPowers};
+  }
+  function simulate(p,options={},cachedWrite) {
+    const g=geometry(p), o=cachedWrite||opticalWrite(p,options);
+    const mappingRate=g.mappingRate;
+    const mask=p.mask && p.mask!=="off"?phaseMask(p,g,o):null;
+    const phaseRows=options.dynamics&&mask?Array.from({length:48},()=>({mass:0,induced:0,correction:0})):null;
+    let scatterLoss=0;
+    const angles=options.angles||36;
+    const cosPhi=Array.from({length:angles},(_,i)=>Math.cos(2*pi*(i+0.5)/angles));
+    const sinPhi=cosPhi.map((_,i)=>Math.sin(2*pi*(i+.5)/angles));
+    const rate=2*pi/p.gateTime, decay=-1/(2*lifetime);
+    const b0=rotation(0,decay/rate,2*pi).stay;
+    const fields=Array.from({length:3},()=>new Float64Array(2*(o.read.steps+1)));
+    const readSpin=options.pulse?new Float64Array(o.read.steps+1):null;
+    const history=readSpin&&new Float64Array(readSpin.length);
+    let avg0=[0,0], avg1=[0,0], shiftVariance=0;
+    for(const ray of o.rays) {
+      const states=fields.map(()=>new Float64Array(6*o.cells));
+      for(const [k,point] of ray.points.entries()) {
+        const detuning=contactDetuning(p,point.density,o.meanDensity);
+        const deltaMHz=detuning*1000/(2*pi);
+        const map=rotation(detuning/mappingRate,decay/mappingRate,pi);
+        const bypass=times(map.stay,map.stay);
+        const via=times(scale(times(map.coupled,map.coupled),-1),phase([detuning,decay],p.gateTime));
+        let c0=plus(bypass,via),meanMask=[0,0],target=[0,0],meanPhase=0;
+        const symmetric=mask&&p.mask!=="beams"?mask.evaluate(point,point.b,0):null;
+        for(const [j,c] of cosPhi.entries()) {
+          const r2=point.b**2+g.dock**2-2*point.b*g.dock*c+(point.z-g.dockZ)**2;
+          let driven=rotation(g.c6/(r2**3*g.targetMHz),decay/rate,2*pi).stay;
+          if(mask){
+            const [angle,loss]=symmetric||mask.evaluate(point,point.b*c,point.b*sinPhi[j]);
+            const imprint=phase([-angle,-loss/2],1);
+            meanMask=plus(meanMask,imprint);
+            driven=times(driven,imprint);
+            scatterLoss+=point.probability*(-Math.expm1(-loss))/(angles*o.stored);
+            meanPhase+=angle/angles;
+          }
+          target=plus(target,driven);
+        }
+        meanMask=mask?scale(meanMask,1/angles):one;
+        c0=times(c0,meanMask);
+        const c1=plus(times(times(b0,bypass),meanMask),times(scale(target,1/angles),via));
+        if(phaseRows){
+          const i=Math.min(47,Math.max(0,Math.floor(24*(point.z/g.axialRadius+1))));
+          const row=phaseRows[i];
+          row.mass+=point.probability;
+          row.induced-=point.probability*detuning*mask.exposure;
+          row.correction+=point.probability*meanPhase;
+        }
+        for(const [j,s] of [point.spin,times(point.spin,c0),times(point.spin,c1)].entries()) {
+          states[j][6*k+2]=s[0]; states[j][6*k+3]=s[1];
+        }
+        avg0=plus(avg0,scale(c0,point.probability/o.stored));
+        avg1=plus(avg1,scale(c1,point.probability/o.stored));
+        shiftVariance+=deltaMHz**2*point.probability/o.stored;
+      }
+      for(const [j,state] of states.entries()) {
+        const track=j>0&&history;
+        const output=readMode(o,ray,state,track);
+        if(track)for(let i=0;i<history.length;i++)readSpin[i]+=.5*ray.weight*history[i];
+        for(let i=0;i<output.length;i++) fields[j][i]+=ray.weight*output[i];
+      }
+    }
+    const optical=overlap(fields[0],fields[0],o.read.dt)[0];
+    const projection=f=>scale(overlap(fields[0],f,o.read.dt),1/Math.sqrt(optical));
+    const t0=projection(fields[1]), t1=projection(fields[2]);
+    const collection=(norm(t0)+norm(t1))/2, empty=(1+norm(b0))/2;
+    const herald=collection*empty;
+    const bell=(norm(times(plus(t0,t1),minus(one,b0)))+
+                norm(times(minus(t0,t1),plus(one,b0))))/(16*herald);
+    const trace=1+norm(b0)+norm(avg0)+norm(avg1);
+    const gate=(Math.sqrt(norm(minus(one,b0)))+Math.sqrt(norm(plus(avg0,avg1))))**2/(4*trace);
+    const result={storage:o.stored,optical,collection,bell,gate,herald,spread:Math.sqrt(shiftVariance)};
+    result.maskScattering=scatterLoss;
+    if(mask?.beamPowers)result.beamPowers=mask.beamPowers;
+    if(phaseRows)result.phaseRows=phaseRows;
+    if(options.dynamics) {
+      result.dynamics=gateDynamics(p,o,cosPhi);
+      const reference=times(avg0,b0);
+      const relative=times(avg1,[reference[0],-reference[1]]);
+      result.conditionalPhase=norm(relative)>1e-16?Math.atan2(relative[1],relative[0])*180/pi:null;
+    }
+    if(options.pulse) {
+      result.writeSpin=o.writeSpin;
+      result.readSpin={start:o.read.start,dt:o.read.dt,values:readSpin};
+      // The accepted read mode is the normalized undisturbed field (Eq. 26).
+      // Show the main pulse window; the efficiencies above use the entire tail.
+      result.pulse=[];
+      for(let j=0;j<=o.read.steps;j++) {
+        const time=o.read.start+j*o.read.dt;
+        if(time>Math.max(30,10*g.sigma))break;
+        if(time < -7*g.sigma)continue;
+        const read=fields[0][2*j]**2+fields[0][2*j+1]**2;
+        result.pulse.push({time,input:Math.exp(-((time/g.sigma)**2))/(Math.sqrt(pi)*g.sigma),
+          optical:read,collection:read*collection/optical});
+      }
+    }
+    return result;
+  }
+  return {preset,references,geometry,dockingSite,opticalWrite,simulate,atsDirections,storedProfile};
+}
+if (typeof module !== "undefined" && module.exports) module.exports=createBECModel();
+</script>
+<script>"use strict";
+
+// Local retarded time is referenced to the control peak at the cloud center.
+function atsFrame(writing,progress,g,result,directions) {
+  const time=(progress-.5)*16*g.sigma;
+  const gaussian=t=>Math.exp(-.5*(t/g.sigma)**2);
+  const dir=writing?directions.writeControl:directions.readControl;
+  const signalDir=writing?directions.signal:directions.retrieved;
+  const series=writing?result?.writeSpin:result?.readSpin;
+  let spinFraction=0;
+  if(series){
+    const index=Math.max(0,Math.min(series.values.length-1,(time-series.start)/series.dt));
+    const i=Math.floor(index),next=Math.min(i+1,series.values.length-1);
+    const population=series.values[i]+(index-i)*(series.values[next]-series.values[i]);
+    const reference=writing?result.storage:series.values[0];
+    if(reference>0)spinFraction=Math.min(1,population/reference);
+  }
+  const pulse=result?.pulse;
+  function signalEnvelope(t) {
+    if(writing)return gaussian(t);
+    if(!pulse?.length||t<pulse[0].time||t>pulse.at(-1).time)return 0;
+    const index=(t-pulse[0].time)/(pulse[1].time-pulse[0].time);
+    const i=Math.min(pulse.length-1,Math.floor(index)),next=Math.min(pulse.length-1,i+1);
+    const flux=pulse[i].collection+(index-i)*(pulse[next].collection-pulse[i].collection);
+    return Math.sqrt(Math.max(0,flux)*Math.sqrt(Math.PI)*g.sigma);
+  }
+  return {writing,time,dir,signalDir,axialRadius:g.axialRadius,sigma:g.sigma,controlMHz:g.peakMHz*gaussian(time),
+    controlEnvelope:gaussian,signalEnvelope,spinFraction};
+}
+
+function drawAtsPulses(ctx,w,cx,cy,rx,ry,left,frame,label,arrow,line) {
+  const {writing,time,dir,signalDir,sigma}=frame;
+  const lo=left-6,hi=w-lo,front=cx-rx,back=cx+rx;
+  const controlColor="#9bceff",signalColor=writing?"#ffcd81":"#ffaca5";
+  // Keep the current TF half-length at its physical vacuum delay. The external
+  // paths are compressed so the pulse entering each port can be followed.
+  const halfTransit=frame.axialRadius*1e-6/299792458*1e9;
+  function flight(x) {
+    if(x<front)return -halfTransit-5.7*sigma*(front-x)/(front-lo);
+    if(x>back)return halfTransit+5.7*sigma*(x-back)/(hi-back);
+    return (x-cx)*halfTransit/rx;
+  }
+  function pulseLane(start,end,sign,envelope,color,control) {
+    const y=cy;
+    function amp(x) {
+      const field=envelope(time-sign*flight(x));
+      if(control||x<=front)return field;
+      // Extend the port envelope through the optical mode for the schematic.
+      // A soft edge keeps the view distinct from a propagation-field solution.
+      const u=Math.min(1,(x-front)/(end-front));
+      return field*(1-u*u*u*u);
+    }
+    const height=control?Math.min(18,.36*ry):Math.min(12,.25*ry);
+    if(control)line(start,y,end,y,"#88bfe84a");
+    ctx.save();ctx.fillStyle=color;ctx.globalAlpha=control ? .20 : .24;
+    ctx.beginPath();ctx.moveTo(start,y);
+    for(let x=start;x<end;x+=2)ctx.lineTo(x,y-height*amp(x));
+    ctx.lineTo(end,y-height*amp(end));
+    for(let x=end;x>start;x-=2)ctx.lineTo(x,y+height*amp(x));
+    ctx.closePath();ctx.fill();ctx.globalAlpha=1;
+    const ink=ctx.createLinearGradient(start,0,end,0);
+    const steps=Math.max(2,Math.ceil((end-start)/6));
+    for(let i=0;i<=steps;i++){
+      const amplitude=amp(start+(end-start)*i/steps);
+      const alpha=Math.round(255*Math.min(1,2*amplitude)).toString(16).padStart(2,"0");
+      ink.addColorStop(i/steps,color+alpha);
+    }
+    ctx.strokeStyle=ink;ctx.globalAlpha=control?.72:.90;
+    ctx.lineWidth=control?2.4:1.9;ctx.beginPath();
+    const period=w<490?13:18;
+    for(let x=start;x<=end;x++){
+      const phase=(x-front)*2*Math.PI/period-sign*time/sigma*3.4;
+      const yp=y+height*amp(x)*Math.sin(phase);
+      if(x===start)ctx.moveTo(x,yp);else ctx.lineTo(x,yp);
+    }
+    ctx.stroke();
+    ctx.restore();
+  }
+  pulseLane(lo,hi,dir,frame.controlEnvelope,controlColor,true);
+  pulseLane(lo,back,signalDir,frame.signalEnvelope,signalColor,false);
+  const port=writing?left:w-left;
+  label(writing?"Write control · +z":"Read control · −z",port,cy-24,controlColor,writing?"left":"right");
+  arrow(writing?lo+2:hi-2,cy-17,dir*22,0,controlColor);
+  arrow(writing?lo+2:lo+24,cy+18,signalDir*22,0,signalColor);
+  label(writing?"Input photon · +z":"Retrieved photon · −z",left,cy+35,signalColor);
+}
+</script>
+<script>"use strict";
+
+function createScene(canvas) {
+  const ctx=canvas.getContext("2d");
+  const colors=[[21,55,69],[32,91,112],[55,141,151],[118,191,173],[194,222,182],[242,238,202]];
+  const mix=(a,b,t)=>a+(b-a)*t;
+  const clamp=x=>Math.min(1,Math.max(0,x));
+  const width=540,height=180;
+  let cloud,stored,rydberg,insideSpin,outsideSpin,frame,spinData=null;
+  function raster(){
+    const surface=document.createElement("canvas");
+    surface.width=width;
+    surface.height=height;
+    return surface;
+  }
+  function tint(source,color){
+    const surface=raster(), context=surface.getContext("2d");
+    context.drawImage(source,0,0);
+    context.globalCompositeOperation="source-in";
+    context.fillStyle=color;
+    context.fillRect(0,0,width,height);
+    return surface;
+  }
+  function getSpin(b,z) {
+    const {rays,radialRadius,axialRadius,waist,peak}=spinData;
+    if(b>=radialRadius) return 0;
+    let m=0;
+    while(m+1<rays.length && rays[m+1].b<b) m++;
+    const a=rays[m], c=rays[Math.min(m+1,rays.length-1)];
+    const shape=1-(b/radialRadius)**2, az=z/(axialRadius*Math.sqrt(shape));
+    if(Math.abs(az)>=1) return 0;
+    const u=(2+3*az-az**3)/4, index=clamp(u)*(a.power.length)-0.5;
+    const low=Math.max(0,Math.floor(index)), high=Math.min(a.power.length-1,low+1);
+    const f=clamp(index-low);
+    const va=mix(a.power[low],a.power[high],f), vc=mix(c.power[low],c.power[high],f);
+    return clamp(mix(va,vc,clamp((b-a.b)/(c.b-a.b||1)))*
+      Math.exp(-2*(b/waist)**2)*(1-az*az)/Math.sqrt(shape)/peak);
+  }
+  function makeCloud() {
+    cloud=raster();
+    const c=cloud.getContext("2d"), base=c.createImageData(width,height);
+    for(let j=0;j<height;j++) for(let i=0;i<width;i++) {
+      const z=2*(i+.5)/width-1,x=2*(j+.5)/height-1,d=1-z*z-x*x;
+      if(d<=0) continue;
+      const off=4*(j*width+i), t=d*(colors.length-1), k=Math.min(colors.length-2,Math.floor(t));
+      for(let v=0;v<3;v++) base.data[off+v]=mix(colors[k][v],colors[k+1][v],t-k);
+      base.data[off+3]=255*Math.min(1,d*42);
+    }
+    c.putImageData(base,0,0);
+  }
+  function setSpin(data) {
+    if(data===spinData)return;
+    spinData=data;
+    if(!data)return;
+    insideSpin=raster();
+    const context=insideSpin.getContext("2d"), pixels=context.createImageData(width,height);
+    for(let j=0;j<height;j++)for(let i=0;i<width;i++){
+      const z=(2*(i+.5)/width-1)*data.axialRadius;
+      const x=Math.abs(2*(j+.5)/height-1)*data.radialRadius;
+      const power=getSpin(x,z), offset=4*(j*width+i);
+      pixels.data[offset]=255;
+      pixels.data[offset+1]=200;
+      pixels.data[offset+2]=111;
+      pixels.data[offset+3]=Math.round(255*power);
+    }
+    context.putImageData(pixels,0,0);
+    outsideSpin=tint(insideSpin,"#7dc3f9");
+    stored=tint(insideSpin,"rgba(252,170,92,.902)");
+    rydberg=tint(insideSpin,"rgba(193,149,235,.902)");
+  }
+  function paintOverlap(context,box,circle,inside=insideSpin,outside=outsideSpin){
+    const {x,y,w,h}=box, {cx,cy,r}=circle;
+    // Clip the cached excitation rasters to the current geometry at draw time.
+    // Moving the blockade boundary does not require recomputing the spin wave.
+    for(const [image,complement] of [[outside,true],[inside,false]]){
+      context.save();
+      context.beginPath();
+      if(complement)context.rect(x,y,w,h);
+      context.moveTo(cx+r,cy);
+      context.arc(cx,cy,r,0,2*Math.PI);
+      context.clip("evenodd");
+      context.drawImage(image,x,y,w,h);
+      context.restore();
+    }
+  }
+  function spinSliceForPrint(g) {
+    if(!spinData)return null;
+    const surface=raster(), context=surface.getContext("2d");
+    context.fillStyle="#fff";
+    context.fillRect(0,0,width,height);
+    context.save();
+    context.translate(width/2,height/2);
+    context.scale(width/(2*g.axialRadius),height/(2*g.radialRadius));
+    paintOverlap(context,{x:-g.axialRadius,y:-g.radialRadius,w:2*g.axialRadius,h:2*g.radialRadius},
+      {cx:g.dockZ,cy:g.dock,r:g.rb},tint(insideSpin,"#b15f0e"),tint(outsideSpin,"#0068aa"));
+    context.restore();
+    return surface;
+  }
+  function draw(p,g,position,gateState,optics,inspectSpin=false,dragFrame,showOverlap=inspectSpin) {
+    const w=canvas.clientWidth,h=canvas.clientHeight, ratio=Math.min(2,window.devicePixelRatio||1);
+    if(!w||!h) return;
+    if(canvas.width!==Math.round(w*ratio)||canvas.height!==Math.round(h*ratio)) {
+      canvas.width=Math.round(w*ratio);canvas.height=Math.round(h*ratio);
+    }
+    ctx.setTransform(ratio,0,0,ratio,0,0);
+    const mobile=w<490, idx=Math.min(5,Math.floor(position));
+    const t=position>=6?1:position-idx;
+    const cx=dragFrame?.cx??w*.55,cy=dragFrame?.cy??h*.47;
+    // Both axes, the docking gap and the scale bar share one physical scale.
+    const px=dragFrame?.px??Math.min(w*.024,h*.048,w*.29/g.axialRadius,w*.37/Math.max(1,Math.abs(g.dockZ)),(cy-64)/g.radialRadius,(h-cy-43)/Math.max(1,g.dock));
+    const rx=g.axialRadius*px,ry=g.radialRadius*px;
+    const font=mobile?11:13, left=mobile?14:22;
+    function line(x1,y1,x2,y2,color,dash=[]) {
+      ctx.beginPath();ctx.setLineDash(dash);ctx.strokeStyle=color;ctx.lineWidth=1;
+      ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.setLineDash([]);
+    }
+    function label(str,x,y,color,align="left",size=font) {
+      ctx.font=size+'px "Segoe UI",sans-serif';ctx.fillStyle=color;ctx.textAlign=align;ctx.fillText(str,x,y);
+    }
+    function arrow(x,y,dx,dy,color) {
+      const length=Math.hypot(dx,dy), ux=dx/length,uy=dy/length;
+      line(x,y,x+dx,y+dy,color);
+      line(x+dx,y+dy,x+dx-4*ux+2*uy,y+dy-4*uy-2*ux,color);
+      line(x+dx,y+dy,x+dx-4*ux-2*uy,y+dy-4*uy+2*ux,color);
+    }
+    function blockade(x,y) {
+      ctx.beginPath();
+      ctx.arc(x,y,g.rb*px,0,Math.PI*2);
+      ctx.fillStyle="rgba(215,199,244,.095)";
+      ctx.strokeStyle="rgba(228,215,253,.46)";
+      ctx.lineWidth=1.1;
+      ctx.fill();
+      ctx.stroke();
+    }
+    function boundaryHandles() {
+      for(const [x,y] of [[cx-rx,cy],[cx+rx,cy],[cx,cy-ry],[cx,cy+ry]]) {
+        ctx.beginPath();
+        ctx.arc(x,y,3.8,0,Math.PI*2);
+        ctx.fillStyle="#204e57";
+        ctx.strokeStyle="#c6ebe1bd";
+        ctx.lineWidth=1;
+        ctx.fill();
+        ctx.stroke();
+      }
+    }
+    const background=ctx.createRadialGradient(cx,cy,1,cx,cy,w*.66);
+    background.addColorStop(0,"#204750");background.addColorStop(1,"#112a34");
+    ctx.fillStyle=background;ctx.fillRect(0,0,w,h);
+    for(let x=cx%32;x<w;x+=32)line(x,0,x,h,"#9fcecd0a");
+    for(let y=cy%32;y<h;y+=32)line(0,y,w,y,"#9fcecd0a");
+    const dockX=cx+g.dockZ*px,dockY=cy+g.dock*px;
+    const spinBox={x:cx-rx,y:cy-ry,w:2*rx,h:2*ry};
+    const circle={cx:dockX,cy:dockY,r:g.rb*px};
+    frame={cx,cy,px,rx,ry,dockX,dockY,atomX:dockX,atomY:dockY};
+    if(inspectSpin){
+      ctx.beginPath();ctx.ellipse(cx,cy,rx,ry,0,0,2*Math.PI);
+      ctx.fillStyle="#223f49";ctx.fill();
+      ctx.strokeStyle="#99b8bd";ctx.lineWidth=1;ctx.stroke();
+      blockade(dockX,dockY);
+      if(spinData)paintOverlap(ctx,spinBox,circle);
+      boundaryHandles();
+      ctx.beginPath();ctx.arc(dockX,dockY,4.2,0,Math.PI*2);ctx.fillStyle="#f1c47e";ctx.fill();
+      const nearRight=dockX>w-88;
+      label("Docked atom",dockX+(nearRight?-8:8),dockY+14,"#e8d2ae",nearRight?"right":"left");
+      arrow(cx-rx-26,cy,18,0,"#a4ced2");label("Input",cx-rx-8,cy-9,"#bcdbdd","right",font-1);
+      if(spinData){
+        const x=cx+spinData.meanZ/spinData.axialRadius*rx;
+        line(x,cy-ry-6,x,cy+ry+5,"#ecf3f49c",[2,4]);
+        label("Mean z",x,cy-ry-12,"#e2eeee","center",font-1);
+      }
+      const bar=w-left-5*px;
+      line(bar,h-19,w-left,h-19,"#bed1d1");line(bar,h-22,bar,h-16,"#bed1d1");line(w-left,h-22,w-left,h-16,"#bed1d1");
+      label("5 µm",bar+2.5*px,h-25,"#bed1d1","center",font-1);
+      return;
+    }
+    if(!optics){
+      line(0,cy,w-8,cy,"#95b9ba46",[4,6]);
+      arrow(w-33,cy,19,0,"#94b6b8");label("z",w-15,cy-8,"#a8c4c4","right");
+    }
+    const side=g.dockZ<0?-1:1;
+    const stageX=Math.max(26,Math.min(w-33,dockX+side*(rx*.8+px*1.6))),stageY=Math.min(h-33,dockY+px*.8);
+    line(dockX,dockY,stageX,stageY,"#c0cfc44f",[2,5]);
+    const halo=ctx.createRadialGradient(0,0,0,0,0,1.15);
+    halo.addColorStop(.5,"#5ba3992c");halo.addColorStop(1,"#5ba39900");
+    ctx.save();ctx.translate(cx,cy);ctx.scale(rx*1.04,ry*1.3);ctx.fillStyle=halo;
+    ctx.fillRect(-1.2,-1.2,2.4,2.4);ctx.restore();
+    if(!cloud) makeCloud();
+    ctx.drawImage(cloud,cx-rx,cy-ry,2*rx,2*ry);
+    if(showOverlap)blockade(dockX,dockY);
+    const excitation=optics?optics.spinFraction:1;
+    if(showOverlap&&spinData){
+      paintOverlap(ctx,spinBox,circle);
+    }else if(excitation>0 && spinData){
+      ctx.save();
+      const duringGate=idx>=2&&idx<=4;
+      ctx.globalAlpha=excitation*.84*(duringGate&&gateState?clamp(gateState.storage):1);
+      ctx.drawImage(stored,cx-rx,cy-ry,2*rx,2*ry);
+      if(duringGate&&gateState){
+        ctx.globalAlpha=.94*clamp(gateState.rydberg);
+        ctx.drawImage(rydberg,cx-rx,cy-ry,2*rx,2*ry);
+      }
+      ctx.restore();
+    }
+    ctx.beginPath();ctx.strokeStyle="#b9ded45a";ctx.lineWidth=.8;ctx.setLineDash([3,5]);ctx.ellipse(cx,cy,rx,ry,0,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);
+    const labelX=cx+rx*.58,labelY=cy-ry-12;
+    line(labelX-3,labelY+4,cx+rx*.48,cy-ry*.81,"#b2cdcb80");
+    label("⁸⁷Rb cloud",labelX,labelY,"#d1e6e1");
+    if(optics){
+      drawAtsPulses(ctx,w,cx,cy,rx,ry,left,optics,label,arrow,line);
+    }else{
+      const text=["","Stored spin wave","|S⟩ → |R⟩",p.n+"S₁/₂ excitation","|R⟩ → |S⟩"][idx];
+      label(text,left,cy+27,idx===1?"#edc9a1":"#e6c6ef");
+      line(left,cy+12,Math.max(left+12,cx-rx*.71),cy+4,idx===1?"#e8c38b65":"#d6b7ed85",[2,4]);
+    }
+    const smooth=x=>x*x*(3-2*x);
+    const docked=idx===0?0:idx===1?smooth(t):idx===5?1-smooth(clamp((t-.54)/.46)):1;
+    const ax=mix(stageX,dockX,docked), ay=mix(stageY,dockY,docked);
+    frame.atomX=ax;frame.atomY=ay;
+    if(idx===3&&!showOverlap)blockade(dockX,dockY);
+    if(idx>=2&&idx<=4){
+      const mapping=idx!==3;
+      const endX=mapping?cx-rx*.23:ax,endY=mapping?cy:ay;
+      const startX=mapping?left:w-12,startY=mapping?Math.max(72,cy-ry-19):ay-px*1.1;
+      const length=Math.hypot(endX-startX,endY-startY);
+      ctx.save();ctx.translate(startX,startY);ctx.rotate(Math.atan2(endY-startY,endX-startX));
+      for(const [offset,color] of [[-8,"#a9d8f4"],[8,"#efb7b2"]]){
+        ctx.lineWidth=1;ctx.strokeStyle=color;ctx.globalAlpha=.55;
+        ctx.beginPath();ctx.moveTo(0,offset);ctx.lineTo(length,0);ctx.stroke();
+        const progress=(t*1.6+.67)%1,mid=length*progress;
+        ctx.globalAlpha=.8*Math.sin(Math.PI*progress);
+        const light=ctx.createLinearGradient(mid-13,0,mid+13,0);
+        light.addColorStop(0,"transparent");light.addColorStop(.5,color);light.addColorStop(1,"transparent");
+        ctx.strokeStyle=light;ctx.lineWidth=2.2;
+        ctx.beginPath();for(let i=-13;i<=13;i++){
+          const x=mid+i,yp=offset*(1-x/length)+1.4*Math.sin(i*.9);
+          if(i===-13)ctx.moveTo(x,yp);else ctx.lineTo(x,yp);
+        }ctx.stroke();
+      }
+      ctx.restore();
+      label(mapping?(idx===2?"π mapping drive":"Opposite-phase π drive"):"Target drive · 2π",
+        startX,startY-12,mapping?"#e7d5ed":"#cee3de",mapping?"left":"right",font-1);
+    }
+    ctx.strokeStyle="#d8c6b0a3";ctx.lineWidth=1;ctx.beginPath();ctx.arc(dockX,dockY,6.6,0,2*Math.PI);ctx.stroke();
+    boundaryHandles();
+    const spot=ctx.createRadialGradient(ax,ay,1,ax,ay,13);
+    spot.addColorStop(0,"#ecca9ba6");spot.addColorStop(1,"#ecca9b00");
+    ctx.fillStyle=spot;ctx.fillRect(ax-13,ay-13,26,26);
+    ctx.beginPath();ctx.fillStyle="#f2bc86";ctx.arc(ax,ay,3.8,0,Math.PI*2);ctx.fill();
+    const text=idx===0?"Staged atom":docked>.96?"Docked atom":"Moving atom";
+    if(ax+78<w) label(text,ax+10,ay+4,"#e8d1b4");
+    else label(text,ax-8,ay+17,"#e8d1b4","right");
+    if(idx===3) label("Blockade radius "+g.rb.toFixed(1)+" µm",left,Math.min(h-40,cy+ry+27),"#d5bb9d","left",font-1);
+    const base=h-17,length=px*5;
+    line(w-left-length,base,w-left,base,"#c1d5d0");line(w-left-length,base-3,w-left-length,base+2,"#c1d5d0");line(w-left,base-3,w-left,base+2,"#c1d5d0");
+    label("5 µm",w-left-length/2,base-5,"#c1d5d0","center",font-1);
+    arrow(left,base-11,18,0,"#8aabae");arrow(left,base-11,0,13,"#8aabae");
+    label("z",left+22,base-8,"#aac5c5","left",font-1);label("x",left+6,base+5,"#aac5c5","left",font-1);
+  }
+  function pick(x,y) {
+    if(!frame)return null;
+    const {cx,cy,rx,ry,dockX,dockY,atomX,atomY}=frame;
+    for(const [ax,ay] of [[atomX,atomY],[dockX,dockY]]) {
+      if(Math.hypot(x-ax,y-ay)<=15)return {key:"atom",frame,x:ax,y:ay};
+    }
+    const dx=x-cx, dy=y-cy;
+    if(Math.hypot(Math.abs(dx)-rx,dy)<=12)return {key:"axialRadius",frame,axis:"x",scale:Math.sign(dx)};
+    if(Math.hypot(dx,Math.abs(dy)-ry)<=12)return {key:"radialRadius",frame,axis:"y",scale:Math.sign(dy)};
+    const norm=Math.hypot(dx/rx,dy/ry);
+    if(!norm||Math.hypot(dx-dx/norm,dy-dy/norm)>10)return null;
+    return Math.abs(dx/rx)>=Math.abs(dy/ry)?
+      {key:"axialRadius",frame,axis:"x",scale:dx/(norm*rx)}:
+      {key:"radialRadius",frame,axis:"y",scale:dy/(norm*ry)};
+  }
+  return {draw,pick,setSpin,spinSliceForPrint};
+}
+
+function drawStoredProfile(canvas,profile,radius){
+  const w=canvas.clientWidth,h=canvas.clientHeight;
+  if(!w||!h)return;
+  const dpr=Math.min(2,window.devicePixelRatio||1);
+  canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+  const ctx=canvas.getContext("2d");ctx.scale(dpr,dpr);
+  const left=39,right=w-12,top=29,bottom=h-38;
+  ctx.font='12px "Segoe UI",sans-serif';ctx.fillStyle="#526c6a";
+  ctx.fillText("Stored probability density (µm⁻¹)",left,16);
+  if(!profile)return;
+  const ymax=Math.ceil(Math.max(...profile.total)*100)/100;
+  const x=z=>left+(right-left)*(1+z/radius)/2;
+  const y=value=>bottom-(bottom-top)*value/ymax;
+  for(const fraction of [0,.5,1]){
+    const level=ymax*fraction;
+    ctx.beginPath();ctx.strokeStyle="#dce6e2";ctx.moveTo(left,y(level));ctx.lineTo(right,y(level));ctx.stroke();
+    ctx.textAlign="right";ctx.fillText(String(Number(level.toFixed(3))),left-5,y(level)+4);
+  }
+  function curve(values,line,fill){
+    ctx.beginPath();ctx.moveTo(left,bottom);
+    for(let i=0;i<values.length;i++)ctx.lineTo(x(-radius+(i+.5)*profile.dz),y(values[i]));
+    ctx.lineTo(right,bottom);ctx.strokeStyle=line;ctx.lineWidth=2;ctx.stroke();
+    ctx.closePath();ctx.fillStyle=fill;ctx.fill();
+  }
+  curve(profile.total,"#256977","#d9eaeb");
+  curve(profile.inside,"#ad7734","#ecd1a3");
+  ctx.strokeStyle="#506766";ctx.lineWidth=1;ctx.setLineDash([3,4]);ctx.beginPath();
+  ctx.moveTo(x(profile.meanZ),top);ctx.lineTo(x(profile.meanZ),bottom);ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle="#526c6a";
+  for(const [z,name,align] of [[-radius,"Entrance","left"],[0,"Center","center"],[radius,"Rear","right"]]){
+    ctx.textAlign=align;ctx.fillText(String(z)+" µm",x(z),bottom+15);ctx.fillText(name,x(z),bottom+30);
+  }
+}
+</script>
+<script>"use strict";
+
+function formatGateTime(ns, nsDigits=0) {
+  return ns<1000?ns.toFixed(nsDigits)+" ns":Number((ns/1000).toFixed(3))+" µs";
+}
+
+function gateElapsed(position, geometry, targetDuration) {
+  const map=geometry.mappingTime;
+  if(position<=2)return 0;
+  if(position<3)return (position-2)*map;
+  if(position<4)return map+(position-3)*targetDuration;
+  if(position<5)return map+targetDuration+(position-4)*map;
+  return geometry.rydbergTime;
+}
+
+function gatePosition(elapsed, geometry, targetDuration) {
+  const map=geometry.mappingTime;
+  if(elapsed<map)return 2+elapsed/map;
+  if(elapsed<map+targetDuration)return 3+(elapsed-map)/targetDuration;
+  return Math.min(5,4+(elapsed-map-targetDuration)/map);
+}
+
+function sampleGate(trace,time) {
+  if(!trace)return null;
+  let low=0,high=trace.length-1;
+  while(high-low>1) {
+    const mid=Math.floor((high+low)/2);
+    if(trace[mid].time<=time)low=mid;else high=mid;
+  }
+  const a=trace[low],b=trace[high];
+  if(time<=a.time+1e-8)return a;
+  if(time>=b.time-1e-8)return b;
+  const f=(time-a.time)/(b.time-a.time);
+  const lerp=key=>a[key]===null||b[key]===null?null:a[key]+f*(b[key]-a[key]);
+  return {time,storage:lerp("storage"),rydberg:lerp("rydberg"),empty:lerp("empty"),written:lerp("written")};
+}
+
+function createGateView() {
+  const canvas=document.getElementById("gate-plot");
+  const ctx=canvas.getContext("2d");
+  const colors={rydberg:"#865ca0",empty:"#ae7739",written:"#138174"};
+  const margin={left:43,right:15,top:39,bottom:29};
+  const controls=Object.fromEntries(["r-pop","r-bar","s-pop","s-bar","gate-time","gate-stage",
+    "gate-seek","mapping-arrow","mapping-name","conditional-phase","target-response"].map(id=>[id,document.getElementById(id)]));
+  const percent=(value,digits=1)=>(100*value).toFixed(digits)+"%";
+  function draw(g,duration,time,trace,state) {
+    const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
+    const dpr=Math.min(2,window.devicePixelRatio||1);
+    if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)) {
+      canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+    }
+    ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);
+    const left=margin.left,right=w-margin.right,top=margin.top,bottom=h-margin.bottom;
+    const x=t=>left+(right-left)*t/g.rydbergTime,y=p=>bottom-p*(bottom-top);
+    const windows=[0,g.mappingTime,g.mappingTime+duration,g.rydbergTime];
+    ctx.font='12px "Segoe UI",sans-serif';
+    for(let i=0;i<3;i++) {
+      const start=x(windows[i]),end=x(windows[i+1]);
+      ctx.fillStyle=i===1?"#edf4f1":"#f2edf5";ctx.fillRect(start,7,end-start,21);
+      if(i<2){ctx.strokeStyle="#b9c9c4";ctx.setLineDash([2,4]);ctx.beginPath();ctx.moveTo(end,29);ctx.lineTo(end,bottom);ctx.stroke();ctx.setLineDash([]);}
+      const long=["Promote · π","Target · 2π","Demote · −π"],short=["π","2π","−π"];
+      ctx.fillStyle=i===1?"#315c52":"#695078";ctx.textAlign="center";
+      if(end-start>=14)ctx.fillText(end-start>=ctx.measureText(long[i]).width+10?long[i]:short[i],(start+end)/2,22);
+    }
+    for(const tick of [0,.5,1]) {
+      ctx.fillStyle="#546a6a";ctx.textAlign="right";ctx.fillText(Math.round(tick*100)+"%",left-6,y(tick)+3);
+      ctx.beginPath();ctx.strokeStyle="#dbe4e0";ctx.lineWidth=1;ctx.moveTo(left,y(tick));ctx.lineTo(right,y(tick));ctx.stroke();
+    }
+    ctx.fillStyle="#546a6a";ctx.textAlign="left";ctx.fillText("0 ns",left,bottom+17);
+    ctx.textAlign="center";ctx.fillText(formatGateTime(g.rydbergTime/2,1),x(g.rydbergTime/2),bottom+17);
+    ctx.textAlign="right";ctx.fillText(formatGateTime(g.rydbergTime,1),right,bottom+17);
+    if(!trace)return;
+    for(const [key,color] of Object.entries(colors)){
+      ctx.beginPath();ctx.strokeStyle=color;ctx.lineWidth=2.3;ctx.setLineDash(key==="empty"?[6,4]:[]);
+      let active=false;
+      for(const row of trace) {
+        if(row[key]===null){active=false;continue;}
+        if(active)ctx.lineTo(x(row.time),y(row[key]));else ctx.moveTo(x(row.time),y(row[key]));
+        active=true;
+      }
+      ctx.stroke();ctx.setLineDash([]);
+    }
+    ctx.beginPath();ctx.lineWidth=1;ctx.strokeStyle="#405a5d";ctx.moveTo(x(time),29);ctx.lineTo(x(time),bottom+2);ctx.stroke();
+    for(const [key,color] of Object.entries(colors)){
+      if(state[key]===null)continue;
+      ctx.fillStyle=color;ctx.beginPath();ctx.arc(x(time),y(state[key]),3.4,0,2*Math.PI);ctx.fill();
+      ctx.strokeStyle="#fff";ctx.stroke();
+    }
+  }
+  function update(p,g,position,result) {
+    const time=gateElapsed(position,g,p.gateTime),trace=result?.dynamics;
+    const state=sampleGate(trace,time);
+    const stage=position<2?"Gate entry":position>=5?"Gate exit":position<3?"Promotion":position<4?"Target pulse":"Demotion";
+    controls["gate-stage"].textContent=stage;
+    controls["gate-time"].textContent=formatGateTime(time,1)+" / "+formatGateTime(g.rydbergTime,1);
+    const seek=controls["gate-seek"];seek.value=Math.round(1000*time/g.rydbergTime);
+    seek.style.setProperty("--position",seek.value/10+"%");seek.setAttribute("aria-valuetext",stage+", "+time.toFixed(1)+" nanoseconds");
+    const direction=stage==="Promotion"?"↑":stage==="Demotion"?"↓":"·";
+    controls["mapping-arrow"].textContent=direction;
+    const labels={"Gate entry":"Stored spin wave",Promotion:"π mapping pulse","Target pulse":p.n+"S₁/₂ hold",Demotion:"Opposite-phase π pulse","Gate exit":"Mapping complete"};
+    controls["mapping-name"].textContent=labels[stage];
+    for(const [id,key] of [["r","rydberg"],["s","storage"]]){
+      controls[id+"-pop"].textContent=state?percent(state[key]):"—";
+      controls[id+"-bar"].style.width=state?Math.min(100,100*state[key])+"%":"0";
+    }
+    controls["conditional-phase"].textContent=result?.conditionalPhase!=null?result.conditionalPhase.toFixed(1)+"°":"—";
+    controls["target-response"].textContent=state?.written!=null?
+      "Target |rₐ⟩ at the cursor · empty memory "+percent(state.empty,2)+" · written memory "+percent(state.written,2):
+      "The target starts in |1ₐ⟩. Its two traces span the 2π pulse.";
+    draw(g,p.gateTime,time,trace,state);
+    return state;
+  }
+  function fractionAt(clientX) {
+    const rect=canvas.getBoundingClientRect();
+    return Math.max(0,Math.min(1,(clientX-rect.left-margin.left)/(rect.width-margin.left-margin.right)));
+  }
+  return {update,fractionAt};
+}
+</script>
+<script>"use strict";
+
+const publicationFigure = (() => {
+  const width = 504, height = 302.4; // 7 × 4.2 inches at 72 pt/in.
+  const dpi = 600;
+  const ink = "#161819";
+  const colors = ["#005f92", "#a14b00", "#007354"];
+  const dashes = [[], [5, 2.5], [1.4, 2.2]];
+  const textWidth = document.createElement("canvas").getContext("2d");
+  const font = size => size + "px Arial, Helvetica, sans-serif";
+
+  function ticks(min, max, count = 5) {
+    const raw = (max - min) / count;
+    const power = 10 ** Math.floor(Math.log10(raw));
+    const step = [1, 2, 2.5, 5, 10].find(value => value >= raw / power) * power;
+    return Array.from({length: Math.floor(max / step + 1e-8) - Math.ceil(min / step - 1e-8) + 1},
+      (_, i) => Number(((Math.ceil(min / step - 1e-8) + i) * step).toPrecision(8)));
+  }
+
+  function draw(fig, surface) {
+    if (fig.paint) {
+      fig.paint(surface, width, height);
+      return;
+    }
+    const {line, text} = surface;
+    const left = 60, right = width - 18, top = 48, bottom = height - 46;
+    const [xmin, xmax] = fig.xRange;
+    const [ymin, ymax] = fig.yRange;
+    const xScale = fig.logX ? Math.log10 : value => value;
+    const x = value => left + (right - left) * (xScale(value) - xScale(xmin)) / (xScale(xmax) - xScale(xmin));
+    const y = value => bottom - (bottom - top) * (value - ymin) / (ymax - ymin);
+
+    line([[left, top], [left, bottom], [right, bottom]], ink, .75);
+    for (const tick of fig.xTicks || ticks(xmin, xmax, 6)) {
+      line([[x(tick), bottom], [x(tick), bottom + 4]], ink, .75);
+      text(fig.formatX ? fig.formatX(tick) : String(tick), x(tick), bottom + 16, 10, "center");
+    }
+    for (const tick of fig.yTicks || ticks(ymin, ymax)) {
+      line([[left - 4, y(tick)], [left, y(tick)]], ink, .75);
+      text(String(tick), left - 8, y(tick) + 3.4, 10, "right");
+    }
+    text(fig.xLabel, (left + right) / 2, height - 12, 12, "center");
+    text(fig.yLabel, 16, (top + bottom) / 2, 12, "center", true);
+    for (const curve of fig.series.filter(curve => curve.fill)) {
+      const points = curve.points.map(([px, py]) => [x(px), y(py)]);
+      line([[points[0][0], bottom], ...points, [points.at(-1)[0], bottom]], curve.fill, 0, [], true);
+    }
+    for (const marker of fig.markers || []) {
+      line([[x(marker), top], [x(marker), bottom]], "#73777b", .65, [2, 3]);
+    }
+    let legendX = left;
+    fig.series.forEach((curve, index) => {
+      const {label, points, color = colors[index], dash = dashes[index]} = curve;
+      let segment = [];
+      for (const [px, py] of points) {
+        if (Number.isFinite(px) && Number.isFinite(py)) segment.push([x(px), y(py)]);
+        else {
+          line(segment, color, 1.45, dash);
+          segment = [];
+        }
+      }
+      line(segment, color, 1.45, dash);
+      line([[legendX, 24], [legendX + 21, 24]], color, 1.45, dash);
+      text(label, legendX + 26, 27.5, 10);
+      textWidth.font = font(10);
+      legendX += 43 + textWidth.measureText(label).width;
+    });
+  }
+
+  function encodePDF(fig) {
+    const num = value => Number(value.toFixed(3));
+    const rgb = color => color.slice(1).match(/../g).map(hex => num(parseInt(hex, 16) / 255)).join(" ");
+    const pdfText = value => value.replace(/[()\\\x80-\xff]/g, char => {
+      const code = char.charCodeAt(0);
+      return "\\" + (code < 128 ? char : code.toString(8).padStart(3, "0"));
+    });
+    const cmds = ["1 J 1 j"];
+    draw(fig, {
+      line(points, color, weight, dash = [], fill = false) {
+        if (points.length < 2) return;
+        const path = points.map(([x, y], i) => `${num(x)} ${num(height-y)} ${i ? "l" : "m"}`).join("\n");
+        cmds.push(fill ? `${rgb(color)} rg\n${path}\nf` : `${rgb(color)} RG ${weight} w [${dash.join(" ")}] 0 d\n${path}\nS`);
+      },
+      image(canvas, x, y, w, h) {
+        const rgba = canvas.getContext("2d").getImageData(0, 0, canvas.width, canvas.height).data;
+        const hex = Array.from({length:256}, (_, i) => i.toString(16).padStart(2, "0"));
+        const rows = [];
+        for (let i = 0; i < rgba.length; i += 4 * canvas.width) {
+          let row = "";
+          for (let j = i; j < i + 4 * canvas.width; j += 4) row += hex[rgba[j]] + hex[rgba[j+1]] + hex[rgba[j+2]];
+          rows.push(row);
+        }
+        cmds.push(`q ${num(w)} 0 0 ${num(h)} ${num(x)} ${num(height-y-h)} cm\nBI /W ${canvas.width} /H ${canvas.height} /CS /RGB /BPC 8 /I true /F /AHx ID\n${rows.join("\n")}>\nEI Q`);
+      },
+      text(value, x, y, size, align, rotate = false) {
+        textWidth.font = font(size);
+        const offset = textWidth.measureText(value).width * (align === "center" ? .5 : align === "right" ? 1 : 0);
+        const matrix = rotate ? `0 1 -1 0 ${num(x)} ${num(height-y-offset)}` : `1 0 0 1 ${num(x-offset)} ${num(height-y)}`;
+        cmds.push(`BT ${rgb(ink)} rg /F1 ${size} Tf ${matrix} Tm (${pdfText(value)}) Tj ET`);
+      }
+    });
+    const stream = cmds.join("\n") + "\n";
+    const objects = [
+      "<< /Type /Catalog /Pages 2 0 R >>",
+      "<< /Type /Pages /Count 1 /Kids [3 0 R] >>",
+      `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${width} ${height}] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>`,
+      "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>",
+      `<< /Length ${stream.length} >>\nstream\n${stream}endstream`
+    ];
+    let output = "%PDF-1.4\n";
+    const offsets = objects.map((body, index) => {
+      const offset = output.length;
+      output += `${index+1} 0 obj\n${body}\nendobj\n`;
+      return String(offset).padStart(10, "0") + " 00000 n \n";
+    });
+    const xref = output.length;
+    output += `xref\n0 6\n0000000000 65535 f \n${offsets.join("")}trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`;
+    return new Blob([output], {type:"application/pdf"});
+  }
+
+  async function encodePNG(fig) {
+    const canvas = document.createElement("canvas"), scale = dpi / 72;
+    canvas.width = Math.round(width * scale);
+    canvas.height = Math.round(height * scale);
+    const ctx = canvas.getContext("2d");
+    ctx.scale(scale, scale);
+    ctx.fillStyle = "#fff";
+    ctx.fillRect(0, 0, width, height);
+    ctx.lineJoin = "round";
+    ctx.lineCap = "round";
+    draw(fig, {
+      line(points, color, weight, dash = [], fill = false) {
+        if (points.length < 2) return;
+        ctx.strokeStyle = color;
+        ctx.lineWidth = weight;
+        ctx.setLineDash(dash);
+        ctx.beginPath();
+        ctx.moveTo(...points[0]);
+        for (const point of points.slice(1)) ctx.lineTo(...point);
+        if (fill) {
+          ctx.fillStyle = color;
+          ctx.fill();
+        } else ctx.stroke();
+      },
+      image: (canvas, x, y, w, h) => ctx.drawImage(canvas, x, y, w, h),
+      text(value, x, y, size, align = "left", rotate = false) {
+        ctx.save();
+        ctx.translate(x, y);
+        if (rotate) ctx.rotate(-Math.PI / 2);
+        ctx.fillStyle = ink;
+        ctx.font = font(size);
+        ctx.textAlign = align;
+        ctx.fillText(value, 0, 0);
+        ctx.restore();
+      }
+    });
+    const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
+    if (!blob) throw new Error("PNG encoding failed.");
+    const bytes = new Uint8Array(await blob.arrayBuffer());
+    const chunk = new Uint8Array(21), view = new DataView(chunk.buffer);
+    view.setUint32(0, 9);
+    chunk.set([112, 72, 89, 115], 4); // pHYs
+    view.setUint32(8, Math.round(dpi / .0254));
+    view.setUint32(12, Math.round(dpi / .0254));
+    chunk[16] = 1;
+    let crc = -1;
+    for (const byte of chunk.subarray(4, 17)) {
+      crc ^= byte;
+      for (let bit = 0; bit < 8; bit++) crc = (crc >>> 1) ^ ((crc & 1) ? 0xedb88320 : 0);
+    }
+    view.setUint32(17, ~crc);
+    const parts = [bytes.subarray(0, 33), chunk]; // PNG signature and IHDR
+    const input = new DataView(bytes.buffer);
+    for (let offset = 33; offset < bytes.length;) {
+      const end = offset + 12 + input.getUint32(offset);
+      if (input.getUint32(offset + 4) !== 0x70485973) parts.push(bytes.subarray(offset, end));
+      offset = end;
+    }
+    return new Blob(parts, {type:"image/png"});
+  }
+
+  function spinSlice(g, meanZ, getImage) {
+    return {
+      name:"spin-wave-central-slice",
+      paint({line, text, image}, w, h) {
+        const zMin = Math.min(-g.axialRadius, g.dockZ - g.rb);
+        const zMax = Math.max(g.axialRadius, g.dockZ + g.rb);
+        const xMin = Math.min(-g.radialRadius, g.dock - g.rb);
+        const xMax = Math.max(g.radialRadius, g.dock + g.rb);
+        const scale = Math.min((w-120)/(zMax-zMin), (h-100)/(xMax-xMin));
+        const horizontal = z => w/2 + scale*(z-(zMin+zMax)/2);
+        const vertical = x => (h-8)/2 + scale*(x-(xMin+xMax)/2);
+        const centerX = horizontal(0), centerY = vertical(0);
+        const rx = g.axialRadius*scale, ry = g.radialRadius*scale;
+        const atomX = horizontal(g.dockZ), atomY = vertical(g.dock);
+        const amber = "#b15f0e", blue = "#0068aa", gray = "#52585d";
+        const ellipse = (cx, cy, a, b) => Array.from({length:161}, (_, i) => {
+          const angle = i*Math.PI/80;
+          return [cx+a*Math.cos(angle), cy+b*Math.sin(angle)];
+        });
+        image(getImage(), centerX-rx, centerY-ry, 2*rx, 2*ry);
+        line(ellipse(centerX, centerY, rx, ry), gray, .85);
+        line(ellipse(atomX, atomY, g.rb*scale, g.rb*scale), amber, 1, [5,3]);
+        const mean = horizontal(meanZ);
+        line([[mean,centerY-ry-5],[mean,centerY+ry+5]], gray, .75, [2,2]);
+        line(ellipse(atomX, atomY, 3.2, 3.2), ink, 0, [], true);
+        text("Docked atom", atomX+8, atomY+13, 10);
+        const entrance = centerX-rx;
+        line([[entrance-29,centerY],[entrance-5,centerY]], ink, .8);
+        line([[entrance-10,centerY-3],[entrance-5,centerY],[entrance-10,centerY+3]], ink, .8);
+        text("Input", entrance-17, centerY-7, 10, "center");
+        for (const [label, color, x] of [["Inside blockade sphere",amber,28],["Outside blockade sphere",blue,178]]) {
+          line([[x,23],[x+13,23]], color, 3);
+          text(label, x+19, 26.4, 10);
+        }
+        line([[335,23],[348,23]], gray, .75, [2,2]);
+        text("Mean axial position", 354, 26.4, 10);
+        const barEnd = w-26, barY = h-25, barStart = barEnd-5*scale;
+        line([[barStart,barY-3],[barStart,barY+3]], ink, .9);
+        line([[barStart,barY],[barEnd,barY]], ink, .9);
+        line([[barEnd,barY-3],[barEnd,barY+3]], ink, .9);
+        text("5 µm", (barStart+barEnd)/2, barY-7, 10, "center");
+      }
+    };
+  }
+
+  return {encodePDF, encodePNG, spinSlice};
+})();
+</script>
+<script>"use strict";
+
+const model=createBECModel();
+const $=id=>document.getElementById(id);
+const scene=createScene($("scene"));
+const gateView=createGateView();
+const metricLabels={storage:"Storage",optical:"Write–read",collection:"Collection",gate:"Conditional gate fidelity",bell:"Conditional Bell fidelity"};
+const gateTimeTicks=[10,100,1000,10000];
+const specs={
+  bandwidth:["Signal bandwidth","MHz",50,250,1], depth:["Central optical depth (OD)","",30,200,1],
+  axialRadius:["Axial radius Rz","µm",2,24,0.25], radialRadius:["Transverse radius R⊥","µm",2,12,0.25],
+  dockAngle:["Surface position","°",-90,90,1],
+  n:["Rydberg principal quantum number","",70,110,1], gateTime:["Target pulse duration","ns",gateTimeTicks[0],gateTimeTicks.at(-1),1],
+  gap:["Docking gap","µm",1,20,0.1], contact:["Contact-shift multiplier","",0,2,0.05],
+  gain:["Correction gain","×",0,2,.01], mappingMHz:["Mapping Rabi frequency","MHz",5,100,.5],
+  scatteringLength:["Electron scattering length","a₀",-25,0,.1],
+  beamWaist:["Transverse beam waist","µm",3,60,.5], axialWaist:["Axial beam waist","µm",6,120,.5],
+  offsetX:["Beam offset x","µm",-5,5,.1],offsetY:["Beam offset y","µm",-5,5,.1],offsetZ:["Beam offset z","µm",-10,10,.1],
+  redMHz:["Red detuning below storage line","MHz",50,2000,1],blueGHz:["Blue detuning above reservoir line","GHz",10,300,1],
+  shapeNs:["Duration per shaping pulse","ns",20,500,1]
+};
+const stages=["Write","Dock","Promote","Blockade","Demote","Read"];
+const phaseNames=["Write pulse","Spin-wave storage","Rydberg promotion","Target interaction","Rydberg demotion","Backward readout"];
+const scanValues={depth:[30,40,55,70,85,100,115,130,140,155,170,185,200],
+  axialRadius:[2,3,4,5,6,8,10,12,14,16,20,24],radialRadius:[2,2.5,3,4,5,6,7,8,9,10,11,12],
+  dockAngle:Array.from({length:37},(_,i)=>5*i-90),
+  gap:[1,1.4,1.8,2.2,2.5,2.8,3.2,3.6,4,4.5,5,6,8,10,12,15,18,20],
+  gateTime:Array.from({length:13},(_,i)=>Math.round(10**(1+i/4)))};
+const initialQuery=new URLSearchParams(location.search);
+let base=Object.hasOwn(model.references,initialQuery.get("design"))?initialQuery.get("design"):"C100";
+let p=model.preset(base),result=null,rows=[],worker=null,timer;
+for(const [key,[,,min,max,step]] of Object.entries(specs)){
+  const raw=initialQuery.get(key);
+  if(!raw?.trim())continue;
+  const value=Number(raw),steps=(value-min)/step;
+  if(Number.isFinite(value)&&value>=min&&value<=max&&Math.abs(steps-Math.round(steps))<1e-8)p[key]=value;
+}
+const maskModes=["density","quadratic","beams"];
+if(maskModes.includes(initialQuery.get("mask")))p.mask=initialQuery.get("mask");
+if(p.mask==="beams"&&p.scheme!=="C")p.mask="density";
+if(p.mask==="beams"&&!initialQuery.has("gain"))p.gain=1.15;
+let lastMask=p.mask==="off"?"density":p.mask;
+let position=location.hash==="#gate-dynamics"?3.5:location.hash==="#ats-read"?5.31:.44,playing=false,previousStamp=null,frameId,job=0,playEnd=6;
+let resumeGate=false;
+let inspectingSpin=false;
+let sceneDrag=null;
+let previewResult=null, previewWorker=null, previewParams=null;
+const sequenceSceneLabel=$("scene").getAttribute("aria-label");
+const cache=new Map();
+const percent=x=>(100*x).toFixed(2)+"%";
+const pctCell=x=>x.toFixed(2)+"%";
+const within=(x,lo,hi)=>Math.min(hi,Math.max(lo,x));
+function snapParameter(key,value){
+  const [,,min,max,step]=specs[key];
+  return Number((min+Math.round((within(value,min,max)-min)/step)*step).toFixed(3));
+}
+const fraction=(el)=>el.style.setProperty("--position",100*(el.value-el.min)/(el.max-el.min)+"%");
+function createParameters(container,keys) {
+  for(const key of keys) {
+    const [label,unit,min,max,step]=specs[key];
+    const logarithmic=key==="gateTime";
+    const ticks=logarithmic?gateTimeTicks.map(time=>formatGateTime(time)):
+      key==="dockAngle"?["Entrance","Side midpoint","Rear"]:[min,max];
+    const tickLabels=ticks.map(tick=>'<span>'+tick+'</span>').join("");
+    const rangeMin=logarithmic?Math.log10(min):min,rangeMax=logarithmic?Math.log10(max):max;
+    const rangeStep=logarithmic?"any":step;
+    const div=document.createElement("div");div.className="param";
+    div.innerHTML='<div class="param-top"><label class="param-name" for="'+key+'">'+label+'</label><span class="number-group"><input type="number" id="'+key+'-number" aria-label="'+label+' value'+(unit?' in '+unit:'')+'" min="'+min+'" max="'+max+'" step="'+step+'"><small>'+unit+'</small></span></div>'+
+      '<input type="range" id="'+key+'" min="'+rangeMin+'" max="'+rangeMax+'" step="'+rangeStep+'"><div class="param-range" aria-hidden="true">'+tickLabels+'</div>';
+    container.append(div);
+    $(key).oninput=e=>{
+      const position=e.target.valueAsNumber;
+      changeParameter(key,logarithmic?Math.round(10**position):position);
+    };
+    const number=$(key+"-number");
+    number.onchange=()=>{
+      if(number.value===""||!Number.isFinite(number.valueAsNumber)){number.value=p[key];return;}
+      const snapped=snapParameter(key,number.valueAsNumber);
+      number.value=snapped;
+      changeParameter(key,snapped);
+    };
+    number.onkeydown=e=>{if(e.key==="Enter")number.blur();};
+  }
+}
+function changeParameter(key,value) {
+  if(p[key]===value)return;
+  p={...p,[key]:value};
+  if(p.scheme!=="C"&&p.mask==="beams"){p.mask="density";p.gain=1;lastMask="density";}
+  loadForm();scheduleRun();
+}
+function loadForm() {
+  const exact=Object.keys(model.references).find(id=>{
+    const ref=model.preset(id);return Object.keys(ref).every(k=>p[k]===ref[k]);
+  });
+  if(exact)base=exact;
+  $("design").value=exact||"custom";$("scheme").value=p.scheme;
+  const presetName=[...$("design").options].find(option=>option.value===base).textContent;
+  const automatic=$("dock-policy").value!=="manual";
+  $("preset-note").hidden=Boolean(exact)&&!automatic;
+  $("preset-note").textContent="Reset restores "+presetName+".";
+  $("reset").disabled=Boolean(exact)&&!automatic;
+  for(const key of Object.keys(specs)){
+    const range=$(key);
+    range.value=key==="gateTime"?Math.log10(p[key]):p[key];
+    $(key+"-number").value=p[key];fraction(range);
+    range.setAttribute("aria-valuetext",key==="gateTime"?formatGateTime(p[key]):
+      [p[key],specs[key][1]].filter(value=>value!=="").join(" "));
+  }
+  const g=model.geometry(p);
+  const enabled=p.mask!=="off", beams=p.mask==="beams";
+  $("mask-toggle").textContent=enabled?"On":"Off";
+  $("mask-toggle").setAttribute("aria-checked",String(enabled));
+  $("mask-settings").hidden=!enabled;$("beam-inputs").hidden=!beams;
+  $("mask-mode").value=enabled?p.mask:lastMask;
+  $("mask-mode").querySelector('[value="beams"]').disabled=p.scheme!=="C";
+  $("mask-help").textContent=beams?"Three dark-centred D1 light pulses imprint the phase before readout. The model includes diffraction, saturation and scattering.":
+    "Corrects the phase after demotion. Density-matched and quadratic profiles coincide for this Thomas–Fermi cloud at equal gain."+(p.scheme==="C"?"":" Shaped D1 light is modeled for the clock transition only.");
+  $("mask-exposure").textContent=formatGateTime(p.gateTime+g.mappingTime,1);
+  $("mask-elapsed").textContent=formatGateTime(g.rydbergTime,1);
+  $("mask-shaping").textContent=beams?formatGateTime(3*p.shapeNs):"Ideal imprint";
+  $("dock-coordinates").textContent="Target z = "+g.dockZ.toFixed(2)+" µm, x = "+g.dock.toFixed(2)+" µm";
+  $("dock-auto-note").hidden=!automatic;
+  $("dockAngle").disabled=automatic;$("dockAngle-number").disabled=automatic;
+  const aspect=g.axialRadius/g.radialRadius;
+  const shape=aspect===1?"Spherical":aspect>1?"Elongated":"Oblate";
+  $("cloud-shape").textContent=shape+" · Rz/R⊥ = "+Number(aspect.toFixed(3));
+  $("sphere").disabled=aspect===1;
+  const clock=p.scheme==="C",m=clock?"0":"+1";
+  $("level-g").textContent=m;
+  $("level-s").textContent=m;
+  $("level-e").textContent=clock?"+1":"+2";
+  $("transition-note").textContent=clock?
+    "Clock C also couples off resonance to F′ = 1. Its ground-state splitting has only a quadratic magnetic shift near zero field.":
+    "Zeeman Z has a single allowed excited state and twice the resonant signal strength of C (squared dipole matrix element). Its ground-state splitting shifts by about 1.4 MHz/G near zero field.";
+  $("atom-number").textContent=Math.round(g.atoms).toLocaleString("en-US");
+  $("peak-density").textContent=(g.density/10).toFixed(2)+" × 10¹³ cm⁻³";
+  $("peak-control").textContent=g.peakMHz.toFixed(1)+" MHz";
+  $("target-rabi").textContent=g.targetMHz.toFixed(2)+" MHz";
+  $("gate-radius").textContent=g.rb.toFixed(2)+" µm";
+  $("bench-title").textContent="Reference · "+(base[0]==="C"?"Clock C":"Zeeman Z")+" at "+model.references[base].bandwidth+" MHz";
+  $("bench-note").textContent=exact?"Table III uses a Thomas–Fermi cloud and a target fixed at the tweezer focus.":"Paper values are for the reference preset shown above.";
+  updatePosition();
+}
+function setBase(id) {lastMask="density";base=id;p=model.preset(id);$("dock-policy").value="manual";loadForm();scheduleRun();}
+function renderComparison() {
+  $("comparison").replaceChildren();
+  for(const [key,label] of Object.entries(metricLabels)){
+    const row=$("comparison").insertRow();
+    for(const text of [label,result?percent(result[key]):"—",pctCell(model.references[base][key])])row.insertCell().textContent=text;
+  }
+  renderReadouts();
+  $("mask-loss").textContent=result?percent(result.maskScattering):"—";
+  const powers=result?.beamPowers;
+  $("beam-powers").textContent=powers?"Peak red / blue power per pulse · x and y: "+powers.redXY.toFixed(1)+" µW / "+(powers.blueXY/1000).toFixed(2)+" mW · z: "+powers.redZ.toFixed(1)+" µW / "+(powers.blueZ/1000).toFixed(2)+" mW":"";
+  drawMaskProfile();
+  $("export").disabled=!result;
+}
+function renderReadouts(){
+  const display=result??previewResult;
+  for(const key of Object.keys(metricLabels)){
+    const metric=$(key+"-value");
+    if(metric)metric.innerHTML=Number.isFinite(display?.[key])?
+      (100*display[key]).toFixed(result?2:1)+'<span>%</span>':"—";
+  }
+  $("performance").setAttribute("aria-busy",String(!result));
+  const showPreview=Boolean(sceneDrag?.changed||previewResult);
+  $("scene-preview").hidden=!showPreview;
+  $("scene-drag-hint").hidden=showPreview;
+  $("preview-label").textContent=sceneDrag?.changed?"Preview":"Refining";
+  if(showPreview){
+    for(const [id,value] of [
+      ["preview-overlap",previewResult?.profile?.insideFraction],
+      ["preview-collection",previewResult?.collection],
+      ["preview-bell",previewResult?.bell]
+    ])$(id).textContent=Number.isFinite(value)?(100*value).toFixed(1)+"%":"—";
+  }
+}
+function updatePosition() {
+  const index=Math.min(5,Math.floor(position)),g=model.geometry(p);
+  const showOverlap=inspectingSpin||Boolean(sceneDrag?.changed||previewResult)||(!playing&&index===3);
+  $("density-key").hidden=showOverlap;
+  $("slice-key").hidden=!showOverlap;
+  $("phase-name").textContent=inspectingSpin?"After write · central slice":phaseNames[index];
+  const descriptions=[
+    "The "+g.width.toFixed(2)+" ns signal and the write control enter from the left (+z) and peak together at the cloud.",
+    "The photon is stored as a ground-state spin wave while the communication atom docks.",
+    "A "+g.mappingTime.toFixed(2)+" ns π pulse promotes the stored excitation to "+p.n+"S₁/₂.",
+    "The docked atom receives a "+formatGateTime(p.gateTime)+" 2π pulse at "+g.targetMHz.toFixed(2)+" MHz.",
+    "An opposite-phase "+g.mappingTime.toFixed(2)+" ns π pulse transfers the Rydberg excitation back to the storage level.",
+    "The read control enters from the right (−z). The echo travels left (−z) and exits through the input port."
+  ];
+  if($("stage-description").textContent!==descriptions[index])$("stage-description").textContent=descriptions[index];
+  for(const [i,b] of [...$("stages").children].entries()) {
+    if(i===index)b.setAttribute("aria-current","step");else b.removeAttribute("aria-current");
+  }
+  $("seek").value=Math.round(position*100);fraction($("seek"));$("seek").setAttribute("aria-valuetext",phaseNames[index]);
+  const gateState=gateView.update(p,g,position,result);
+  const optical=index===0||index===5?atsFrame(index===0,position-index,g,result,model.atsDirections):null;
+  const monitor=$("optical-monitor");monitor.hidden=!optical||inspectingSpin;
+  if(optical)monitor.textContent="At cloud · "+optical.time.toFixed(1)+" ns · Ωc/2π "+optical.controlMHz.toFixed(1)+" MHz";
+  scene.draw(p,g,position,gateState,optical,inspectingSpin,sceneDrag?.frame,showOverlap);
+  const inGate=playing&&position>=2&&position<5;
+  $("gate-play").classList.toggle("playing",inGate);
+  $("gate-play-text").textContent=inGate?"Pause gate":position>=5?"Replay gate":resumeGate&&position>2&&position<5?"Resume gate":"Play gate";
+}
+function refreshProfile(){
+  if(!inspectingSpin)return;
+  const profile=(result??previewResult)?.profile;
+  const g=model.geometry(p);
+  $("spin-panel").setAttribute("aria-busy",String(!profile));
+  $("fraction-inside").textContent=profile?(100*profile.insideFraction).toFixed(1)+"%":"—";
+  $("mean-spin-z").textContent=profile?profile.meanZ.toFixed(2)+" µm":"—";
+  $("front-spin").textContent=profile?(100*profile.entranceFraction).toFixed(1)+"%":"—";
+  $("profile-od").textContent="OD "+p.depth;
+  $("profile-radius").textContent=g.rb.toFixed(2)+" µm";
+  drawStoredProfile($("spin-chart"),profile,profile?.axialRadius??g.axialRadius);
+}
+function setSceneView(spin){
+  inspectingSpin=spin;
+  $("sequence-view").setAttribute("aria-pressed",String(!spin));
+  $("spin-view").setAttribute("aria-pressed",String(spin));
+  $("sequence-player").hidden=spin;$("spin-panel").hidden=!spin;
+  $("slice-export").hidden=!spin;
+  $("scene").setAttribute("aria-label",spin?"Central slice through the written spin wave and the docked target. Gold shows stored density inside the nominal blockade sphere and blue shows density outside. A pale violet overlay shows the sphere cross-section.":sequenceSceneLabel);
+  if(spin&&playing)togglePlay(false);else updatePosition();
+  refreshProfile();
+}
+function togglePlay(on,end=6) {
+  cancelAnimationFrame(frameId);playing=on;previousStamp=null;
+  playEnd=end;
+  $("play").classList.toggle("playing",on);$("play-label").textContent=on?"Pause sequence":"Play sequence";
+  if(on){if(position>=6)position=0;frameId=requestAnimationFrame(advance);}
+  updatePosition();
+}
+function advance(stamp) {
+  if(!playing)return;
+  if(previousStamp!==null)position=Math.min(playEnd,position+Math.min(100,stamp-previousStamp)/2200);
+  previousStamp=stamp;updatePosition();
+  if(position>=playEnd)togglePlay(false);else frameId=requestAnimationFrame(advance);
+}
+function seek(to) {position=to;resumeGate=to>2&&to<5;togglePlay(false);}
+
+// Keep the numerical solver off the UI thread, including under file://.
+function describeSpin(geometry,write,meanZ){
+  const {axialRadius,radialRadius,waist}=geometry;
+  const rays=write.rays.map(ray=>({b:ray.points[0].b,power:ray.points.map(pt=>pt.spin[0]**2+pt.spin[1]**2)}));
+  let peak=0;
+  for(const [r,ray] of rays.entries()){
+    const shape=1-(ray.b/radialRadius)**2;
+    write.rays[r].points.forEach((point,k)=>{
+      const az=point.z/(axialRadius*Math.sqrt(shape));
+      peak=Math.max(peak,ray.power[k]*Math.exp(-2*(ray.b/waist)**2)*(1-az*az)/Math.sqrt(shape));
+    });
+  }
+  return {rays,peak,axialRadius,radialRadius,waist,meanZ};
+}
+function calculateJob(model,msg,emit) {
+  const {params,axis,grid,needRun,needScan}=msg;
+  const original=model.opticalWrite(params,{pulse:needRun});
+  let center;
+  if(needRun){
+    center=model.simulate(params,{pulse:true,dynamics:true},original);
+    const geometry=model.geometry(params);
+    center.profile=model.storedProfile(geometry,original);
+    emit({type:"result",result:center,spin:describeSpin(geometry,original,center.profile.meanZ)});
+  }
+  if(needScan){
+    const reuseWrite=axis==="gap"||axis==="gateTime"||axis==="dockAngle";
+    for(const x of grid) {
+      const sample={...params,[axis]:x};
+      const r=x===params[axis]&&center?center:model.simulate(sample,{},reuseWrite?original:null);
+      emit({type:"sample",row:{x,optical:r.optical,collection:r.collection,bell:r.bell}});
+    }
+    emit({type:"done"});
+  }
+}
+function calculatePreview(model,params,cache) {
+  const geometry=model.geometry(params);
+  // Keep the full axial grid. The denser phase patterns on long gates are
+  // sensitive to axial sampling, even in a short-lived preview.
+  const options={shells:12,angles:24,dt:0.35};
+  const key=JSON.stringify([params.scheme,params.bandwidth,params.depth,geometry.axialRadius,geometry.radialRadius]);
+  const newWrite=cache.key!==key;
+  if(newWrite){
+    cache.write=model.opticalWrite(params,options);
+    cache.key=key;
+  }
+  const result=model.simulate(params,options,cache.write);
+  result.profile=model.storedProfile(geometry,cache.write);
+  result.profile.axialRadius=geometry.axialRadius;
+  const spin=newWrite?describeSpin(geometry,cache.write,result.profile.meanZ):null;
+  return {result,spin};
+}
+const workerSource=[createBECModel,describeSpin,calculateJob,calculatePreview].map(fn=>fn.toString()).join("\n")+`
+  const model=createBECModel(), previewCache={};
+  self.onmessage=e=>{
+    try {
+      if(e.data.preview)postMessage({type:"preview",...calculatePreview(model,e.data.params,previewCache)});
+      else calculateJob(model,e.data,x=>postMessage(x));
+    }catch(err){postMessage({type:"error",message:err.message});}
+  };
+`;
+const workerURL=URL.createObjectURL(new Blob([workerSource],{type:"text/javascript"}));
+function scanKey(axis=$("scan-axis").value) {
+  return JSON.stringify([axis,Object.entries(p).filter(([key])=>key!==axis)]);
+}
+function remember(key,data){cache.set(key,data);if(cache.size>12)cache.delete(cache.keys().next().value);}
+function cancelCalculation(){
+  ++job;
+  clearTimeout(timer);
+  if(worker){worker.terminate();worker=null;}
+}
+function stopPreview(){
+  previewWorker?.terminate();
+  previewWorker=null;
+  previewParams=null;
+}
+function requestPreview(){
+  if(previewParams)return;
+  if(!previewWorker){
+    const active=new Worker(workerURL);
+    previewWorker=active;
+    active.onmessage=({data})=>{
+      if(active!==previewWorker||!sceneDrag?.changed)return;
+      const needsUpdate=previewParams!==p;
+      previewParams=null;
+      if(data.type==="preview"){
+        previewResult=data.result;
+        if(data.spin){scene.setSpin(data.spin);updatePosition();}
+        renderReadouts();
+        refreshProfile();
+      }
+      if(needsUpdate)requestPreview();
+    };
+    active.onerror=()=>{if(active===previewWorker)stopPreview();};
+  }
+  previewParams=p;
+  previewWorker.postMessage({preview:true,params:p});
+}
+function clearResult(keepSpin=false){
+  result=null;
+  if(!keepSpin)scene.setSpin(null);
+  refreshProfile();
+  renderComparison();
+}
+function scheduleRun(scanOnly=false,keepPreview=false) {
+  cancelCalculation();
+  stopPreview();
+  if(!keepPreview)previewResult=null;
+  const token=job;
+  const goal=$("dock-policy").value, dockKey=scanKey("dockAngle"), sites=cache.get(dockKey);
+  const searching=goal!=="manual"&&!sites;
+  if(goal!=="manual"&&sites){
+    const best=sites.reduce((best,candidate)=>{
+      if(candidate[goal]===best[goal])return Math.abs(candidate.x)<Math.abs(best.x)?candidate:best;
+      return candidate[goal]>best[goal]?candidate:best;
+    });
+    if(p.dockAngle!==best.x){p={...p,dockAngle:best.x};scanOnly=false;loadForm();}
+    const middle=sites.find(row=>row.x===0);
+    $("dock-feedback").textContent="Best of 37 sites at OD "+p.depth+". Moving from the middle to this site takes Bell fidelity from "+percent(middle.bell)+" to "+percent(best.bell)+" and collection from "+percent(middle.collection)+" to "+percent(best.collection)+".";
+  }else{
+    $("dock-feedback").textContent=searching?"Comparing 37 sites at OD "+p.depth+"…":"";
+  }
+  if(!scanOnly){
+    clearResult(keepPreview);
+    updatePosition();
+    $("run-status").textContent=previewResult?"Refining the drag preview…":"Calculating the optical field and gate…";
+  }
+  const axis=$("scan-axis").value, key=scanKey(), dockPlot=axis==="dockAngle";
+  const cached=cache.get(key),pulse=axis==="pulse";
+  rows=cached?cached.slice():[];
+  $("plot-title").textContent=pulse?"Pulse profiles":dockPlot?"Docking position scan":"Parameter scan";
+  $("input-legend").hidden=!pulse;
+  $("collection-legend").textContent=pulse?"After gate":"Photon collection";
+  $("bare-legend").hidden=dockPlot;$("dock-bell-legend").hidden=!dockPlot;
+  $("scan-caption").textContent=pulse?"Times are relative to each control peak. The curves show the main pulse window. After-gate intensity is projected into the accepted temporal mode.":"Other settings are held at the current operating point.";
+  if(dockPlot)$("scan-caption").textContent="37 sites at the selected surface clearance. Negative angles face the input.";
+  else if(!pulse&&goal!=="manual")$("scan-caption").textContent="This scan holds the docking site optimized for the current operating point fixed.";
+  $("scan-table-wrap").querySelector("summary").textContent=pulse?"Pulse data":"Scan data";
+  $("chart").setAttribute("aria-label",pulse?"Input, backward read and post-gate selected-mode photon flux versus time":"Write–read and selected collection probabilities across the chosen scan");
+  if(dockPlot)$("chart").setAttribute("aria-label","Conditional Bell fidelity and photon collection versus docking position.");
+  $("scan-state").textContent=pulse?"Photon flux (ns⁻¹)":cached?"Scan complete":"Calculating…";drawChart();updateScanTable();
+  const needRun=!searching&&!result, needScan=searching||(!pulse&&!cached);
+  if(!needRun&&!needScan)return;
+  const pendingSites=[];
+  const consume=data=>{
+    if(token!==job)return;
+    if(searching&&data.type==="sample"){
+      pendingSites.push(data.row);
+      $("dock-feedback").textContent="Comparing sites at OD "+p.depth+" · "+pendingSites.length+" / "+scanValues.dockAngle.length;
+      if(dockPlot){rows=pendingSites;$("scan-state").textContent=rows.length+" / "+scanValues.dockAngle.length+" sites";drawChart();updateScanTable();}
+      return;
+    }
+    if(searching&&data.type==="done"){
+      remember(dockKey,pendingSites);scheduleRun();return;
+    }
+    if(data.type==="result"){
+      previewResult=null;
+      result=data.result;scene.setSpin(data.spin);updatePosition();refreshProfile();renderComparison();drawChart();updateScanTable();
+      const g=model.geometry(p);
+      $("run-status").textContent="Fixed-target TF calculation · "+g.rydbergTime.toFixed(1)+" ns Rydberg sequence · "+result.spread.toFixed(2)+" MHz rms contact shift";
+    }else if(data.type==="sample"){
+      rows.push(data.row);$("scan-state").textContent=rows.length+" / "+scanValues[axis].length+" points";drawChart();updateScanTable();
+    }else if(data.type==="done"){
+      remember(key,rows.slice());$("scan-state").textContent="Scan complete";drawChart();updateScanTable();
+    }else if(data.type==="error"){
+      previewResult=null;
+      scene.setSpin(null);updatePosition();renderReadouts();refreshProfile();
+      $("run-status").textContent="Calculation interrupted. "+data.message;$("scan-state").textContent="Scan interrupted";
+      if(searching)$("dock-feedback").textContent="Docking search interrupted. "+data.message;
+    }
+    if(data.type==="done"||data.type==="error"||(data.type==="result"&&!needScan)){worker?.terminate();worker=null;}
+  };
+  timer=setTimeout(()=>{
+    const jobAxis=searching?"dockAngle":axis;
+    const msg={params:{...p},axis:jobAxis,grid:scanValues[jobAxis],needRun,needScan};
+    try {worker=new Worker(workerURL);worker.onmessage=e=>consume(e.data);
+      worker.onerror=e=>consume({type:"error",message:e.message||"The calculation worker could not start."});worker.postMessage(msg);
+    }catch(error){consume({type:"error",message:error.message});}
+  },100);
+}
+function drawChart() {
+  const canvas=$("chart"), w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
+  const dpr=Math.min(2,window.devicePixelRatio||1);canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+  const c=canvas.getContext("2d");c.scale(dpr,dpr);
+  const l=41,r=w-17,t=22,b=h-39,axis=$("scan-axis").value,grid=scanValues[axis];
+  if(axis==="pulse"){drawPulse(c,l,r,t,b);return;}
+  const logarithmic=axis==="gateTime";
+  const scale=logarithmic?Math.log10:x=>x;
+  const min=scale(grid[0]),max=scale(grid.at(-1));
+  const sx=x=>l+(r-l)*(scale(x)-min)/(max-min);
+  const sy=y=>b-(b-t)*y;
+  c.font='12px "Segoe UI",sans-serif';c.lineWidth=1;
+  for(const tick of [0,.25,.5,.75,1]){
+    c.beginPath();c.strokeStyle="#dde6e3";c.moveTo(l,sy(tick));c.lineTo(r,sy(tick));c.stroke();
+    c.fillStyle="#546a6a";c.textAlign="right";c.fillText(Math.round(tick*100)+"%",l-6,sy(tick)+4);
+  }
+  const ticks={depth:[30,70,110,150,200],gap:[1,5,10,15,20],gateTime:gateTimeTicks,
+    axialRadius:[2,6,12,18,24],radialRadius:[2,4,6,8,10,12],dockAngle:[-90,-45,0,45,90]}[axis];
+  for(const [i,tick] of ticks.entries()){
+    c.textAlign=logarithmic&&i===0?"left":logarithmic&&i===ticks.length-1?"right":"center";
+    c.fillText(logarithmic?formatGateTime(tick):tick,sx(tick),b+16);
+  }
+  c.textAlign="center";
+  const axisUnit=logarithmic?"log scale":specs[axis][1];
+  c.fillText(specs[axis][0]+(axisUnit?" ("+axisUnit+")":""),(l+r)/2,h-4);
+  if(result){const x=sx(p[axis]);c.beginPath();c.strokeStyle="#88a39d";c.setLineDash([3,5]);c.moveTo(x,t);c.lineTo(x,b);c.stroke();c.setLineDash([]);}
+  for(const [key,color] of [axis==="dockAngle"?["bell","#89628e"]:["optical","#497bb0"],["collection","#148578"]]){
+    c.beginPath();c.lineWidth=2.3;c.strokeStyle=color;
+    rows.forEach((row,i)=>{if(!i)c.moveTo(sx(row.x),sy(row[key]));else c.lineTo(sx(row.x),sy(row[key]));});c.stroke();
+    for(const row of rows){c.beginPath();c.fillStyle=color;c.arc(sx(row.x),sy(row[key]),2.35,0,Math.PI*2);c.fill();}
+    if(result){c.beginPath();c.fillStyle=color;c.strokeStyle="white";c.lineWidth=1.5;c.arc(sx(p[axis]),sy(result[key]),4.6,0,Math.PI*2);c.fill();c.stroke();}
+  }
+}
+function drawPulse(c,left,right,top,bottom) {
+  const data=result?.pulse;
+  if(!data?.length)return;
+  const ymax=Math.ceil(Math.max(...data.map(row=>Math.max(row.input,row.optical,row.collection)))*20)/20;
+  const first=data[0].time,last=data.at(-1).time;
+  const x=time=>left+(right-left)*(time-first)/(last-first);
+  const y=flux=>bottom-(bottom-top)*flux/ymax;
+  c.font='12px "Segoe UI",sans-serif';
+  for(let i=0;i<=4;i++){
+    const flux=i*ymax/4;c.strokeStyle="#dde6e3";c.lineWidth=1;c.beginPath();c.moveTo(left,y(flux));c.lineTo(right,y(flux));c.stroke();
+    c.textAlign="right";c.fillStyle="#546a6a";c.fillText(flux.toFixed(2),left-6,y(flux)+4);
+  }
+  c.textAlign="center";for(let tick=Math.ceil(first/10)*10;tick<=last;tick+=10)c.fillText(tick,x(tick),bottom+16);
+  c.fillText("Time from control peak (ns)",(left+right)/2,bottom+34);
+  for(const [key,color] of [["input","#b08348"],["optical","#497bb0"],["collection","#148578"]]){
+    c.beginPath();c.lineWidth=2.2;c.strokeStyle=color;
+    data.forEach((v,i)=>{if(i)c.lineTo(x(v.time),y(v[key]));else c.moveTo(x(v.time),y(v[key]));});c.stroke();
+  }
+}
+function updateScanTable() {
+  updateFigureAvailability();
+  const table=$("scan-table"),axis=$("scan-axis").value;
+  if(axis==="pulse"){
+    table.innerHTML="<thead><tr><th>Time (ns)</th><th>Input</th><th>Write–read</th><th>After gate</th></tr></thead>";
+    const body=table.createTBody();
+    for(const row of result?.pulse||[]){
+      const tr=body.insertRow();for(const key of ["time","input","optical","collection"])tr.insertCell().textContent=row[key].toFixed(key==="time"?2:4);
+    }
+    return;
+  }
+  table.innerHTML="<thead><tr><th>"+specs[axis][0]+(specs[axis][1]?" ("+specs[axis][1]+")":"")+"</th><th>Write–read</th><th>Collection</th><th>Bell fidelity</th></tr></thead>";
+  const body=table.createTBody();for(const row of rows){
+    const tr=body.insertRow();for(const val of [row.x,percent(row.optical),percent(row.collection),percent(row.bell)])tr.insertCell().textContent=val;
+  }
+}
+function exportRun(){
+  if(!result)return;
+  const g=model.geometry(p),data=[["quantity","value","unit"],["density_model","Thomas-Fermi fixed target",""],
+    ["mask",p.mask,""],["effective_exposure",p.gateTime+g.mappingTime,"ns"],
+    ["shaping_duration",p.mask==="beams"?3*p.shapeNs:0,"ns"],["mask_scattering_loss",result.maskScattering,"fraction"],
+    ["reference_design",base,""],["scheme",p.scheme,""],...Object.entries(specs).filter(([k])=>k!=="axialRadius"&&k!=="radialRadius").map(([k,s])=>[k,p[k],s[1]]),
+    ["axial_radius",g.axialRadius,"um"],["transverse_radius",g.radialRadius,"um"],["signal_waist",g.waist,"um"],
+    ["atom_number",g.atoms,"atoms"],["peak_density",g.density*1e12,"cm^-3"],["input_fwhm",g.width,"ns"],
+    ["control_peak",g.peakMHz,"MHz"],["blockade_radius",g.rb,"um"],["sequence_duration",g.rydbergTime,"ns"],
+    ["stored_fraction_inside_blockade",result.profile.insideFraction,"fraction"],["stored_mean_z",result.profile.meanZ,"um"],["stored_fraction_entrance_half",result.profile.entranceFraction,"fraction"],
+    ["target_x",g.dock,"um"],["target_z",g.dockZ,"um"],["dock_objective",$("dock-policy").value,""],
+    ...Object.keys(metricLabels).map(k=>[k,result[k],"probability"]),["contact_shift_rms",result.spread,"MHz"]];
+  const url=URL.createObjectURL(new Blob(["\uFEFF"+data.map(r=>r.join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"}));
+  const a=document.createElement("a");a.href=url;a.download="BEC-"+p.scheme+"-"+p.bandwidth+"MHz-d"+p.depth+".csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+function figureData(choice) {
+  const series=(data,x,key,label,factor=1)=>({
+    label,points:data.map(row=>[row[x],row[key]==null?null:row[key]*factor])
+  });
+  const peak=curves=>Math.max(...curves.flatMap(curve=>curve.points.map(point=>point[1])));
+  const percentAxis={yRange:[0,100],yTicks:[0,25,50,75,100]};
+  if(choice==="gate"&&result?.dynamics?.length){
+    const g=model.geometry(p), timeUnit=g.rydbergTime>=1000?1000:1;
+    const curves=[
+      series(result.dynamics,"time","rydberg","Memory Rydberg",100),
+      series(result.dynamics,"time","empty","Target, empty memory",100),
+      series(result.dynamics,"time","written","Target, written memory",100)
+    ];
+    for(const curve of curves)for(const point of curve.points)point[0]/=timeUnit;
+    return {...percentAxis,name:"gate-dynamics",xRange:[0,g.rydbergTime/timeUnit],
+      xLabel:timeUnit===1?"Gate time (ns)":"Gate time (µs)",yLabel:"Rydberg population (%)",
+      markers:[g.mappingTime/timeUnit,(g.mappingTime+p.gateTime)/timeUnit],series:curves};
+  }
+  if(choice==="slice"&&result?.profile){
+    const geometry=model.geometry(p);
+    return publicationFigure.spinSlice(geometry,result.profile.meanZ,()=>scene.spinSliceForPrint(geometry));
+  }
+  if(choice==="spin"&&result?.profile){
+    const {total,inside,dz,meanZ}=result.profile, radius=p.axialRadius;
+    const points=values=>Array.from(values,(value,i)=>[-radius+(i+.5)*dz,value]);
+    const curves=[
+      {label:"All stored excitation",points:points(total)},
+      {label:"Inside blockade sphere",points:points(inside),fill:"#f4dfbc"},
+      {label:"Mean axial position",points:[],color:"#73777b",dash:[2,3]}
+    ];
+    return {name:"spin-wave",xRange:[-radius,radius],yRange:[0,peak(curves)*1.07],
+      xLabel:"Axial position (µm)",yLabel:"Probability density (1/µm)",markers:[meanZ],series:curves};
+  }
+  if(choice==="phase"&&result?.phaseRows){
+    const radius=p.axialRadius;
+    const data=result.phaseRows.map((row,i)=>{
+      const induced=row.mass?row.induced/row.mass:null, correction=row.mass?row.correction/row.mass:null;
+      return {x:radius*((i+.5)/24-1),induced,correction,residual:row.mass?induced+correction:null};
+    });
+    const curves=[series(data,"x","induced","Contact phase"),series(data,"x","correction","Applied correction"),
+      series(data,"x","residual","Residual phase")];
+    const limit=1.07*Math.max(.1,...curves.flatMap(curve=>curve.points.map(point=>Math.abs(point[1]))));
+    return {name:"phase-compensation",xRange:[-radius,radius],yRange:[-limit,limit],
+      xLabel:"Axial position (µm)",yLabel:"Phase (rad)",series:curves};
+  }
+  if(choice!=="plot")return null;
+  const axis=$("scan-axis").value;
+  if(axis==="pulse"&&result?.pulse?.length){
+    const data=result.pulse;
+    const curves=[series(data,"time","input","Input"),series(data,"time","optical","Write-read"),
+      series(data,"time","collection","After gate")];
+    return {name:"pulse-profiles",xRange:[data[0].time,data.at(-1).time],yRange:[0,peak(curves)*1.07],
+      xLabel:"Time from control peak (ns)",yLabel:"Photon flux (1/ns)",series:curves};
+  }
+  if(!scanValues[axis]||rows.length!==scanValues[axis].length)return null;
+  const [label,unit]=specs[axis];
+  const xLabel={axialRadius:"Axial radius (µm)",radialRadius:"Transverse radius (µm)",dockAngle:"Docking angle (°)"}[axis]
+    || label+(unit?" ("+unit+")":"");
+  return {...percentAxis,name:"scan-"+axis,xRange:[rows[0].x,rows.at(-1).x],xLabel,
+    yLabel:axis==="dockAngle"?"Fidelity or collection (%)":"Efficiency (%)",
+    logX:axis==="gateTime",xTicks:axis==="gateTime"?gateTimeTicks:undefined,
+    series:[axis==="dockAngle"?series(rows,"x","bell","Conditional Bell fidelity",100):series(rows,"x","optical","Write-read",100),
+      series(rows,"x","collection","Photon collection",100)]};
+}
+
+function openFigureExport(choice){
+  $("figure-choice").value=choice;
+  $("figure-dialog").showModal();
+  updateFigureAvailability();
+}
+$("figure-open").onclick=()=>openFigureExport("plot");
+$("slice-export").onclick=()=>openFigureExport("slice");
+$("spin-export").onclick=()=>openFigureExport("spin");
+$("figure-choice").onchange=updateFigureAvailability;
+let exportingFigure=false;
+function updateFigureAvailability(){
+  if(!$("figure-dialog").open||exportingFigure)return;
+  const choice=$("figure-choice").value;
+  const figure=figureData(choice);
+  $("figure-format-note").textContent=choice==="slice"?
+    "178 × 107 mm · 600 dpi PNG or PDF with vector labels and inset image":
+    "178 × 107 mm · 600 dpi PNG or vector PDF";
+  $("figure-png").disabled=$("figure-pdf").disabled=!figure;
+  $("figure-status").textContent=figure?"":choice==="phase"&&p.mask==="off"?
+    "Turn on spatial phase compensation to export its profile.":"Waiting for the selected calculation to finish.";
+}
+for(const format of ["png","pdf"]){
+  $("figure-"+format).onclick=async()=>{
+    const figure=figureData($("figure-choice").value);
+    if(!figure||exportingFigure)return;
+    exportingFigure=true;
+    $("figure-png").disabled=$("figure-pdf").disabled=true;
+    const filename="BEC-"+figure.name+"-"+p.scheme+"-OD"+p.depth+"."+format;
+    let failed=false;
+    try{
+      const blob=format==="png"?await publicationFigure.encodePNG(figure):publicationFigure.encodePDF(figure);
+      const url=URL.createObjectURL(blob);
+      const link=document.createElement("a");link.href=url;link.download=filename;link.click();
+      setTimeout(()=>URL.revokeObjectURL(url),2000);
+    }catch(error){
+      failed=true;
+      console.error(error);
+    }finally{
+      exportingFigure=false;
+      updateFigureAvailability();
+      if(failed)$("figure-status").textContent="The figure could not be exported. Try again.";
+    }
+  };
+}
+function drawMaskProfile(){
+  const target=$("mask-plot");
+  if(!result?.phaseRows){target.replaceChildren();return;}
+  const rows=result.phaseRows.map((row,i)=>({x:28+244*(i+.5)/48,mass:row.mass,
+    induced:row.mass?row.induced/row.mass:0,correction:row.mass?row.correction/row.mass:0})).filter(row=>row.mass>0);
+  for(const row of rows)row.residual=row.induced+row.correction;
+  const keys=["induced","correction","residual"],colors=["#a15e21","#14746a","#7947a0"];
+  const limit=Math.max(.1,...rows.flatMap(row=>keys.map(key=>Math.abs(row[key]))));
+  const peak=Math.max(...rows.map(row=>row.mass));
+  const lines=keys.map((key,i)=>'<polyline fill="none" stroke="'+colors[i]+'" stroke-width="2" points="'+rows.map(row=>row.x+','+(72-50*row[key]/limit)).join(' ')+'"/>').join('');
+  const area=rows.map(row=>row.x+','+(122-100*row.mass/peak)).join(' ');
+  target.innerHTML='<svg viewBox="0 0 300 148" role="img" aria-label="Written excitation and phase profiles versus axial position"><polygon fill="#dae5e5" points="28,122 '+area+' 272,122"/><path d="M28 72H272" stroke="#90a5a4"/>'+lines+'<g font-size="10" fill="#466"><text x="0" y="12">±'+limit.toPrecision(2)+' rad</text><text x="28" y="141">−'+p.axialRadius+' µm</text><text x="272" y="141" text-anchor="end">+'+p.axialRadius+' µm</text></g></svg><div class="mask-key">'+keys.map((key,i)=>'<span style="color:'+colors[i]+'">'+key+'</span>').join('')+'</div>';
+}
+createParameters($("mask-gain"),["gain"]);
+createParameters($("mask-advanced"),["mappingMHz","scatteringLength"]);
+createParameters($("beam-inputs"),["beamWaist","axialWaist","offsetX","offsetY","offsetZ","redMHz","blueGHz","shapeNs"]);
+$("mask-toggle").onclick=()=>{
+  if(p.scheme!=="C"&&lastMask==="beams")lastMask="density";
+  changeParameter("mask",p.mask==="off"?lastMask:"off");
+};
+$("mask-mode").onchange=e=>{
+  lastMask=e.target.value;p={...p,gain:lastMask==="beams"?1.15:1};
+  changeParameter("mask",lastMask);
+};
+createParameters($("optical-inputs"),["bandwidth","depth"]);createParameters($("gate-inputs"),["n","gateTime","contact"]);
+createParameters($("geometry-inputs"),["axialRadius","radialRadius"]);
+createParameters($("dock-inputs"),["dockAngle","gap"]);
+$("gap").setAttribute("aria-describedby","gap-note");
+$("gap-number").setAttribute("aria-describedby","gap-note");
+const settingsTabs=[...document.querySelectorAll(".settings-tabs [role=tab]")];
+function selectSettingsTab(selected) {
+  for(const tab of settingsTabs){
+    const active=tab===selected;
+    tab.setAttribute("aria-selected",String(active));
+    tab.tabIndex=active?0:-1;
+    $(tab.getAttribute("aria-controls")).hidden=!active;
+  }
+}
+for(const tab of settingsTabs){
+  tab.onclick=()=>selectSettingsTab(tab);
+  tab.onkeydown=event=>{
+    const index=settingsTabs.indexOf(tab), count=settingsTabs.length;
+    const target={ArrowLeft:(index-1+count)%count,ArrowRight:(index+1)%count,Home:0,End:count-1}[event.key];
+    if(target===undefined)return;
+    event.preventDefault();
+    selectSettingsTab(settingsTabs[target]);settingsTabs[target].focus();
+  };
+}
+if(p.mask!=="off")selectSettingsTab($("gate-tab"));
+const requestedGoal=initialQuery.get("dockGoal");
+if(requestedGoal==="bell"||requestedGoal==="collection"){
+  $("dock-policy").value=requestedGoal;$("scan-axis").value="dockAngle";
+  selectSettingsTab($("dock-tab"));
+}
+$("dock-policy").onchange=()=>{loadForm();scheduleRun();};
+$("docking-scan-link").onclick=()=>{
+  if($("scan-axis").value==="dockAngle")return;
+  $("scan-axis").value="dockAngle";
+  scheduleRun(true);
+};
+$("sphere").onclick=()=>changeParameter("axialRadius",p.radialRadius);
+for(const [i,stage] of stages.entries()){
+  const button=document.createElement("button");button.type="button";button.textContent=stage;button.onclick=()=>seek(i+.5);$("stages").append(button);
+}
+$("play").onclick=()=>togglePlay(!playing);$("restart").onclick=()=>seek(0);
+$("sequence-view").onclick=()=>setSceneView(false);$("spin-view").onclick=()=>setSceneView(true);
+
+function nearestDockingPosition(x,z){
+  let best, error=Infinity;
+  for(let angle=specs.dockAngle[2];angle<=specs.dockAngle[3];angle+=specs.dockAngle[4]){
+    const site=model.dockingSite(p.axialRadius,p.radialRadius,angle);
+    const dx=x-site.x, dz=z-site.z;
+    const gap=snapParameter("gap",dx*site.nx+dz*site.nz);
+    const squared=(dx-gap*site.nx)**2+(dz-gap*site.nz)**2;
+    if(squared<error){best={dockAngle:angle,gap};error=squared;}
+  }
+  return best;
+}
+
+const sceneCanvas=$("scene");
+function sceneCoordinates(event){
+  const box=sceneCanvas.getBoundingClientRect();
+  return {x:event.clientX-box.left,y:event.clientY-box.top};
+}
+function sceneCursor(hit){
+  return hit?.key==="atom"?"grab":hit?.axis==="x"?"ew-resize":hit?.axis==="y"?"ns-resize":"";
+}
+sceneCanvas.onpointerdown=event=>{
+  if(sceneDrag||!event.isPrimary||event.button!==0)return;
+  const start=sceneCoordinates(event);
+  const hit=scene.pick(start.x,start.y);
+  if(!hit)return;
+  event.preventDefault();
+  if(playing)togglePlay(false);
+  sceneDrag={...hit,start,id:event.pointerId,initialValue:p[hit.key],changed:false};
+  sceneCanvas.setPointerCapture(event.pointerId);
+  sceneCanvas.style.cursor=hit.key==="atom"?"grabbing":sceneCursor(hit);
+};
+sceneCanvas.onpointermove=event=>{
+  const point=sceneCoordinates(event);
+  if(!sceneDrag){sceneCanvas.style.cursor=sceneCursor(scene.pick(point.x,point.y));return;}
+  if(event.pointerId!==sceneDrag.id)return;
+  const {start,key,frame,axis,scale,initialValue,x,y}=sceneDrag;
+  if(!sceneDrag.changed&&Math.hypot(point.x-start.x,point.y-start.y)<3)return;
+  const updates=key==="atom"?
+    nearestDockingPosition((y+point.y-start.y-frame.cy)/frame.px,(x+point.x-start.x-frame.cx)/frame.px):
+    {[key]:snapParameter(key,initialValue+(point[axis]-start[axis])/(scale*frame.px))};
+  if(Object.keys(updates).every(name=>updates[name]===p[name]))return;
+  if(!sceneDrag.changed){
+    sceneDrag.changed=true;
+    selectSettingsTab($(key==="atom"?"dock-tab":"optics-tab"));
+    cancelCalculation();
+    previewResult=result??previewResult;
+    clearResult(true);
+    rows=[];
+    $("scan-state").textContent="Adjusting geometry…";
+    $("run-status").textContent="Live preview · release to refine the calculation.";
+    drawChart();
+    updateScanTable();
+  }
+  if(key==="atom"){
+    $("dock-policy").value="manual";
+    $("dock-feedback").textContent="";
+    if(!inspectingSpin&&Math.floor(position)!==3){position=3.5;resumeGate=false;}
+  }
+  p={...p,...updates};
+  loadForm();
+  requestPreview();
+};
+function finishSceneDrag(event){
+  if(event.pointerId!==sceneDrag?.id)return;
+  const {changed}=sceneDrag;
+  sceneDrag=null;
+  sceneCanvas.style.cursor="";
+  if(changed)scheduleRun(false,true);
+  else updatePosition();
+}
+sceneCanvas.onpointerup=finishSceneDrag;
+sceneCanvas.onpointercancel=finishSceneDrag;
+sceneCanvas.onlostpointercapture=finishSceneDrag;
+sceneCanvas.onpointerleave=()=>{if(!sceneDrag)sceneCanvas.style.cursor="";};
+
+$("seek").oninput=e=>seek(Number(e.target.value)/100);
+$("gate-play").onclick=()=>{
+  if(inspectingSpin)setSceneView(false);
+  if(playing&&position>=2&&position<5){resumeGate=true;togglePlay(false);return;}
+  if(!resumeGate||position<2||position>=5)position=2;
+  resumeGate=false;
+  togglePlay(true,5);
+};
+function seekGate(fraction) {
+  if(inspectingSpin)setSceneView(false);
+  const g=model.geometry(p);
+  seek(gatePosition(fraction*g.rydbergTime,g,p.gateTime));
+}
+$("gate-seek").oninput=e=>seekGate(Number(e.target.value)/1000);
+$("gate-plot").onpointerdown=e=>{
+  if(e.button!==0)return;
+  e.currentTarget.setPointerCapture(e.pointerId);seekGate(gateView.fractionAt(e.clientX));
+};
+$("gate-plot").onpointermove=e=>{if(e.currentTarget.hasPointerCapture(e.pointerId))seekGate(gateView.fractionAt(e.clientX));};
+$("design").onchange=e=>setBase(e.target.value);$("scheme").onchange=e=>changeParameter("scheme",e.target.value);
+$("reset").onclick=()=>setBase(base);$("export").onclick=exportRun;
+$("scan-axis").onchange=()=>scheduleRun(true);
+$("notes-open").onclick=()=>$("notes").showModal();$("notes-close").onclick=()=>$("notes").close();
+new ResizeObserver(()=>{updatePosition();drawChart();refreshProfile();}).observe(document.querySelector(".workspace"));
+window.addEventListener("pagehide",()=>{worker?.terminate();stopPreview();});
+window.addEventListener("hashchange",()=>{if(location.hash==="#ats-read"){setSceneView(false);seek(5.31);}});
+window.addEventListener("pageshow",e=>{if(e.persisted)scheduleRun();});
+loadForm();setSceneView(initialQuery.get("view")==="spin"&&!location.hash);scheduleRun();
+</script></body>
+</html>
