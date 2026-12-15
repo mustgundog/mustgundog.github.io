@@ -84,7 +84,10 @@ dialog{max-width:670px;width:calc(100% - 32px);max-height:85vh;color:var(--ink);
 .tab-strip button{min-width:0;min-height:36px;padding:6px 7px;border:1px solid transparent;border-radius:4px;color:#496461;font-size:.84rem;line-height:1.2;font-weight:550}
 .tab-strip button[aria-pressed=true],.tab-strip button[aria-selected=true]{border-color:#cfdbd6;background:#fff;color:#165854;font-weight:650;box-shadow:0 1px 3px #38524720}
 .scene-tabs{width:max-content;max-width:100%;grid-template-columns:1fr 1fr}
-.settings-tabs{grid-template-columns:repeat(3,minmax(0,1fr));margin:15px 0 14px}
+.settings-tabs{grid-template-columns:repeat(2,minmax(0,1fr));margin:15px 0 14px}
+.mode-label{display:block;margin-top:13px}
+.mode-overlay{display:flex;align-items:center;gap:7px;margin-top:13px;font-size:.86rem;color:var(--ink)}
+.mode-overlay input{accent-color:#216d65}
 .field-note{margin:7px 0 0;color:var(--muted);font-size:.8rem;line-height:1.45}
 .field-note:empty{display:none}
 .controls select{width:100%;min-height:38px}
@@ -239,6 +242,7 @@ dialog{max-width:670px;width:calc(100% - 32px);max-height:85vh;color:var(--ink);
             <button id="optics-tab" type="button" role="tab" aria-selected="true" aria-controls="optics">Optics and BEC</button>
             <button id="gate-tab" type="button" role="tab" aria-selected="false" aria-controls="gate" tabindex="-1">Rydberg gate</button>
             <button id="dock-tab" type="button" role="tab" aria-selected="false" aria-controls="dock-settings" tabindex="-1">Docking site</button>
+            <button id="mode-tab" type="button" role="tab" aria-selected="false" aria-controls="mode-settings" tabindex="-1">Optical mode</button>
           </div>
           <div id="optics" role="tabpanel" aria-labelledby="optics-tab">
             <label class="field-label" for="scheme">Storage transition</label>
@@ -246,7 +250,7 @@ dialog{max-width:670px;width:calc(100% - 32px);max-height:85vh;color:var(--ink);
             <div id="optical-inputs"></div>
             <div class="shape-heading"><h3>BEC radii</h3><button type="button" id="sphere" class="shape-button" title="Set the axial radius equal to the current transverse radius">Make spherical</button></div>
             <div id="geometry-inputs"></div>
-            <div class="shape-readout"><strong id="cloud-shape"></strong><small>Radii are measured from the center. Size changes keep the selected optical depth and 2.5 µm beam waist fixed.</small></div>
+            <div class="shape-readout"><strong id="cloud-shape"></strong><small>Radii are measured from the center. Size changes keep the selected central optical depth and beam settings fixed.</small></div>
             <dl class="setup-readout"><div><dt>Condensed atoms</dt><dd id="atom-number">—</dd></div><div><dt>Peak density</dt><dd id="peak-density">—</dd></div><div><dt>Peak optical control</dt><dd id="peak-control">—</dd></div></dl>
           </div>
           <div id="gate" role="tabpanel" aria-labelledby="gate-tab" hidden>
@@ -276,6 +280,21 @@ dialog{max-width:670px;width:calc(100% - 32px);max-height:85vh;color:var(--ink);
             <div class="dock-coordinates" id="dock-coordinates"></div>
             <p class="field-note" id="dock-feedback" role="status"></p>
             <a class="scan-link" id="docking-scan-link" href="#plots">View docking scan</a>
+          </div>
+          <div id="mode-settings" role="tabpanel" aria-labelledby="mode-tab" hidden>
+            <div id="signal-inputs"></div>
+            <p class="field-note">Positive x moves the beam toward the docking side. The waist is centered at z = 0.</p>
+            <label class="field-label mode-label" for="signal-mode">Beam propagation</label>
+            <select id="signal-mode">
+              <option value="collimated">Collimated · paper model</option>
+              <option value="gaussian">Diffraction-limited Gaussian</option>
+              <option value="custom">Custom Rayleigh range</option>
+            </select>
+            <div id="rayleigh-input" hidden></div>
+            <p class="field-note" id="signal-mode-note"></p>
+            <dl class="setup-readout"><div><dt>Radius at the axial tips</dt><dd id="signal-tip-radius"></dd></div></dl>
+            <label class="mode-overlay"><input type="checkbox" id="show-input-mode" checked> Shade the beam on the cloud</label>
+            <p class="field-note">The outline marks the 1/e² intensity radius. Backward collection uses the same spatial mode.</p>
           </div>
         </div>
       </section>
@@ -341,7 +360,8 @@ dialog{max-width:670px;width:calc(100% - 32px);max-height:85vh;color:var(--ink);
     <h3>Cloud and optical storage</h3><p>The density slice follows the Thomas–Fermi ellipsoid in Eqs. 16–21 of <em>A broadband optical memory interconnect for reconfigurable neutral-atom processors</em>. The manuscript designs use axial radius R<sub>z</sub> = 12 µm, transverse radius R<sub>⊥</sub> = 4 µm and signal waist 2.5 µm. At fixed central depth and storage transition, the peak density varies as 1/R<sub>z</sub> and the atom number as R<sub>⊥</sub>². Varying only R<sub>z</sub> leaves the bare optical efficiency constant in the independent-ray model. It changes the contact shift and the distances to the docked atom. Changing R<sub>⊥</sub> also changes how much of the optical mode overlaps the cloud. The manuscript target is one docking gap beyond the transverse surface at z = 0.</p>
     <p>The numerical solver writes a Gaussian photon using a coincident 1.6π Gaussian control pulse and retrieves backward. It integrates linear Maxwell–Bloch equations along independent transverse rays and combines their fields coherently. Scheme C includes both D1 excited hyperfine manifolds. Scheme Z uses the stronger single excited-state transition. The control bandwidth follows Eq. 24 and the pulse parameters in Sec. III C. Atomic optical constants follow Steck. <a href="https://steck.us/alkalidata/rubidium87numbers.pdf" target="_blank" rel="noreferrer">Rubidium 87 D line data</a></p>
     <h3>Backward ATS geometry</h3><p>The animation uses a collinear realization of Secs. III C and IX B. The input and write control travel along +z. After storage, the read control travels along −z, and the echo returns through the input port along −z. Writing imprints <i>K</i> = <i>k</i><sub>in</sub> − <i>k</i><sub>write</sub>. Reading selects <i>k</i><sub>out</sub> ≈ <i>K</i> + <i>k</i><sub>read</sub>. The envelope solver assumes phase matching. For the 6.835 GHz ground-state splitting, the collinear vacuum wavevector mismatch accumulates about 0.007 rad across the manuscript’s 24 µm axial diameter. <a href="https://arxiv.org/pdf/1710.08902" target="_blank" rel="noreferrer">Saglamyurek et al., Fig. 2</a></p>
-    <p>Blue shows the ATS control. Arrows mark each field’s axial propagation direction. All fields share the condensate’s central axis. A broader translucent control envelope keeps the overlapping fields visible. External propagation distances are compressed. Across the manuscript cloud, the vacuum transit time is 80 fs, so the control illuminates the cloud almost uniformly during a nanosecond pulse. The control brightness follows its Gaussian Rabi envelope. The input and retrieved wave trains use the calculated mode envelopes at the left boundary. Their continuation into the cloud illustrates the spatial overlap. The spin-wave overlay uses the numerical write buildup and the fractional spin population remaining in the readout calculation.</p>
+    <p>Blue shows the axial ATS control, which is treated as transversely uniform over the cloud. The signal and collected mode share the axis selected under Optical mode. Arrows mark each field’s propagation direction. External propagation distances are compressed. Across the manuscript cloud, the vacuum transit time is 80 fs, so the control illuminates the cloud almost uniformly during a nanosecond pulse. The control brightness follows its Gaussian Rabi envelope. The input and retrieved wave trains use the calculated mode envelopes at the left boundary. Their continuation into the cloud illustrates the spatial overlap. The spin-wave overlay uses the numerical write buildup and the fractional spin population remaining in the readout calculation.</p>
+    <h3>Optical input and collection mode</h3><p>The signal has a Gaussian intensity profile with waist radius w₀ at z = 0 and a transverse offset along x. Focused modes use w(z) = w₀√[1 + (z/z<sub>R</sub>)²]. The diffraction-limited Rayleigh range is πw₀²/λ at λ = 795 nm. The collimated setting keeps the beam radius constant. The solver follows independent tubes of constant optical power through the condensate and projects the readout back into the corresponding backward mode. This approximation neglects diffraction between tubes due to the condensate and assumes phase matching. A custom Rayleigh range specifies an effective envelope.</p>
     <h3>Gate and collection</h3><p>Two opposite-phase 16.67 ns mapping pulses surround the target 2π pulse. The calculation propagates the complex local amplitudes using the scalar C₆ law, a contact shift calibrated to the written spin wave, and 150 µs Rydberg lifetimes (Eqs. 11, 27–42). Each branch is read into the undisturbed backward temporal mode. The gate and conditional Bell fidelities use Eqs. 43, 49 and 67–69.</p>
     <p>The Bell fidelity assumes identical balanced nodes, phase-matched detection in the selected mode and no Rydberg decay event. Diffraction, added optical noise, motion and storage dephasing are omitted.</p>
     <h3>Spatial phase compensation</h3><p>The imprint multiplies both complex return paths once after demotion. Two square mapping pulses give an effective exposure of the target duration plus one mapping pulse. A common phase is calibrated relative to the reference arm. The shaped-light model integrates differential D1 shifts and scattering for two tones with three sequential sin² intensity pulses. The blue-to-red intensity ratio cancels the reservoir shift to leading order. Scattering removes coherent amplitude. Detector background and false heralds require a separate calculation.</p>
@@ -349,7 +369,7 @@ dialog{max-width:670px;width:calc(100% - 32px);max-height:85vh;color:var(--ink);
     <h3>Reference and resolution</h3><p>All interactive runs use a fixed target and a Thomas–Fermi cloud. The distinct Gross–Pitaevskii and 5 µK wavepacket check in Sec. V B gives 51.2% collection and 98.64% conditional Bell fidelity for the 100 MHz clock design. These two values are manuscript references.</p>
     <p>The browser uses 18 radial quadrature nodes, 64 axial optical-depth cells and 36 azimuthal points. Gaussian pulse centers coincide at write. The retrieved field is integrated through a 220 ns free-emission tail. Small differences from Table III reflect this independent discretization and optical implementation.</p>
     <h3>Docking position</h3><p>The manuscript site is at the middle of the transverse side. The simulator also samples a meridian of the Thomas–Fermi surface in 5° steps. For ellipse parameter θ the surface coordinates are x = R<sub>⊥</sub> cos θ and z = R<sub>z</sub> sin θ. The atom sits one selected gap farther along the outward surface normal, so its shortest clearance from the ellipsoid stays fixed. Each site uses the same written spin wave. The gate, backward emission into the selected mode and conditional Bell fidelity are evaluated at the new atom position. The optimization assumes a stationary target during the gate and ideal independent addressing. Tweezer-induced shifts, optical crosstalk and transfer motion at these new sites would need a separate experimental check.</p>
-    <h3>Stored spin wave and blockade overlap</h3><p>The Stored spin wave view uses the written excitation density |S<sub>w</sub>|²/η<sub>w</sub> from Eq. 25. The curve integrates this density over each transverse plane. The gold area counts only positions within the sphere of Eq. 27, centered on the docked target, using the fraction of each cylindrical ring inside the sphere. The reported overlap is purely geometric. The gate calculation uses the continuous C₆/r⁶ interaction both inside and outside that radius.</p>
+    <h3>Stored spin wave and blockade overlap</h3><p>The Stored spin wave view uses the written excitation density |S<sub>w</sub>|²/η<sub>w</sub> from Eq. 25. The curve integrates this density over each transverse plane. The gold area counts stored excitation within the sphere of Eq. 27, centered on the docked target. The reported overlap is purely geometric. The gate calculation uses the continuous C₆/r⁶ interaction both inside and outside that radius.</p>
     <h3>Reading the animation</h3><p>The cloud color shows local atom density divided by the peak. An overlay follows the written spin-wave envelope. Amber denotes storage and violet denotes Rydberg excitation. During the gate its colors follow the spatially averaged memory populations with the target in its dark state. The beam paths, packet motion and docking trajectory are schematic. The pale violet disk marks a slice through the nominal blockade sphere, where the interaction shift at the edge equals the target Rabi frequency. Each stage has its own playback scale.</p>
     <p>The gate plot uses physical elapsed time. The memory ladder follows a successfully written excitation with the target in |0ₐ⟩. The two target curves start in |1ₐ⟩ and show the probability of occupying |rₐ⟩ during the 2π pulse. The written-memory curve averages local probabilities over the stored spin wave and includes imperfect promotion. All populations carry their no-decay survival weight. Demotion uses the opposite mapping phase. The final conditional phase is the relative phase of the projected two-qubit return amplitudes in Eq. 43, with ideal magnitude 180°.</p>
   </dialog>
@@ -358,7 +378,8 @@ dialog{max-width:670px;width:calc(100% - 32px);max-height:85vh;color:var(--ink);
 function createBECModel() {
   const pi = Math.PI;
   const paperRadii = {axialRadius:12, radialRadius:4}; // Thomas–Fermi half-axes in µm
-  const waist = 2.5; // Gaussian signal radius in µm
+  const wavelength = 0.79498; // signal wavelength in µm
+  const signalDefaults = {signalWaist:2.5,signalOffset:0,signalMode:"collimated",signalRayleigh:25};
   const linewidth = 2 * pi * 0.00575; // ns⁻¹, population decay
   const hyperfine = 2 * pi * 0.816656; // rad/ns
   const lifetime = 150000; // ns
@@ -374,7 +395,7 @@ function createBECModel() {
   };
   function preset(id) {
     const {scheme, bandwidth, depth} = references[id];
-    return {scheme, bandwidth, depth, ...maskDefaults, ...paperRadii, gap:2.5, dockAngle:0, n:100, gateTime:75, contact:1};
+    return {scheme, bandwidth, depth, ...maskDefaults, ...paperRadii, ...signalDefaults, gap:2.5, dockAngle:0, n:100, gateTime:75, contact:1};
   }
   function dockingSite(axialRadius, radialRadius, angle) {
     const theta=angle*pi/180;
@@ -384,7 +405,10 @@ function createBECModel() {
   }
   function geometry(p) {
     const {axialRadius=paperRadii.axialRadius,radialRadius=paperRadii.radialRadius}=p;
-    const crossSection = 3 * 0.79498 ** 2 / (2 * pi * (p.scheme === "C" ? 4 : 2));
+    const {signalWaist:waist,signalOffset,signalMode,signalRayleigh}={...signalDefaults,...p};
+    const diffractionRange=pi*waist**2/wavelength;
+    const rayleigh=signalMode==="gaussian"?diffractionRange:signalMode==="custom"?signalRayleigh:Infinity;
+    const crossSection = 3 * wavelength ** 2 / (2 * pi * (p.scheme === "C" ? 4 : 2));
     const density = 3 * p.depth / (4 * crossSection * axialRadius); // atoms/µm³
     const atoms = 8*pi/15 * density * radialRadius**2 * axialRadius;
     const width = 2000 * Math.log(2) / (pi * p.bandwidth); // intensity FWHM, ns
@@ -397,7 +421,7 @@ function createBECModel() {
     // This holds the shortest target-to-surface distance equal to the gap.
     const site=dockingSite(axialRadius,radialRadius,p.dockAngle??0);
     const dock=site.x+p.gap*site.nx, dockZ=site.z+p.gap*site.nz;
-    return {axialRadius, radialRadius, waist, density, atoms, width, sigma, controlPeak, c6, targetMHz, mappingTime, mappingRate,
+    return {axialRadius, radialRadius, waist, signalOffset, rayleigh, diffractionRange, density, atoms, width, sigma, controlPeak, c6, targetMHz, mappingTime, mappingRate,
       peakMHz:controlPeak*1000/(2*pi), rb:(c6/targetMHz)**(1/6),
       dock, dockZ, rydbergTime:p.gateTime+2*mappingTime};
   }
@@ -434,8 +458,16 @@ function createBECModel() {
   // The TF axial column CDF is (2 + 3s − s³)/4, s = z/z_edge.
   function axialFraction(u) { return 2*Math.sin(Math.asin(2*u-1)/3); }
 
-  // Gauss–Legendre integration in physical radius resolves the low-power,
-  // low-optical-depth rays at the rim without truncating the Gaussian tail.
+  const beamScale=(g,z)=>Math.hypot(1,z/g.rayleigh);
+  const radialIntensity=(g,b,cosine)=>Math.exp(-2*((b-g.signalOffset)**2+2*b*g.signalOffset*(1-cosine))/g.waist**2);
+  function azimuths(g,b,count) {
+    return Array.from({length:count},(_,i)=>{
+      const phi=2*pi*(i+.5)/count, c=Math.cos(phi);
+      return {c,s:Math.sin(phi),weight:radialIntensity(g,b,c)};
+    });
+  }
+  // Gauss–Legendre integration in the waist plane. Rays outside this disk
+  // cannot intersect the cloud. Their power is not renormalized into the BEC.
   function radialQuadrature(count,radialRadius) {
     const nodes=[];
     for(let i=0;i<count;i++) {
@@ -453,9 +485,56 @@ function createBECModel() {
       }
       const b=radialRadius*(1-x)/2;
       const db=radialRadius/((1-x*x)*derivative**2);
-      nodes.push({b,weight:db*4*b/waist**2*Math.exp(-2*(b/waist)**2)});
+      nodes.push({b,area:db*4*b});
     }
     return nodes;
+  }
+
+  // Follow vacuum Gaussian power tubes. Each carries a constant fraction of
+  // the incident power, but its physical position changes with z. Diffraction
+  // of fields scattered by the atoms between tubes is neglected.
+  function focusedPath(g,b,c) {
+    const qx=b*c-g.signalOffset, q2=b*b-2*b*c*g.signalOffset+g.signalOffset**2;
+    const a=(g.rayleigh/g.axialRadius)**2+q2/g.radialRadius**2;
+    const slope=2*a+2*g.signalOffset*qx/g.radialRadius**2;
+    const atWaist=1-(b/g.radialRadius)**2;
+    const discriminant=slope*slope+4*a*atWaist;
+    if(discriminant<=0||(atWaist<=0&&slope>=0))return null;
+    const root=Math.sqrt(discriminant);
+    const lower=atWaist>=0?0:2*atWaist/(slope-root);
+    const upper=slope>=0?2*atWaist/(slope+root):(root-slope)/(2*a);
+    const zAt=value=>g.rayleigh*Math.sqrt(value*(2+value));
+    const start=zAt(lower), edge=Math.min(g.axialRadius,zAt(upper));
+    if(!(edge>start))return null;
+    const steps=96, dz=(edge-start)/steps, column=new Float64Array(steps+1);
+    function densityAt(z){
+      const u=(z/g.rayleigh)**2/(beamScale(g,z)+1);
+      return Math.max(0,atWaist-u*(slope+a*u));
+    }
+    let previous=densityAt(start);
+    for(let i=1;i<=steps;i++){
+      const next=densityAt(start+i*dz);
+      column[i]=column[i-1]+.5*dz*(previous+next);
+      previous=next;
+    }
+    const half=column[steps];
+    if(!(half>0))return null;
+    function uAt(z){
+      const t=Math.max(0,Math.min(steps,(Math.abs(z)-start)/dz));
+      const i=Math.min(steps-1,Math.floor(t));
+      const mass=column[i]+(t-i)*(column[i+1]-column[i]);
+      return .5+Math.sign(z)*mass/(2*half);
+    }
+    function zFor(u){
+      const goal=half*Math.abs(2*u-1);
+      let lo=0, hi=steps;
+      while(hi-lo>1){
+        const mid=Math.floor((lo+hi)/2);
+        if(column[mid]<goal)lo=mid;else hi=mid;
+      }
+      return Math.sign(u-.5)*(start+dz*(lo+(goal-column[lo])/(column[hi]-column[lo])));
+    }
+    return {edge,densityAt,uAt,zFor,relativeDepth:3*half/(2*g.axialRadius)};
   }
 
   // Resonant Maxwell–Bloch propagation in retarded time. States are complex
@@ -526,28 +605,107 @@ function createBECModel() {
     const write=timeGrid(g,false,maxStep,options.delay||0), read=timeGrid(g,true,maxStep,0);
     const writeSpin=options.pulse?new Float64Array(write.steps+1):null;
     const history=writeSpin&&new Float64Array(writeSpin.length);
-    const rays=[];
+    const rays=[], focused=Number.isFinite(g.rayleigh), shifted=g.signalOffset!==0;
+    const bound=focused?Math.max(g.radialRadius,Math.abs(g.signalOffset)):g.radialRadius;
+    const sectors=Math.max(36,Math.ceil(8*Math.abs(g.signalOffset)/g.waist));
+    // Both propagators depend on the ray only through its optical depth.
+    // For a shifted, focused beam, interpolate on a shared grid uniform in
+    // coupling √d so the dense 2D ray grid stays practical during scans.
+    const depthSteps=40, writeGrid=new Map();
+    function sharedWrite(index){
+      if(!writeGrid.has(index)){
+        const depth=p.depth*(index/depthSteps)**2;
+        const localHistory=writeSpin&&new Float64Array(writeSpin.length);
+        const {state}=propagate(cells,depth,clock,new Float64Array(6*cells),write,write.incident,write.control,atsDirections.signal,localHistory);
+        writeGrid.set(index,{depth,state,history:localHistory});
+      }
+      return writeGrid.get(index);
+    }
     let stored=0, meanDensity=0;
-    for(const {b,weight} of radialQuadrature(shells,g.radialRadius)) {
-      const shape=1-(b/g.radialRadius)**2, depth=p.depth*shape**1.5;
-      const {state}=propagate(cells,depth,clock,new Float64Array(6*cells),write,write.incident,write.control,atsDirections.signal,history);
-      if(history)for(let i=0;i<history.length;i++)writeSpin[i]+=weight*history[i];
+    function writeRay(b,weight,path,direction) {
+      if(weight<=0)return;
+      const shape=1-(b/g.radialRadius)**2, edge=path?.edge??g.axialRadius*Math.sqrt(shape);
+      const depth=p.depth*(path?.relativeDepth??shape**1.5);
+      let state, groups=null;
+      if(focused&&shifted){
+        const coordinate=Math.min(depthSteps,depthSteps*Math.sqrt(depth/p.depth));
+        const lo=Math.min(depthSteps-1,Math.floor(coordinate)), fraction=coordinate-lo;
+        const a=sharedWrite(lo),b=sharedWrite(lo+1);
+        state=a.state.map((value,i)=>value+(b.state[i]-value)*fraction);
+        groups=[[a.depth,1-fraction],[b.depth,fraction]];
+        if(history)for(let i=0;i<history.length;i++)writeSpin[i]+=weight*(a.history[i]+(b.history[i]-a.history[i])*fraction);
+      }else{
+        ({state}=propagate(cells,depth,clock,new Float64Array(6*cells),write,write.incident,write.control,atsDirections.signal,history));
+        if(history)for(let i=0;i<history.length;i++)writeSpin[i]+=weight*history[i];
+      }
       const points=[];
       for(let k=0;k<cells;k++) {
-        const s=axialFraction((k+0.5)/cells);
-        const density=g.density*shape*(1-s*s), z=g.axialRadius*Math.sqrt(shape)*s;
+        const u=(k+.5)/cells, s=axialFraction(u);
+        const z=path?path.zFor(u):edge*s;
+        const density=g.density*(path?path.densityAt(z):shape*(1-s*s));
+        const scale=beamScale(g,z);
+        const x=direction?g.signalOffset+(b*direction.c-g.signalOffset)*scale:null;
+        const y=direction?b*direction.s*scale:null;
         const spin=[state[6*k+2],state[6*k+3]], probability=norm(spin)*weight/cells;
         stored+=probability; meanDensity+=density*probability;
-        points.push({b,z,density,spin,probability});
+        points.push({b:direction?Math.hypot(x,y):b*scale,z,x,y,density,spin,probability});
       }
-      rays.push({points,depth,weight});
+      rays.push({points,b,edge,depth,weight,path,direction,groups});
     }
-    return {cells,clock,rays,read,stored,meanDensity:meanDensity/stored,
+    for(const {b,area} of radialQuadrature(shells,bound)) {
+      const weight=area/g.waist**2;
+      if(!shifted){
+        const path=focused?focusedPath(g,b,1):null;
+        if(!focused||path)writeRay(b,weight*radialIntensity(g,b,1),path,null);
+        continue;
+      }
+      const angles=azimuths(g,b,sectors);
+      if(!focused){
+        const mean=angles.reduce((sum,angle)=>sum+angle.weight,0)/sectors;
+        writeRay(b,weight*mean,null,null);
+        continue;
+      }
+      // Positive and negative y have equal dynamics unless the Stark mask
+      // is itself displaced along y.
+      const mirrored=!(p.mask==="beams"&&p.offsetY!==0);
+      for(const [i,angle] of angles.entries()){
+        if(mirrored&&i>=Math.ceil(sectors/2))break;
+        if(angle.weight<1e-14)continue;
+        const path=focusedPath(g,b,angle.c);
+        const multiplicity=mirrored&&i<Math.floor(sectors/2)?2:1;
+        if(path)writeRay(b,multiplicity*weight*angle.weight/sectors,path,angle);
+      }
+    }
+    return {cells,clock,rays,read,write,depth:p.depth,stored,meanDensity:stored?meanDensity/stored:0,
       writeSpin:writeSpin&&{start:write.start,dt:write.dt,values:writeSpin}};
   }
   function readMode(optical, ray, state, spinHistory) {
     const {cells,clock,read}=optical;
     return propagate(cells,ray.depth,clock,state,read,read.incident,read.control,atsDirections.retrieved,spinHistory).field;
+  }
+  function rayAngles(g,ray,count) {
+    if(ray.direction)return [{c:0,s:0,weight:1}];
+    const directions=azimuths(g,ray.b,g.signalOffset===0?count:Math.max(count,Math.ceil(8*Math.abs(g.signalOffset)/g.waist)));
+    const sum=directions.reduce((total,angle)=>total+angle.weight,0);
+    return directions.map(angle=>({...angle,weight:angle.weight/sum}));
+  }
+  function blockadeFraction(g,ray,z,ringPower) {
+    const axial=(z-g.dockZ)**2;
+    if(ray.direction){
+      const {b,direction}=ray, scale=beamScale(g,z);
+      const x=g.signalOffset+(b*direction.c-g.signalOffset)*scale, y=b*direction.s*scale;
+      return Number((x-g.dock)**2+y*y+axial<=g.rb**2);
+    }
+    const b=ray.b*beamScale(g,z), offset=b*b+g.dock**2+axial-g.rb**2, span=2*b*g.dock;
+    if(span===0)return Number(offset<=0);
+    if(offset>=span)return 0;
+    if(offset<=-span)return 1;
+    const arc=Math.acos(offset/span)/pi;
+    if(g.signalOffset===0)return arc;
+    let power=0;
+    const samples=24;
+    for(let i=0;i<samples;i++)power+=radialIntensity(g,b,Math.cos(pi*arc*(i+.5)/samples));
+    return Math.min(1,arc*power/(samples*ringPower));
   }
   // Axial marginal of the written excitation, conditional on storage.
   // Integrate each ray's probability in optical-depth coordinates before
@@ -557,7 +715,10 @@ function createBECModel() {
     const total=new Float64Array(bins), inside=new Float64Array(bins);
     let meanZ=0, entranceFraction=0, insideFraction=0;
     for(const ray of write.rays){
-      const b=ray.points[0].b, edge=g.axialRadius*Math.sqrt(1-(b/g.radialRadius)**2);
+      const {edge,path}=ray;
+      const ringPower=ray.weight>0&&g.signalOffset!==0&&!ray.direction?
+        azimuths(g,ray.b,Math.max(36,Math.ceil(8*Math.abs(g.signalOffset)/g.waist)))
+          .reduce((sum,angle,_,array)=>sum+angle.weight/array.length,0):1;
       const cumulative=[0], weights=[];
       for(const point of ray.points){
         const mass=point.probability/write.stored;
@@ -574,7 +735,7 @@ function createBECModel() {
       });
       function massThrough(z){
         const s=Math.max(-1,Math.min(1,z/edge));
-        const u=Math.max(0,Math.min(1,(2+3*s-s**3)/4))*write.cells;
+        const u=(path?path.uAt(z):Math.max(0,Math.min(1,(2+3*s-s**3)/4)))*write.cells;
         const k=Math.min(write.cells-1,Math.floor(u));
         const t=u-k;
         return cumulative[k]+t*(weights[k]+.5*slopes[k]*(t-1));
@@ -586,9 +747,7 @@ function createBECModel() {
         prev=next;
         if(mass<=0)continue;
         const z=(Math.max(-edge,end-dz/subdivisions)+Math.min(edge,end))/2;
-        const offset=b*b+g.dock**2+(z-g.dockZ)**2-g.rb**2;
-        const span=2*b*g.dock;
-        const arcFraction=span===0?Number(offset<=0):Math.acos(Math.max(-1,Math.min(1,offset/span)))/pi;
+        const arcFraction=blockadeFraction(g,ray,z,ringPower);
         const k=Math.floor(j/subdivisions);
         total[k]+=mass/dz;
         inside[k]+=mass*arcFraction/dz;
@@ -597,6 +756,60 @@ function createBECModel() {
       }
     }
     return {total,inside,dz,meanZ,entranceFraction,insideFraction:Math.min(1,insideFraction)};
+  }
+  function describeSpin(g,o,meanZ){
+    const {axialRadius,radialRadius}=g, width=212,height=100;
+    const values=new Float32Array(width*height);
+    if(!o.stored)return {width,height,values,meanZ};
+    let peak=0;
+    for(let j=0;j<height;j++){
+      const x=radialRadius*(2*(j+.5)/height-1);
+      for(let i=0;i<width;i++){
+        const z=axialRadius*(2*(i+.5)/width-1), scale=beamScale(g,z);
+        const density=1-(x/radialRadius)**2-(z/axialRadius)**2;
+        if(density<=0)continue;
+        const index=i+j*width;
+        values[index]=density*Math.exp(-2*((x-g.signalOffset)/(g.waist*scale))**2)/scale**2;
+      }
+    }
+    // Sample the y=0 slice separately, so a curved, off-axis beam is shown
+    // through its real centerline instead of through the angular quadrature.
+    const tracks=132, bound=Math.max(radialRadius,Math.abs(g.signalOffset));
+    const slices=Array.from({length:tracks},(_,i)=>{
+      const x0=bound*(2*i/(tracks-1)-1), b=Math.abs(x0);
+      const path=Number.isFinite(g.rayleigh)?focusedPath(g,b,Math.sign(x0)):null;
+      if(Number.isFinite(g.rayleigh)&&!path)return null;
+      const shape=1-(b/radialRadius)**2, edge=path?.edge??axialRadius*Math.sqrt(shape);
+      const depth=path?.relativeDepth??shape**1.5;
+      if(!(depth>0))return null;
+      const {state}=propagate(o.cells,o.depth*depth,o.clock,new Float64Array(6*o.cells),
+        o.write,o.write.incident,o.write.control,atsDirections.signal);
+      const powers=Array.from({length:o.cells},(_,k)=>state[6*k+2]**2+state[6*k+3]**2);
+      return {powers,path,edge,depth};
+    });
+    function along(track,z){
+      if(!track||Math.abs(z)>=track.edge)return 0;
+      const s=z/track.edge;
+      const u=track.path?track.path.uAt(z):(2+3*s-s**3)/4;
+      const cell=Math.max(0,Math.min(o.cells-1,u*o.cells-.5)), k=Math.floor(cell);
+      const power=track.powers[k]+(cell-k)*(track.powers[Math.min(k+1,o.cells-1)]-track.powers[k]);
+      return power/track.depth;
+    }
+    for(let j=0;j<height;j++){
+      const x=radialRadius*(2*(j+.5)/height-1);
+      for(let i=0;i<width;i++){
+        const index=i+j*width;
+        if(values[index]<=0)continue;
+        const z=axialRadius*(2*(i+.5)/width-1);
+        const x0=g.signalOffset+(x-g.signalOffset)/beamScale(g,z);
+        const row=Math.max(0,Math.min(tracks-1,(x0/bound+1)/2*(tracks-1)));
+        const low=Math.floor(row), amount=row-low;
+        values[index]*=(1-amount)*along(slices[low],z)+amount*along(slices[Math.min(low+1,tracks-1)],z);
+        peak=Math.max(peak,values[index]);
+      }
+    }
+    if(peak)for(let i=0;i<values.length;i++)values[i]/=peak;
+    return {width,height,values,meanZ};
   }
   function overlap(a,b,dt) {
     let re=0, im=0;
@@ -609,7 +822,7 @@ function createBECModel() {
   }
   // The memory ladder follows the optically dark target |0a>. During the
   // target pulse, separately measure |ra> for a driven target starting in |1a>.
-  function gateDynamics(p,o,cosPhi) {
+  function gateDynamics(p,o,angles) {
     const g=geometry(p), rate=2*pi/p.gateTime, decay=-1/(2*lifetime);
     const {mappingRate,mappingTime}=g;
     const mapSteps=40, targetSteps=100, samples=[];
@@ -622,43 +835,47 @@ function createBECModel() {
     }
     for(let i=1;i<=mapSteps;i++) samples.push(sample(mappingTime+p.gateTime+mappingTime*i/mapSteps));
     const hold=Array.from({length:targetSteps+1},(_,i)=>Math.exp(-p.gateTime*i/(targetSteps*lifetime)));
-    for(const ray of o.rays) for(const point of ray.points) {
-      const weight=point.probability/o.stored;
-      const detuning=contactDetuning(p,point.density,o.meanDensity);
-      const delta=[detuning/mappingRate,decay/mappingRate];
-      const promoted=rotation(...delta,pi);
-      const parked=times(promoted.coupled,phase([detuning,decay],p.gateTime));
-      for(let i=0;i<=mapSteps;i++) {
-        const partial=rotation(...delta,pi*i/mapSteps);
-        if(i<mapSteps) {
-          samples[i].storage+=weight*norm(partial.stay);
-          samples[i].rydberg+=weight*norm(partial.coupled);
+    for(const ray of o.rays) {
+      const directions=rayAngles(g,ray,angles);
+      for(const point of ray.points) {
+        const weight=point.probability/o.stored;
+        const detuning=contactDetuning(p,point.density,o.meanDensity);
+        const delta=[detuning/mappingRate,decay/mappingRate];
+        const promoted=rotation(...delta,pi);
+        const parked=times(promoted.coupled,phase([detuning,decay],p.gateTime));
+        for(let i=0;i<=mapSteps;i++) {
+          const partial=rotation(...delta,pi*i/mapSteps);
+          if(i<mapSteps) {
+            samples[i].storage+=weight*norm(partial.stay);
+            samples[i].rydberg+=weight*norm(partial.coupled);
+          }
+          if(i>0) {
+            // Opposite mapping phase reverses both off-diagonal entries.
+            const rr=plus(partial.stay,times(scale(delta,2),partial.coupled));
+            const s=minus(times(partial.stay,promoted.stay),times(partial.coupled,parked));
+            const r=minus(times(rr,parked),times(partial.coupled,promoted.stay));
+            samples[mapSteps+targetSteps+i].storage+=weight*norm(s);
+            samples[mapSteps+targetSteps+i].rydberg+=weight*norm(r);
+          }
         }
-        if(i>0) {
-          // Opposite mapping phase reverses both off-diagonal entries.
-          const rr=plus(partial.stay,times(scale(delta,2),partial.coupled));
-          const s=minus(times(partial.stay,promoted.stay),times(partial.coupled,parked));
-          const r=minus(times(rr,parked),times(partial.coupled,promoted.stay));
-          samples[mapSteps+targetSteps+i].storage+=weight*norm(s);
-          samples[mapSteps+targetSteps+i].rydberg+=weight*norm(r);
+        const storedWeight=weight*norm(promoted.stay),rydbergWeight=weight*norm(promoted.coupled);
+        for(let i=0;i<=targetSteps;i++) {
+          const row=samples[mapSteps+i];
+          row.storage+=storedWeight;row.rydberg+=rydbergWeight*hold[i];
+          row.written+=storedWeight*row.empty;
         }
-      }
-      const storedWeight=weight*norm(promoted.stay),rydbergWeight=weight*norm(promoted.coupled);
-      for(let i=0;i<=targetSteps;i++) {
-        const row=samples[mapSteps+i];
-        row.storage+=storedWeight;row.rydberg+=rydbergWeight*hold[i];
-        row.written+=storedWeight*row.empty;
-      }
-      for(const cosine of cosPhi) {
-        const r2=point.b**2+g.dock**2-2*point.b*g.dock*cosine+(point.z-g.dockZ)**2;
-        const {q,upper,lower}=pulseModes(g.c6/(r2**3*g.targetMHz),decay/rate);
-        const angularWeight=rydbergWeight/(cosPhi.length*norm(q));
-        for(let i=1;i<=targetSteps;i++) {
-          const angle=2*pi*i/targetSteps;
-          const hi=Math.exp(angle*upper[1]),lo=Math.exp(angle*lower[1]);
-          // |exp(-iθλ+)−exp(-iθλ−)|²/4, stable at the start of the pulse.
-          const transfer=(hi-lo)**2/4+hi*lo*Math.sin(angle*q[0]/2)**2;
-          samples[mapSteps+i].written+=angularWeight*hold[i]*transfer;
+        for(const {c,weight:angular} of directions) {
+          const x=point.x??point.b*c;
+          const r2=point.b**2+g.dock**2-2*g.dock*x+(point.z-g.dockZ)**2;
+          const {q,upper,lower}=pulseModes(g.c6/(r2**3*g.targetMHz),decay/rate);
+          const angularWeight=rydbergWeight*angular/norm(q);
+          for(let i=1;i<=targetSteps;i++) {
+            const angle=2*pi*i/targetSteps;
+            const hi=Math.exp(angle*upper[1]),lo=Math.exp(angle*lower[1]);
+            // |exp(-iθλ+)−exp(-iθλ−)|²/4, stable at the start of the pulse.
+            const transfer=(hi-lo)**2/4+hi*lo*Math.sin(angle*q[0]/2)**2;
+            samples[mapSteps+i].written+=angularWeight*hold[i]*transfer;
+          }
         }
       }
     }
@@ -737,15 +954,23 @@ function createBECModel() {
     const phaseRows=options.dynamics&&mask?Array.from({length:48},()=>({mass:0,induced:0,correction:0})):null;
     let scatterLoss=0;
     const angles=options.angles||36;
-    const cosPhi=Array.from({length:angles},(_,i)=>Math.cos(2*pi*(i+0.5)/angles));
-    const sinPhi=cosPhi.map((_,i)=>Math.sin(2*pi*(i+.5)/angles));
     const rate=2*pi/p.gateTime, decay=-1/(2*lifetime);
     const b0=rotation(0,decay/rate,2*pi).stay;
     const fields=Array.from({length:3},()=>new Float64Array(2*(o.read.steps+1)));
     const readSpin=options.pulse?new Float64Array(o.read.steps+1):null;
     const history=readSpin&&new Float64Array(readSpin.length);
+    const depthGroups=new Map();
+    function addReadFields(ray,states){
+      for(const [j,state] of states.entries()){
+        const track=j>0&&history;
+        const output=readMode(o,ray,state,track);
+        if(track)for(let i=0;i<history.length;i++)readSpin[i]+=.5*ray.weight*history[i];
+        for(let i=0;i<output.length;i++)fields[j][i]+=ray.weight*output[i];
+      }
+    }
     let avg0=[0,0], avg1=[0,0], shiftVariance=0;
     for(const ray of o.rays) {
+      const directions=rayAngles(g,ray,angles);
       const states=fields.map(()=>new Float64Array(6*o.cells));
       for(const [k,point] of ray.points.entries()) {
         const detuning=contactDetuning(p,point.density,o.meanDensity);
@@ -755,22 +980,23 @@ function createBECModel() {
         const via=times(scale(times(map.coupled,map.coupled),-1),phase([detuning,decay],p.gateTime));
         let c0=plus(bypass,via),meanMask=[0,0],target=[0,0],meanPhase=0;
         const symmetric=mask&&p.mask!=="beams"?mask.evaluate(point,point.b,0):null;
-        for(const [j,c] of cosPhi.entries()) {
-          const r2=point.b**2+g.dock**2-2*point.b*g.dock*c+(point.z-g.dockZ)**2;
+        for(const {c,s,weight} of directions) {
+          const x=point.x??point.b*c,y=point.y??point.b*s;
+          const r2=point.b**2+g.dock**2-2*g.dock*x+(point.z-g.dockZ)**2;
           let driven=rotation(g.c6/(r2**3*g.targetMHz),decay/rate,2*pi).stay;
           if(mask){
-            const [angle,loss]=symmetric||mask.evaluate(point,point.b*c,point.b*sinPhi[j]);
+            const [angle,loss]=symmetric||mask.evaluate(point,x,y);
             const imprint=phase([-angle,-loss/2],1);
-            meanMask=plus(meanMask,imprint);
+            meanMask=plus(meanMask,scale(imprint,weight));
             driven=times(driven,imprint);
-            scatterLoss+=point.probability*(-Math.expm1(-loss))/(angles*o.stored);
-            meanPhase+=angle/angles;
+            scatterLoss+=point.probability*(-Math.expm1(-loss))*weight/o.stored;
+            meanPhase+=angle*weight;
           }
-          target=plus(target,driven);
+          target=plus(target,scale(driven,weight));
         }
-        meanMask=mask?scale(meanMask,1/angles):one;
+        if(!mask)meanMask=one;
         c0=times(c0,meanMask);
-        const c1=plus(times(times(b0,bypass),meanMask),times(scale(target,1/angles),via));
+        const c1=plus(times(times(b0,bypass),meanMask),times(target,via));
         if(phaseRows){
           const i=Math.min(47,Math.max(0,Math.floor(24*(point.z/g.axialRadius+1))));
           const row=phaseRows[i];
@@ -785,20 +1011,29 @@ function createBECModel() {
         avg1=plus(avg1,scale(c1,point.probability/o.stored));
         shiftVariance+=deltaMHz**2*point.probability/o.stored;
       }
-      for(const [j,state] of states.entries()) {
-        const track=j>0&&history;
-        const output=readMode(o,ray,state,track);
-        if(track)for(let i=0;i<history.length;i++)readSpin[i]+=.5*ray.weight*history[i];
-        for(let i=0;i<output.length;i++) fields[j][i]+=ray.weight*output[i];
+      if(!ray.groups)addReadFields(ray,states);
+      else for(const [depth,fraction] of ray.groups){
+        const weight=ray.weight*fraction;
+        if(!depthGroups.has(depth))depthGroups.set(depth,{weight:0,states:states.map(state=>new Float64Array(state.length))});
+        const group=depthGroups.get(depth);
+        group.weight+=weight;
+        for(const [j,state] of states.entries()){
+          for(let k=0;k<state.length;k++)group.states[j][k]+=weight*state[k];
+        }
       }
     }
+    for(const [depth,group] of depthGroups){
+      if(group.weight<=0)continue;
+      for(const state of group.states)for(let k=0;k<state.length;k++)state[k]/=group.weight;
+      addReadFields({depth,weight:group.weight},group.states);
+    }
     const optical=overlap(fields[0],fields[0],o.read.dt)[0];
-    const projection=f=>scale(overlap(fields[0],f,o.read.dt),1/Math.sqrt(optical));
+    const projection=f=>optical>0?scale(overlap(fields[0],f,o.read.dt),1/Math.sqrt(optical)):[0,0];
     const t0=projection(fields[1]), t1=projection(fields[2]);
     const collection=(norm(t0)+norm(t1))/2, empty=(1+norm(b0))/2;
     const herald=collection*empty;
-    const bell=(norm(times(plus(t0,t1),minus(one,b0)))+
-                norm(times(minus(t0,t1),plus(one,b0))))/(16*herald);
+    const bell=herald>0?(norm(times(plus(t0,t1),minus(one,b0)))+
+                norm(times(minus(t0,t1),plus(one,b0))))/(16*herald):NaN;
     const trace=1+norm(b0)+norm(avg0)+norm(avg1);
     const gate=(Math.sqrt(norm(minus(one,b0)))+Math.sqrt(norm(plus(avg0,avg1))))**2/(4*trace);
     const result={storage:o.stored,optical,collection,bell,gate,herald,spread:Math.sqrt(shiftVariance)};
@@ -806,7 +1041,7 @@ function createBECModel() {
     if(mask?.beamPowers)result.beamPowers=mask.beamPowers;
     if(phaseRows)result.phaseRows=phaseRows;
     if(options.dynamics) {
-      result.dynamics=gateDynamics(p,o,cosPhi);
+      result.dynamics=gateDynamics(p,o,angles);
       const reference=times(avg0,b0);
       const relative=times(avg1,[reference[0],-reference[1]]);
       result.conditionalPhase=norm(relative)>1e-16?Math.atan2(relative[1],relative[0])*180/pi:null;
@@ -823,12 +1058,12 @@ function createBECModel() {
         if(time < -7*g.sigma)continue;
         const read=fields[0][2*j]**2+fields[0][2*j+1]**2;
         result.pulse.push({time,input:Math.exp(-((time/g.sigma)**2))/(Math.sqrt(pi)*g.sigma),
-          optical:read,collection:read*collection/optical});
+          optical:read,collection:optical>0?read*collection/optical:0});
       }
     }
     return result;
   }
-  return {preset,references,geometry,dockingSite,opticalWrite,simulate,atsDirections,storedProfile};
+  return {preset,references,geometry,dockingSite,opticalWrite,simulate,atsDirections,storedProfile,describeSpin,beamScale};
 }
 if (typeof module !== "undefined" && module.exports) module.exports=createBECModel();
 </script>
@@ -862,7 +1097,7 @@ function atsFrame(writing,progress,g,result,directions) {
     controlEnvelope:gaussian,signalEnvelope,spinFraction};
 }
 
-function drawAtsPulses(ctx,w,cx,cy,rx,ry,left,frame,label,arrow,line) {
+function drawAtsPulses(ctx,w,cx,cy,rx,ry,left,frame,label,arrow,line,beamY=cy) {
   const {writing,time,dir,signalDir,sigma}=frame;
   const lo=left-6,hi=w-lo,front=cx-rx,back=cx+rx;
   const controlColor="#9bceff",signalColor=writing?"#ffcd81":"#ffaca5";
@@ -875,7 +1110,7 @@ function drawAtsPulses(ctx,w,cx,cy,rx,ry,left,frame,label,arrow,line) {
     return (x-cx)*halfTransit/rx;
   }
   function pulseLane(start,end,sign,envelope,color,control) {
-    const y=cy;
+    const y=control?cy:beamY;
     function amp(x) {
       const field=envelope(time-sign*flight(x));
       if(control||x<=front)return field;
@@ -915,8 +1150,8 @@ function drawAtsPulses(ctx,w,cx,cy,rx,ry,left,frame,label,arrow,line) {
   const port=writing?left:w-left;
   label(writing?"Write control · +z":"Read control · −z",port,cy-24,controlColor,writing?"left":"right");
   arrow(writing?lo+2:hi-2,cy-17,dir*22,0,controlColor);
-  arrow(writing?lo+2:lo+24,cy+18,signalDir*22,0,signalColor);
-  label(writing?"Input photon · +z":"Retrieved photon · −z",left,cy+35,signalColor);
+  arrow(writing?lo+2:lo+24,beamY+18,signalDir*22,0,signalColor);
+  label(writing?"Input photon · +z":"Retrieved photon · −z",left,beamY+35,signalColor);
 }
 </script>
 <script>"use strict";
@@ -942,21 +1177,6 @@ function createScene(canvas) {
     context.fillRect(0,0,width,height);
     return surface;
   }
-  function getSpin(b,z) {
-    const {rays,radialRadius,axialRadius,waist,peak}=spinData;
-    if(b>=radialRadius) return 0;
-    let m=0;
-    while(m+1<rays.length && rays[m+1].b<b) m++;
-    const a=rays[m], c=rays[Math.min(m+1,rays.length-1)];
-    const shape=1-(b/radialRadius)**2, az=z/(axialRadius*Math.sqrt(shape));
-    if(Math.abs(az)>=1) return 0;
-    const u=(2+3*az-az**3)/4, index=clamp(u)*(a.power.length)-0.5;
-    const low=Math.max(0,Math.floor(index)), high=Math.min(a.power.length-1,low+1);
-    const f=clamp(index-low);
-    const va=mix(a.power[low],a.power[high],f), vc=mix(c.power[low],c.power[high],f);
-    return clamp(mix(va,vc,clamp((b-a.b)/(c.b-a.b||1)))*
-      Math.exp(-2*(b/waist)**2)*(1-az*az)/Math.sqrt(shape)/peak);
-  }
   function makeCloud() {
     cloud=raster();
     const c=cloud.getContext("2d"), base=c.createImageData(width,height);
@@ -974,17 +1194,18 @@ function createScene(canvas) {
     spinData=data;
     if(!data)return;
     insideSpin=raster();
-    const context=insideSpin.getContext("2d"), pixels=context.createImageData(width,height);
-    for(let j=0;j<height;j++)for(let i=0;i<width;i++){
-      const z=(2*(i+.5)/width-1)*data.axialRadius;
-      const x=Math.abs(2*(j+.5)/height-1)*data.radialRadius;
-      const power=getSpin(x,z), offset=4*(j*width+i);
+    const source=raster(), raw=source.getContext("2d");
+    source.width=data.width;source.height=data.height;
+    const pixels=raw.createImageData(data.width,data.height);
+    for(let i=0;i<data.values.length;i++){
+      const power=data.values[i], offset=4*i;
       pixels.data[offset]=255;
       pixels.data[offset+1]=200;
       pixels.data[offset+2]=111;
       pixels.data[offset+3]=Math.round(255*power);
     }
-    context.putImageData(pixels,0,0);
+    raw.putImageData(pixels,0,0);
+    insideSpin.getContext("2d").drawImage(source,0,0,width,height);
     outsideSpin=tint(insideSpin,"#7dc3f9");
     stored=tint(insideSpin,"rgba(252,170,92,.902)");
     rydberg=tint(insideSpin,"rgba(193,149,235,.902)");
@@ -1017,7 +1238,7 @@ function createScene(canvas) {
     context.restore();
     return surface;
   }
-  function draw(p,g,position,gateState,optics,inspectSpin=false,dragFrame,showOverlap=inspectSpin) {
+  function draw(p,g,position,gateState,optics,inspectSpin=false,dragFrame,showOverlap=inspectSpin,showBeam=false) {
     const w=canvas.clientWidth,h=canvas.clientHeight, ratio=Math.min(2,window.devicePixelRatio||1);
     if(!w||!h) return;
     if(canvas.width!==Math.round(w*ratio)||canvas.height!==Math.round(h*ratio)) {
@@ -1028,7 +1249,9 @@ function createScene(canvas) {
     const t=position>=6?1:position-idx;
     const cx=dragFrame?.cx??w*.55,cy=dragFrame?.cy??h*.47;
     // Both axes, the docking gap and the scale bar share one physical scale.
-    const px=dragFrame?.px??Math.min(w*.024,h*.048,w*.29/g.axialRadius,w*.37/Math.max(1,Math.abs(g.dockZ)),(cy-64)/g.radialRadius,(h-cy-43)/Math.max(1,g.dock));
+    const beamLimit=g.signalOffset<0?cy-49:h-cy-53;
+    const px=dragFrame?.px??Math.min(w*.024,h*.048,w*.29/g.axialRadius,w*.37/Math.max(1,Math.abs(g.dockZ)),(cy-64)/g.radialRadius,(h-cy-43)/Math.max(1,g.dock),
+      beamLimit/Math.max(1,Math.abs(g.signalOffset)));
     const rx=g.axialRadius*px,ry=g.radialRadius*px;
     const font=mobile?11:13, left=mobile?14:22;
     function line(x1,y1,x2,y2,color,dash=[]) {
@@ -1064,6 +1287,32 @@ function createScene(canvas) {
         ctx.stroke();
       }
     }
+    const beamY=cy+g.signalOffset*px;
+    function shadeBeam(){
+      const start=Math.max(left,cx-rx-45), end=Math.min(w-left,cx+rx+45);
+      const step=3;
+      function radius(x){return g.waist*px*Math.hypot(1,(x-cx)/(px*g.rayleigh));}
+      for(let x=start;x<end;x+=step){
+        const r=radius(x), drop=(g.waist*px/r)**2;
+        const fade=clamp(Math.min((x-start)/19,(end-x)/19));
+        const fill=ctx.createLinearGradient(0,beamY-1.6*r,0,beamY+1.6*r);
+        for(let i=0;i<=12;i++){
+          const v=3.2*i/12-1.6;
+          fill.addColorStop(i/12,"rgba(180,237,221,"+(.28*fade*drop*Math.exp(-2*v*v))+")");
+        }
+        ctx.fillStyle=fill;
+        ctx.fillRect(x,beamY-1.6*r,Math.min(step,end-x),3.2*r);
+      }
+      ctx.strokeStyle="#abe4d29a";ctx.lineWidth=1;
+      for(const sign of [-1,1]){
+        ctx.beginPath();ctx.moveTo(start,beamY+sign*radius(start));
+        for(let x=start+step;x<=end;x+=step)ctx.lineTo(x,beamY+sign*radius(x));
+        ctx.stroke();
+      }
+      line(start,beamY,end,beamY,"#abe4d280",[4,4]);
+      line(cx,beamY-radius(cx),cx,beamY+radius(cx),"#abe4d299",[2,3]);
+      label("Signal mode · 1/e²",left,h-17,"#c9efdf","left",font-1);
+    }
     const background=ctx.createRadialGradient(cx,cy,1,cx,cy,w*.66);
     background.addColorStop(0,"#204750");background.addColorStop(1,"#112a34");
     ctx.fillStyle=background;ctx.fillRect(0,0,w,h);
@@ -1079,13 +1328,14 @@ function createScene(canvas) {
       ctx.strokeStyle="#99b8bd";ctx.lineWidth=1;ctx.stroke();
       blockade(dockX,dockY);
       if(spinData)paintOverlap(ctx,spinBox,circle);
+      if(showBeam)shadeBeam();
       boundaryHandles();
       ctx.beginPath();ctx.arc(dockX,dockY,4.2,0,Math.PI*2);ctx.fillStyle="#f1c47e";ctx.fill();
       const nearRight=dockX>w-88;
       label("Docked atom",dockX+(nearRight?-8:8),dockY+14,"#e8d2ae",nearRight?"right":"left");
-      arrow(cx-rx-26,cy,18,0,"#a4ced2");label("Input",cx-rx-8,cy-9,"#bcdbdd","right",font-1);
+      arrow(cx-rx-26,beamY,18,0,"#a4ced2");label("Input",cx-rx-8,beamY-9,"#bcdbdd","right",font-1);
       if(spinData){
-        const x=cx+spinData.meanZ/spinData.axialRadius*rx;
+        const x=cx+spinData.meanZ*px;
         line(x,cy-ry-6,x,cy+ry+5,"#ecf3f49c",[2,4]);
         label("Mean z",x,cy-ry-12,"#e2eeee","center",font-1);
       }
@@ -1122,12 +1372,13 @@ function createScene(canvas) {
       }
       ctx.restore();
     }
+    if(showBeam)shadeBeam();
     ctx.beginPath();ctx.strokeStyle="#b9ded45a";ctx.lineWidth=.8;ctx.setLineDash([3,5]);ctx.ellipse(cx,cy,rx,ry,0,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);
     const labelX=cx+rx*.58,labelY=cy-ry-12;
     line(labelX-3,labelY+4,cx+rx*.48,cy-ry*.81,"#b2cdcb80");
     label("⁸⁷Rb cloud",labelX,labelY,"#d1e6e1");
     if(optics){
-      drawAtsPulses(ctx,w,cx,cy,rx,ry,left,optics,label,arrow,line);
+      drawAtsPulses(ctx,w,cx,cy,rx,ry,left,optics,label,arrow,line,beamY);
     }else{
       const text=["","Stored spin wave","|S⟩ → |R⟩",p.n+"S₁/₂ excitation","|R⟩ → |S⟩"][idx];
       label(text,left,cy+27,idx===1?"#edc9a1":"#e6c6ef");
@@ -1174,8 +1425,10 @@ function createScene(canvas) {
     const base=h-17,length=px*5;
     line(w-left-length,base,w-left,base,"#c1d5d0");line(w-left-length,base-3,w-left-length,base+2,"#c1d5d0");line(w-left,base-3,w-left,base+2,"#c1d5d0");
     label("5 µm",w-left-length/2,base-5,"#c1d5d0","center",font-1);
-    arrow(left,base-11,18,0,"#8aabae");arrow(left,base-11,0,13,"#8aabae");
-    label("z",left+22,base-8,"#aac5c5","left",font-1);label("x",left+6,base+5,"#aac5c5","left",font-1);
+    if(!showBeam){
+      arrow(left,base-11,18,0,"#8aabae");arrow(left,base-11,0,13,"#8aabae");
+      label("z",left+22,base-8,"#aac5c5","left",font-1);label("x",left+6,base+5,"#aac5c5","left",font-1);
+    }
   }
   function pick(x,y) {
     if(!frame)return null;
@@ -1588,6 +1841,8 @@ const gateTimeTicks=[10,100,1000,10000];
 const specs={
   bandwidth:["Signal bandwidth","MHz",50,250,1], depth:["Central optical depth (OD)","",30,200,1],
   axialRadius:["Axial radius Rz","µm",2,24,0.25], radialRadius:["Transverse radius R⊥","µm",2,12,0.25],
+  signalOffset:["Signal offset x","µm",-12,12,.1], signalWaist:["Beam waist w₀","µm",1,16,.1],
+  signalRayleigh:["Rayleigh range zᵣ","µm",2,2000,.1],
   dockAngle:["Surface position","°",-90,90,1],
   n:["Rydberg principal quantum number","",70,110,1], gateTime:["Target pulse duration","ns",gateTimeTicks[0],gateTimeTicks.at(-1),1],
   gap:["Docking gap","µm",1,20,0.1], contact:["Contact-shift multiplier","",0,2,0.05],
@@ -1615,6 +1870,8 @@ for(const [key,[,,min,max,step]] of Object.entries(specs)){
   if(Number.isFinite(value)&&value>=min&&value<=max&&Math.abs(steps-Math.round(steps))<1e-8)p[key]=value;
 }
 const maskModes=["density","quadratic","beams"];
+const signalModes=["collimated","gaussian","custom"];
+if(signalModes.includes(initialQuery.get("signalMode")))p.signalMode=initialQuery.get("signalMode");
 if(maskModes.includes(initialQuery.get("mask")))p.mask=initialQuery.get("mask");
 if(p.mask==="beams"&&p.scheme!=="C")p.mask="density";
 if(p.mask==="beams"&&!initialQuery.has("gain"))p.gain=1.15;
@@ -1622,6 +1879,7 @@ let lastMask=p.mask==="off"?"density":p.mask;
 let position=location.hash==="#gate-dynamics"?3.5:location.hash==="#ats-read"?5.31:.44,playing=false,previousStamp=null,frameId,job=0,playEnd=6;
 let resumeGate=false;
 let inspectingSpin=false;
+let opticalTab=false;
 let sceneDrag=null;
 let previewResult=null, previewWorker=null, previewParams=null;
 const sequenceSceneLabel=$("scene").getAttribute("aria-label");
@@ -1634,11 +1892,13 @@ function snapParameter(key,value){
   return Number((min+Math.round((within(value,min,max)-min)/step)*step).toFixed(3));
 }
 const fraction=(el)=>el.style.setProperty("--position",100*(el.value-el.min)/(el.max-el.min)+"%");
+const logParameter=key=>key==="gateTime"||key==="signalRayleigh";
 function createParameters(container,keys) {
   for(const key of keys) {
     const [label,unit,min,max,step]=specs[key];
-    const logarithmic=key==="gateTime";
-    const ticks=logarithmic?gateTimeTicks.map(time=>formatGateTime(time)):
+    const logarithmic=logParameter(key);
+    const ticks=key==="gateTime"?gateTimeTicks.map(time=>formatGateTime(time)):
+      key==="signalRayleigh"?[2,20,200,2000]:
       key==="dockAngle"?["Entrance","Side midpoint","Rear"]:[min,max];
     const tickLabels=ticks.map(tick=>'<span>'+tick+'</span>').join("");
     const rangeMin=logarithmic?Math.log10(min):min,rangeMax=logarithmic?Math.log10(max):max;
@@ -1649,7 +1909,7 @@ function createParameters(container,keys) {
     container.append(div);
     $(key).oninput=e=>{
       const position=e.target.valueAsNumber;
-      changeParameter(key,logarithmic?Math.round(10**position):position);
+      changeParameter(key,logarithmic?snapParameter(key,10**position):position);
     };
     const number=$(key+"-number");
     number.onchange=()=>{
@@ -1680,12 +1940,19 @@ function loadForm() {
   $("reset").disabled=Boolean(exact)&&!automatic;
   for(const key of Object.keys(specs)){
     const range=$(key);
-    range.value=key==="gateTime"?Math.log10(p[key]):p[key];
+    range.value=logParameter(key)?Math.log10(p[key]):p[key];
     $(key+"-number").value=p[key];fraction(range);
     range.setAttribute("aria-valuetext",key==="gateTime"?formatGateTime(p[key]):
       [p[key],specs[key][1]].filter(value=>value!=="").join(" "));
   }
   const g=model.geometry(p);
+  $("signal-mode").value=p.signalMode;
+  $("rayleigh-input").hidden=p.signalMode!=="custom";
+  $("signal-tip-radius").textContent=(g.waist*model.beamScale(g,g.axialRadius)).toFixed(2)+" µm";
+  $("signal-mode-note").textContent=p.signalMode==="collimated"?"The beam radius is constant along the cloud.":
+    p.signalMode==="gaussian"?"At 795 nm the selected waist gives zᵣ = "+g.diffractionRange.toFixed(1)+" µm.":
+    g.rayleigh>g.diffractionRange?"This effective range exceeds the free-space diffraction limit for the selected waist ("+g.diffractionRange.toFixed(1)+" µm).":
+    "At one Rayleigh range from focus, the beam radius grows by √2.";
   const enabled=p.mask!=="off", beams=p.mask==="beams";
   $("mask-toggle").textContent=enabled?"On":"Off";
   $("mask-toggle").setAttribute("aria-checked",String(enabled));
@@ -1777,7 +2044,7 @@ function updatePosition() {
   const optical=index===0||index===5?atsFrame(index===0,position-index,g,result,model.atsDirections):null;
   const monitor=$("optical-monitor");monitor.hidden=!optical||inspectingSpin;
   if(optical)monitor.textContent="At cloud · "+optical.time.toFixed(1)+" ns · Ωc/2π "+optical.controlMHz.toFixed(1)+" MHz";
-  scene.draw(p,g,position,gateState,optical,inspectingSpin,sceneDrag?.frame,showOverlap);
+  scene.draw(p,g,position,gateState,optical,inspectingSpin,sceneDrag?.frame,showOverlap,opticalTab&&$("show-input-mode").checked);
   const inGate=playing&&position>=2&&position<5;
   $("gate-play").classList.toggle("playing",inGate);
   $("gate-play-text").textContent=inGate?"Pause gate":position>=5?"Replay gate":resumeGate&&position>2&&position<5?"Resume gate":"Play gate";
@@ -1790,7 +2057,7 @@ function refreshProfile(){
   $("fraction-inside").textContent=profile?(100*profile.insideFraction).toFixed(1)+"%":"—";
   $("mean-spin-z").textContent=profile?profile.meanZ.toFixed(2)+" µm":"—";
   $("front-spin").textContent=profile?(100*profile.entranceFraction).toFixed(1)+"%":"—";
-  $("profile-od").textContent="OD "+p.depth;
+  $("profile-od").textContent="Central OD "+p.depth;
   $("profile-radius").textContent=g.rb.toFixed(2)+" µm";
   drawStoredProfile($("spin-chart"),profile,profile?.axialRadius??g.axialRadius);
 }
@@ -1820,19 +2087,6 @@ function advance(stamp) {
 function seek(to) {position=to;resumeGate=to>2&&to<5;togglePlay(false);}
 
 // Keep the numerical solver off the UI thread, including under file://.
-function describeSpin(geometry,write,meanZ){
-  const {axialRadius,radialRadius,waist}=geometry;
-  const rays=write.rays.map(ray=>({b:ray.points[0].b,power:ray.points.map(pt=>pt.spin[0]**2+pt.spin[1]**2)}));
-  let peak=0;
-  for(const [r,ray] of rays.entries()){
-    const shape=1-(ray.b/radialRadius)**2;
-    write.rays[r].points.forEach((point,k)=>{
-      const az=point.z/(axialRadius*Math.sqrt(shape));
-      peak=Math.max(peak,ray.power[k]*Math.exp(-2*(ray.b/waist)**2)*(1-az*az)/Math.sqrt(shape));
-    });
-  }
-  return {rays,peak,axialRadius,radialRadius,waist,meanZ};
-}
 function calculateJob(model,msg,emit) {
   const {params,axis,grid,needRun,needScan}=msg;
   const original=model.opticalWrite(params,{pulse:needRun});
@@ -1841,7 +2095,7 @@ function calculateJob(model,msg,emit) {
     center=model.simulate(params,{pulse:true,dynamics:true},original);
     const geometry=model.geometry(params);
     center.profile=model.storedProfile(geometry,original);
-    emit({type:"result",result:center,spin:describeSpin(geometry,original,center.profile.meanZ)});
+    emit({type:"result",result:center,spin:model.describeSpin(geometry,original,center.profile.meanZ)});
   }
   if(needScan){
     const reuseWrite=axis==="gap"||axis==="gateTime"||axis==="dockAngle";
@@ -1858,7 +2112,8 @@ function calculatePreview(model,params,cache) {
   // Keep the full axial grid. The denser phase patterns on long gates are
   // sensitive to axial sampling, even in a short-lived preview.
   const options={shells:12,angles:24,dt:0.35};
-  const key=JSON.stringify([params.scheme,params.bandwidth,params.depth,geometry.axialRadius,geometry.radialRadius]);
+  const key=JSON.stringify([params.scheme,params.bandwidth,params.depth,geometry.axialRadius,geometry.radialRadius,
+    geometry.waist,geometry.signalOffset,geometry.rayleigh]);
   const newWrite=cache.key!==key;
   if(newWrite){
     cache.write=model.opticalWrite(params,options);
@@ -1867,10 +2122,10 @@ function calculatePreview(model,params,cache) {
   const result=model.simulate(params,options,cache.write);
   result.profile=model.storedProfile(geometry,cache.write);
   result.profile.axialRadius=geometry.axialRadius;
-  const spin=newWrite?describeSpin(geometry,cache.write,result.profile.meanZ):null;
+  const spin=newWrite?model.describeSpin(geometry,cache.write,result.profile.meanZ):null;
   return {result,spin};
 }
-const workerSource=[createBECModel,describeSpin,calculateJob,calculatePreview].map(fn=>fn.toString()).join("\n")+`
+const workerSource=[createBECModel,calculateJob,calculatePreview].map(fn=>fn.toString()).join("\n")+`
   const model=createBECModel(), previewCache={};
   self.onmessage=e=>{
     try {
@@ -2073,6 +2328,7 @@ function exportRun(){
     ["shaping_duration",p.mask==="beams"?3*p.shapeNs:0,"ns"],["mask_scattering_loss",result.maskScattering,"fraction"],
     ["reference_design",base,""],["scheme",p.scheme,""],...Object.entries(specs).filter(([k])=>k!=="axialRadius"&&k!=="radialRadius").map(([k,s])=>[k,p[k],s[1]]),
     ["axial_radius",g.axialRadius,"um"],["transverse_radius",g.radialRadius,"um"],["signal_waist",g.waist,"um"],
+    ["signal_mode",p.signalMode,""],["signal_effective_rayleigh",g.rayleigh,"um"],
     ["atom_number",g.atoms,"atoms"],["peak_density",g.density*1e12,"cm^-3"],["input_fwhm",g.width,"ns"],
     ["control_peak",g.peakMHz,"MHz"],["blockade_radius",g.rb,"um"],["sequence_duration",g.rydbergTime,"ns"],
     ["stored_fraction_inside_blockade",result.profile.insideFraction,"fraction"],["stored_mean_z",result.profile.meanZ,"um"],["stored_fraction_entrance_half",result.profile.entranceFraction,"fraction"],
@@ -2217,16 +2473,22 @@ $("mask-mode").onchange=e=>{
 createParameters($("optical-inputs"),["bandwidth","depth"]);createParameters($("gate-inputs"),["n","gateTime","contact"]);
 createParameters($("geometry-inputs"),["axialRadius","radialRadius"]);
 createParameters($("dock-inputs"),["dockAngle","gap"]);
+createParameters($("signal-inputs"),["signalOffset","signalWaist"]);
+createParameters($("rayleigh-input"),["signalRayleigh"]);
+$("signal-mode").onchange=e=>changeParameter("signalMode",e.target.value);
+$("show-input-mode").onchange=updatePosition;
 $("gap").setAttribute("aria-describedby","gap-note");
 $("gap-number").setAttribute("aria-describedby","gap-note");
 const settingsTabs=[...document.querySelectorAll(".settings-tabs [role=tab]")];
 function selectSettingsTab(selected) {
+  opticalTab=selected.id==="mode-tab";
   for(const tab of settingsTabs){
     const active=tab===selected;
     tab.setAttribute("aria-selected",String(active));
     tab.tabIndex=active?0:-1;
     $(tab.getAttribute("aria-controls")).hidden=!active;
   }
+  if($("stages").children.length)updatePosition();
 }
 for(const tab of settingsTabs){
   tab.onclick=()=>selectSettingsTab(tab);
@@ -2244,6 +2506,7 @@ if(requestedGoal==="bell"||requestedGoal==="collection"){
   $("dock-policy").value=requestedGoal;$("scan-axis").value="dockAngle";
   selectSettingsTab($("dock-tab"));
 }
+if(initialQuery.get("tab")==="mode")selectSettingsTab($("mode-tab"));
 $("dock-policy").onchange=()=>{loadForm();scheduleRun();};
 $("docking-scan-link").onclick=()=>{
   if($("scan-axis").value==="dockAngle")return;
